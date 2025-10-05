@@ -1,0 +1,3097 @@
+import { gql } from '@apollo/client';
+import * as Apollo from '@apollo/client';
+export type Maybe<T> = T | null;
+export type InputMaybe<T> = Maybe<T>;
+export type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+export type MakeOptional<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]?: Maybe<T[SubKey]> };
+export type MakeMaybe<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]: Maybe<T[SubKey]> };
+export type MakeEmpty<T extends { [key: string]: unknown }, K extends keyof T> = { [_ in K]?: never };
+export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
+const defaultOptions = {} as const;
+/** All built-in and custom scalars, mapped to their actual values */
+export type Scalars = {
+  ID: { input: string; output: string; }
+  String: { input: string; output: string; }
+  Boolean: { input: boolean; output: boolean; }
+  Int: { input: number; output: number; }
+  Float: { input: number; output: number; }
+  BigFloat: { input: any; output: any; }
+  BigInt: { input: any; output: any; }
+  ConnectionCursor: { input: any; output: any; }
+  Cursor: { input: any; output: any; }
+  Date: { input: any; output: any; }
+  DateTime: { input: string; output: string; }
+  JSON: { input: any; output: any; }
+  JSONObject: { input: any; output: any; }
+  Position: { input: any; output: any; }
+  RawJSONScalar: { input: any; output: any; }
+  TSVector: { input: any; output: any; }
+  UUID: { input: any; output: any; }
+  Upload: { input: any; output: any; }
+  Vector: { input: any; output: any; }
+};
+
+export type AiInsightActionInput = {
+  actionType: Scalars['String']['input'];
+  cardId: Scalars['String']['input'];
+  parameters?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type AiInsightActionResult = {
+  __typename?: 'AIInsightActionResult';
+  data?: Maybe<Scalars['String']['output']>;
+  message: Scalars['String']['output'];
+  success: Scalars['Boolean']['output'];
+};
+
+export type AiInsightAnalytics = {
+  __typename?: 'AIInsightAnalytics';
+  actedUponInsights: Scalars['Float']['output'];
+  actionRate: Scalars['Float']['output'];
+  activeInsights: Scalars['Float']['output'];
+  averageConfidence: Scalars['Float']['output'];
+  businessImpact: AiInsightBusinessImpact;
+  dismissedInsights: Scalars['Float']['output'];
+  period: AiInsightAnalyticsPeriod;
+  topInsightTypes: Array<AiInsightTypeStats>;
+  totalInsights: Scalars['Float']['output'];
+};
+
+export type AiInsightAnalyticsPeriod = {
+  __typename?: 'AIInsightAnalyticsPeriod';
+  from: Scalars['DateTime']['output'];
+  to: Scalars['DateTime']['output'];
+};
+
+export type AiInsightBusinessImpact = {
+  __typename?: 'AIInsightBusinessImpact';
+  efficiencyGain: Scalars['Float']['output'];
+  revenueGenerated: Scalars['Float']['output'];
+  risksPrevented: Scalars['Float']['output'];
+  timeSaved: Scalars['Float']['output'];
+};
+
+export type AiInsightCard = {
+  __typename?: 'AIInsightCard';
+  action: Scalars['String']['output'];
+  actionType: Scalars['String']['output'];
+  actionUrl?: Maybe<Scalars['String']['output']>;
+  createdAt: Scalars['DateTime']['output'];
+  data: AiInsightCardData;
+  description: Scalars['String']['output'];
+  estimatedDuration: Scalars['String']['output'];
+  expiresAt: Scalars['DateTime']['output'];
+  icon: Scalars['String']['output'];
+  iconBackgroundColor: Scalars['String']['output'];
+  id: Scalars['String']['output'];
+  metadata: AiInsightCardMetadata;
+  priority: InsightPriority;
+  priorityBackgroundColor: Scalars['String']['output'];
+  tagColor: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+};
+
+export type AiInsightCardData = {
+  __typename?: 'AIInsightCardData';
+  confidence: Scalars['Float']['output'];
+  estimatedTime: Scalars['String']['output'];
+  impact: Scalars['String']['output'];
+  metrics?: Maybe<Scalars['String']['output']>;
+  primaryUnit?: Maybe<Scalars['String']['output']>;
+  primaryValue: Scalars['String']['output'];
+  trend?: Maybe<AiInsightTrend>;
+};
+
+export type AiInsightCardMetadata = {
+  __typename?: 'AIInsightCardMetadata';
+  aiModel: Scalars['String']['output'];
+  dataFreshness: Scalars['String']['output'];
+  dataSources: Array<Scalars['String']['output']>;
+  generatedAt: Scalars['DateTime']['output'];
+  tags: Array<Scalars['String']['output']>;
+  workspaceId: Scalars['String']['output'];
+};
+
+export type AiInsightTrend = {
+  __typename?: 'AIInsightTrend';
+  direction: Scalars['String']['output'];
+  percentage: Scalars['Float']['output'];
+  period: Scalars['String']['output'];
+};
+
+export type AiInsightTypeStats = {
+  __typename?: 'AIInsightTypeStats';
+  actionRate: Scalars['Float']['output'];
+  count: Scalars['Float']['output'];
+  type: Scalars['String']['output'];
+};
+
+export type AiInsightsDashboardAnalytics = {
+  __typename?: 'AIInsightsDashboardAnalytics';
+  estimatedImpact: Scalars['Float']['output'];
+  highPriorityCards: Scalars['Float']['output'];
+  totalCards: Scalars['Float']['output'];
+};
+
+export type AiInsightsDashboardMetadata = {
+  __typename?: 'AIInsightsDashboardMetadata';
+  cacheHit: Scalars['Boolean']['output'];
+  dataFreshness: Scalars['String']['output'];
+  lastUpdated: Scalars['DateTime']['output'];
+  nextUpdate: Scalars['DateTime']['output'];
+};
+
+export type AiInsightsDashboardResponse = {
+  __typename?: 'AIInsightsDashboardResponse';
+  analytics?: Maybe<AiInsightsDashboardAnalytics>;
+  cards: Array<AiInsightCard>;
+  metadata: AiInsightsDashboardMetadata;
+  smartInsights: AiSmartInsights;
+};
+
+export type AiSettingsInput = {
+  confidence?: InputMaybe<Scalars['Float']['input']>;
+  enabled?: InputMaybe<Scalars['Boolean']['input']>;
+  model?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type AiSmartInsights = {
+  __typename?: 'AISmartInsights';
+  additionalInsights: Array<Scalars['String']['output']>;
+  channelInsight: Scalars['String']['output'];
+  teamInsight: Scalars['String']['output'];
+};
+
+/** Types of optimal actions */
+export enum ActionTypeEnum {
+  CALL = 'CALL',
+  DEMO = 'DEMO',
+  EMAIL = 'EMAIL',
+  FOLLOW_UP = 'FOLLOW_UP'
+}
+
+export type ActivateWorkspaceInput = {
+  displayName?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ActivePromptInfo = {
+  __typename?: 'ActivePromptInfo';
+  activePrompt?: Maybe<SystemPromptResponse>;
+  availablePrompts: Array<SystemPromptResponse>;
+  isUsingDefault: Scalars['Boolean']['output'];
+  language: SystemPromptLanguageEnum;
+  promptType: SystemPromptPromptTypeEnum;
+};
+
+export type Actor = {
+  __typename?: 'Actor';
+  context?: Maybe<Scalars['RawJSONScalar']['output']>;
+  name?: Maybe<Scalars['String']['output']>;
+  source?: Maybe<ActorSourceEnum>;
+  workspaceMemberId?: Maybe<Scalars['UUID']['output']>;
+};
+
+export type ActorCreateInput = {
+  context?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  source?: InputMaybe<ActorSourceEnum>;
+};
+
+export type ActorFilterInput = {
+  context?: InputMaybe<RawJsonFilter>;
+  name?: InputMaybe<StringFilter>;
+  source?: InputMaybe<ActorSourceEnumFilter>;
+  workspaceMemberId?: InputMaybe<UuidFilter>;
+};
+
+export type ActorOrderByInput = {
+  context?: InputMaybe<OrderByDirection>;
+  name?: InputMaybe<OrderByDirection>;
+  source?: InputMaybe<OrderByDirection>;
+  workspaceMemberId?: InputMaybe<OrderByDirection>;
+};
+
+export enum ActorSourceEnum {
+  /** api */
+  API = 'API',
+  /** calendar */
+  CALENDAR = 'CALENDAR',
+  /** email */
+  EMAIL = 'EMAIL',
+  /** import */
+  IMPORT = 'IMPORT',
+  /** manual */
+  MANUAL = 'MANUAL',
+  /** system */
+  SYSTEM = 'SYSTEM',
+  /** webhook */
+  WEBHOOK = 'WEBHOOK',
+  /** workflow */
+  WORKFLOW = 'WORKFLOW'
+}
+
+export type ActorSourceEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<ActorSourceEnum>>>;
+  eq?: InputMaybe<ActorSourceEnum>;
+  in?: InputMaybe<Array<InputMaybe<ActorSourceEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<ActorSourceEnum>;
+};
+
+export type ActorUpdateInput = {
+  context?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  source?: InputMaybe<ActorSourceEnum>;
+};
+
+export type Address = {
+  __typename?: 'Address';
+  addressCity?: Maybe<Scalars['String']['output']>;
+  addressCountry?: Maybe<Scalars['String']['output']>;
+  addressLat?: Maybe<Scalars['BigFloat']['output']>;
+  addressLng?: Maybe<Scalars['BigFloat']['output']>;
+  addressPostcode?: Maybe<Scalars['String']['output']>;
+  addressState?: Maybe<Scalars['String']['output']>;
+  addressStreet1?: Maybe<Scalars['String']['output']>;
+  addressStreet2?: Maybe<Scalars['String']['output']>;
+};
+
+export type AddressCreateInput = {
+  addressCity?: InputMaybe<Scalars['String']['input']>;
+  addressCountry?: InputMaybe<Scalars['String']['input']>;
+  addressLat?: InputMaybe<Scalars['BigFloat']['input']>;
+  addressLng?: InputMaybe<Scalars['BigFloat']['input']>;
+  addressPostcode?: InputMaybe<Scalars['String']['input']>;
+  addressState?: InputMaybe<Scalars['String']['input']>;
+  addressStreet1?: InputMaybe<Scalars['String']['input']>;
+  addressStreet2?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type AddressFilterInput = {
+  addressCity?: InputMaybe<StringFilter>;
+  addressCountry?: InputMaybe<StringFilter>;
+  addressLat?: InputMaybe<BigFloatFilter>;
+  addressLng?: InputMaybe<BigFloatFilter>;
+  addressPostcode?: InputMaybe<StringFilter>;
+  addressState?: InputMaybe<StringFilter>;
+  addressStreet1?: InputMaybe<StringFilter>;
+  addressStreet2?: InputMaybe<StringFilter>;
+};
+
+export type AddressOrderByInput = {
+  addressCity?: InputMaybe<OrderByDirection>;
+  addressCountry?: InputMaybe<OrderByDirection>;
+  addressLat?: InputMaybe<OrderByDirection>;
+  addressLng?: InputMaybe<OrderByDirection>;
+  addressPostcode?: InputMaybe<OrderByDirection>;
+  addressState?: InputMaybe<OrderByDirection>;
+  addressStreet1?: InputMaybe<OrderByDirection>;
+  addressStreet2?: InputMaybe<OrderByDirection>;
+};
+
+export type AddressUpdateInput = {
+  addressCity?: InputMaybe<Scalars['String']['input']>;
+  addressCountry?: InputMaybe<Scalars['String']['input']>;
+  addressLat?: InputMaybe<Scalars['BigFloat']['input']>;
+  addressLng?: InputMaybe<Scalars['BigFloat']['input']>;
+  addressPostcode?: InputMaybe<Scalars['String']['input']>;
+  addressState?: InputMaybe<Scalars['String']['input']>;
+  addressStreet1?: InputMaybe<Scalars['String']['input']>;
+  addressStreet2?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type AdminPanelHealthServiceData = {
+  __typename?: 'AdminPanelHealthServiceData';
+  description: Scalars['String']['output'];
+  details?: Maybe<Scalars['String']['output']>;
+  errorMessage?: Maybe<Scalars['String']['output']>;
+  id: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+  queues?: Maybe<Array<AdminPanelWorkerQueueHealth>>;
+  status: AdminPanelHealthServiceStatus;
+};
+
+export enum AdminPanelHealthServiceStatus {
+  OPERATIONAL = 'OPERATIONAL',
+  OUTAGE = 'OUTAGE'
+}
+
+export type AdminPanelWorkerQueueHealth = {
+  __typename?: 'AdminPanelWorkerQueueHealth';
+  id: Scalars['String']['output'];
+  queueName: Scalars['String']['output'];
+  status: AdminPanelHealthServiceStatus;
+};
+
+export type Agent = {
+  __typename?: 'Agent';
+  createdAt: Scalars['DateTime']['output'];
+  description?: Maybe<Scalars['String']['output']>;
+  id: Scalars['UUID']['output'];
+  modelId: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  prompt: Scalars['String']['output'];
+  responseFormat?: Maybe<Scalars['JSON']['output']>;
+  updatedAt: Scalars['DateTime']['output'];
+};
+
+export type AgentChatHistoryType = {
+  __typename?: 'AgentChatHistoryType';
+  agentId: Scalars['String']['output'];
+  agentName: Scalars['String']['output'];
+  sessions: Array<ChatSessionType>;
+  totalMessages: Scalars['Float']['output'];
+  totalSessions: Scalars['Float']['output'];
+};
+
+export type AgentConfigInput = {
+  aiModelId?: InputMaybe<Scalars['String']['input']>;
+  creativity?: InputMaybe<Scalars['Float']['input']>;
+  description?: InputMaybe<Scalars['String']['input']>;
+  enableFunctionCalling?: InputMaybe<Scalars['Boolean']['input']>;
+  enableInternet?: InputMaybe<Scalars['Boolean']['input']>;
+  enableRAG?: InputMaybe<Scalars['Boolean']['input']>;
+  knowledgeBaseIds?: InputMaybe<Array<Scalars['String']['input']>>;
+  maxTokens?: InputMaybe<Scalars['Float']['input']>;
+  metadata?: InputMaybe<Scalars['String']['input']>;
+  modelName?: InputMaybe<Scalars['String']['input']>;
+  name: Scalars['String']['input'];
+  providerId?: InputMaybe<Scalars['String']['input']>;
+  systemPrompt?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type AgentIdInput = {
+  /** The id of the agent. */
+  id: Scalars['UUID']['input'];
+};
+
+export type AgentType = {
+  __typename?: 'AgentType';
+  aiModel?: Maybe<AiModelType>;
+  createdAt: Scalars['DateTime']['output'];
+  creativity?: Maybe<Scalars['Float']['output']>;
+  description?: Maybe<Scalars['String']['output']>;
+  enableFunctionCalling: Scalars['Boolean']['output'];
+  enableInternet: Scalars['Boolean']['output'];
+  enableRAG: Scalars['Boolean']['output'];
+  id: Scalars['String']['output'];
+  isActive: Scalars['Boolean']['output'];
+  isDefault: Scalars['Boolean']['output'];
+  knowledgeBases?: Maybe<Array<KnowledgeBaseType>>;
+  maxTokens?: Maybe<Scalars['Float']['output']>;
+  metadata?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  systemPrompt?: Maybe<Scalars['String']['output']>;
+  updatedAt: Scalars['DateTime']['output'];
+};
+
+/** AI Assistant Configuration */
+export type AiAgent = {
+  __typename?: 'AiAgent';
+  /** Selected AI model for this assistant */
+  aiModel?: Maybe<AiModel>;
+  /** Selected AI model for this assistant */
+  aiModelId?: Maybe<Scalars['ID']['output']>;
+  /** Automatically generate conversation titles */
+  autoGenerateTitle?: Maybe<Scalars['Boolean']['output']>;
+  /** Avatar URL or emoji for the assistant */
+  avatar?: Maybe<Scalars['String']['output']>;
+  /** Background color for the assistant UI */
+  backgroundColor?: Maybe<Scalars['String']['output']>;
+  /** Style of the chat interface */
+  chatWindowStyle?: Maybe<AiAgentChatWindowStyleEnum>;
+  /** How the assistant processes conversations */
+  conversationMode?: Maybe<AiAgentConversationModeEnum>;
+  /** Creation date */
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  /** The creator of the agent */
+  createdBy?: Maybe<Actor>;
+  /** Creativity setting - higher values make responses more creative */
+  creativity?: Maybe<Scalars['Float']['output']>;
+  /** Date when the record was deleted */
+  deletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Department that owns this AI agent */
+  department?: Maybe<AiAgentDepartmentEnum>;
+  /** Brief description of the assistant's purpose */
+  description?: Maybe<Scalars['String']['output']>;
+  /** Whether to enable function calling */
+  enableFunctionCalling?: Maybe<Scalars['Boolean']['output']>;
+  /** Automatically summarize long conversation history */
+  enableHistorySummary?: Maybe<Scalars['Boolean']['output']>;
+  /** Whether to allow internet search */
+  enableInternet?: Maybe<Scalars['Boolean']['output']>;
+  /** Whether to use RAG for responses */
+  enableRAG?: Maybe<Scalars['Boolean']['output']>;
+  /** Frequency penalty - tendency to use varied expressions */
+  expressionDivergence?: Maybe<Scalars['Float']['output']>;
+  /** Number of previous messages to include in context */
+  historyMessageLimit?: Maybe<Scalars['Float']['output']>;
+  /** Id */
+  id?: Maybe<Scalars['UUID']['output']>;
+  /** Template for preprocessing user input */
+  inputPreprocessing?: Maybe<Scalars['String']['output']>;
+  /** Whether this assistant is currently active */
+  isActive?: Maybe<Scalars['Boolean']['output']>;
+  /** Whether this is the default assistant */
+  isDefault?: Maybe<Scalars['Boolean']['output']>;
+  /** Show this agent as a widget in the bottom right corner */
+  isWidgetEnabled?: Maybe<Scalars['Boolean']['output']>;
+  /** This agent is currently selected to display in the widget */
+  isWidgetSelected?: Maybe<Scalars['Boolean']['output']>;
+  /** Maximum number of tokens in response */
+  maxTokens?: Maybe<Scalars['Float']['output']>;
+  /** Auto-generate title when message count exceeds this */
+  messageThreshold?: Maybe<Scalars['Float']['output']>;
+  /** Additional agent configuration */
+  metadata?: Maybe<Scalars['RawJSONScalar']['output']>;
+  /** AI model to use */
+  model?: Maybe<Scalars['String']['output']>;
+  /** Agent name */
+  name?: Maybe<Scalars['String']['output']>;
+  /** Suggested questions displayed at conversation start */
+  openingQuestions?: Maybe<Scalars['RawJSONScalar']['output']>;
+  /** Top-p setting - how many potential answers to consider */
+  openness?: Maybe<Scalars['Float']['output']>;
+  /** Agent position */
+  position?: Maybe<Scalars['Position']['output']>;
+  /** Direct provider model name (e.g., gpt-4, gemini-pro) */
+  providerModelName?: Maybe<Scalars['String']['output']>;
+  /** Detailed role setup including description, capabilities, expertise, experience, personality, goals, and resources */
+  systemPrompt?: Maybe<Scalars['String']['output']>;
+  /** Tags for categorizing the assistant */
+  tags?: Maybe<Array<Maybe<AiAgentTagsEnum>>>;
+  /** Last time the record was changed */
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** The last person who updated the agent */
+  updatedBy?: Maybe<Actor>;
+  /** Presence penalty - diversity of vocabulary used */
+  vocabularyRichness?: Maybe<Scalars['Float']['output']>;
+  /** Automatically open widget when page loads */
+  widgetAutoOpen?: Maybe<Scalars['Boolean']['output']>;
+  /** Custom greeting message for widget users */
+  widgetGreeting?: Maybe<Scalars['String']['output']>;
+  /** Position of the widget on screen */
+  widgetPosition?: Maybe<AiAgentWidgetPositionEnum>;
+  /** Size of the chat widget */
+  widgetSize?: Maybe<AiAgentWidgetSizeEnum>;
+  /** Visual theme for the widget */
+  widgetTheme?: Maybe<AiAgentWidgetThemeEnum>;
+};
+
+/** Style of the chat interface */
+export enum AiAgentChatWindowStyleEnum {
+  /** Chat */
+  chat = 'chat',
+  /** Document */
+  document = 'document'
+}
+
+export type AiAgentChatWindowStyleEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<AiAgentChatWindowStyleEnum>>>;
+  eq?: InputMaybe<AiAgentChatWindowStyleEnum>;
+  in?: InputMaybe<Array<InputMaybe<AiAgentChatWindowStyleEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<AiAgentChatWindowStyleEnum>;
+};
+
+/** AI Assistant Configuration */
+export type AiAgentConnection = {
+  __typename?: 'AiAgentConnection';
+  /** Average amount contained in the field creativity */
+  avgCreativity?: Maybe<Scalars['Float']['output']>;
+  /** Average amount contained in the field expressionDivergence */
+  avgExpressionDivergence?: Maybe<Scalars['Float']['output']>;
+  /** Average amount contained in the field historyMessageLimit */
+  avgHistoryMessageLimit?: Maybe<Scalars['Float']['output']>;
+  /** Average amount contained in the field maxTokens */
+  avgMaxTokens?: Maybe<Scalars['Float']['output']>;
+  /** Average amount contained in the field messageThreshold */
+  avgMessageThreshold?: Maybe<Scalars['Float']['output']>;
+  /** Average amount contained in the field openness */
+  avgOpenness?: Maybe<Scalars['Float']['output']>;
+  /** Average amount contained in the field vocabularyRichness */
+  avgVocabularyRichness?: Maybe<Scalars['Float']['output']>;
+  /** Number of empty values for autoGenerateTitle */
+  countEmptyAutoGenerateTitle?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for avatar */
+  countEmptyAvatar?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for backgroundColor */
+  countEmptyBackgroundColor?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for chatWindowStyle */
+  countEmptyChatWindowStyle?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for conversationMode */
+  countEmptyConversationMode?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for createdAt */
+  countEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for createdBy */
+  countEmptyCreatedBy?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for creativity */
+  countEmptyCreativity?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for deletedAt */
+  countEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for department */
+  countEmptyDepartment?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for description */
+  countEmptyDescription?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for enableFunctionCalling */
+  countEmptyEnableFunctionCalling?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for enableHistorySummary */
+  countEmptyEnableHistorySummary?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for enableInternet */
+  countEmptyEnableInternet?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for enableRAG */
+  countEmptyEnableRAG?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for expressionDivergence */
+  countEmptyExpressionDivergence?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for historyMessageLimit */
+  countEmptyHistoryMessageLimit?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for id */
+  countEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for inputPreprocessing */
+  countEmptyInputPreprocessing?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for isActive */
+  countEmptyIsActive?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for isDefault */
+  countEmptyIsDefault?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for isWidgetEnabled */
+  countEmptyIsWidgetEnabled?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for isWidgetSelected */
+  countEmptyIsWidgetSelected?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for maxTokens */
+  countEmptyMaxTokens?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for messageThreshold */
+  countEmptyMessageThreshold?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for metadata */
+  countEmptyMetadata?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for model */
+  countEmptyModel?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for name */
+  countEmptyName?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for openingQuestions */
+  countEmptyOpeningQuestions?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for openness */
+  countEmptyOpenness?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for position */
+  countEmptyPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for providerModelName */
+  countEmptyProviderModelName?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for systemPrompt */
+  countEmptySystemPrompt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for tags */
+  countEmptyTags?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for updatedAt */
+  countEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for updatedBy */
+  countEmptyUpdatedBy?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for vocabularyRichness */
+  countEmptyVocabularyRichness?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for widgetAutoOpen */
+  countEmptyWidgetAutoOpen?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for widgetGreeting */
+  countEmptyWidgetGreeting?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for widgetPosition */
+  countEmptyWidgetPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for widgetSize */
+  countEmptyWidgetSize?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for widgetTheme */
+  countEmptyWidgetTheme?: Maybe<Scalars['Int']['output']>;
+  /** Count of false values in the field autoGenerateTitle */
+  countFalseAutoGenerateTitle?: Maybe<Scalars['Int']['output']>;
+  /** Count of false values in the field enableFunctionCalling */
+  countFalseEnableFunctionCalling?: Maybe<Scalars['Int']['output']>;
+  /** Count of false values in the field enableHistorySummary */
+  countFalseEnableHistorySummary?: Maybe<Scalars['Int']['output']>;
+  /** Count of false values in the field enableInternet */
+  countFalseEnableInternet?: Maybe<Scalars['Int']['output']>;
+  /** Count of false values in the field enableRAG */
+  countFalseEnableRAG?: Maybe<Scalars['Int']['output']>;
+  /** Count of false values in the field isActive */
+  countFalseIsActive?: Maybe<Scalars['Int']['output']>;
+  /** Count of false values in the field isDefault */
+  countFalseIsDefault?: Maybe<Scalars['Int']['output']>;
+  /** Count of false values in the field isWidgetEnabled */
+  countFalseIsWidgetEnabled?: Maybe<Scalars['Int']['output']>;
+  /** Count of false values in the field isWidgetSelected */
+  countFalseIsWidgetSelected?: Maybe<Scalars['Int']['output']>;
+  /** Count of false values in the field widgetAutoOpen */
+  countFalseWidgetAutoOpen?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for autoGenerateTitle */
+  countNotEmptyAutoGenerateTitle?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for avatar */
+  countNotEmptyAvatar?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for backgroundColor */
+  countNotEmptyBackgroundColor?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for chatWindowStyle */
+  countNotEmptyChatWindowStyle?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for conversationMode */
+  countNotEmptyConversationMode?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for createdAt */
+  countNotEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for createdBy */
+  countNotEmptyCreatedBy?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for creativity */
+  countNotEmptyCreativity?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for deletedAt */
+  countNotEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for department */
+  countNotEmptyDepartment?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for description */
+  countNotEmptyDescription?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for enableFunctionCalling */
+  countNotEmptyEnableFunctionCalling?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for enableHistorySummary */
+  countNotEmptyEnableHistorySummary?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for enableInternet */
+  countNotEmptyEnableInternet?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for enableRAG */
+  countNotEmptyEnableRAG?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for expressionDivergence */
+  countNotEmptyExpressionDivergence?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for historyMessageLimit */
+  countNotEmptyHistoryMessageLimit?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for id */
+  countNotEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for inputPreprocessing */
+  countNotEmptyInputPreprocessing?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for isActive */
+  countNotEmptyIsActive?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for isDefault */
+  countNotEmptyIsDefault?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for isWidgetEnabled */
+  countNotEmptyIsWidgetEnabled?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for isWidgetSelected */
+  countNotEmptyIsWidgetSelected?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for maxTokens */
+  countNotEmptyMaxTokens?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for messageThreshold */
+  countNotEmptyMessageThreshold?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for metadata */
+  countNotEmptyMetadata?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for model */
+  countNotEmptyModel?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for name */
+  countNotEmptyName?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for openingQuestions */
+  countNotEmptyOpeningQuestions?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for openness */
+  countNotEmptyOpenness?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for position */
+  countNotEmptyPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for providerModelName */
+  countNotEmptyProviderModelName?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for systemPrompt */
+  countNotEmptySystemPrompt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for tags */
+  countNotEmptyTags?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for updatedAt */
+  countNotEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for updatedBy */
+  countNotEmptyUpdatedBy?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for vocabularyRichness */
+  countNotEmptyVocabularyRichness?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for widgetAutoOpen */
+  countNotEmptyWidgetAutoOpen?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for widgetGreeting */
+  countNotEmptyWidgetGreeting?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for widgetPosition */
+  countNotEmptyWidgetPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for widgetSize */
+  countNotEmptyWidgetSize?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for widgetTheme */
+  countNotEmptyWidgetTheme?: Maybe<Scalars['Int']['output']>;
+  /** Count of true values in the field autoGenerateTitle */
+  countTrueAutoGenerateTitle?: Maybe<Scalars['Int']['output']>;
+  /** Count of true values in the field enableFunctionCalling */
+  countTrueEnableFunctionCalling?: Maybe<Scalars['Int']['output']>;
+  /** Count of true values in the field enableHistorySummary */
+  countTrueEnableHistorySummary?: Maybe<Scalars['Int']['output']>;
+  /** Count of true values in the field enableInternet */
+  countTrueEnableInternet?: Maybe<Scalars['Int']['output']>;
+  /** Count of true values in the field enableRAG */
+  countTrueEnableRAG?: Maybe<Scalars['Int']['output']>;
+  /** Count of true values in the field isActive */
+  countTrueIsActive?: Maybe<Scalars['Int']['output']>;
+  /** Count of true values in the field isDefault */
+  countTrueIsDefault?: Maybe<Scalars['Int']['output']>;
+  /** Count of true values in the field isWidgetEnabled */
+  countTrueIsWidgetEnabled?: Maybe<Scalars['Int']['output']>;
+  /** Count of true values in the field isWidgetSelected */
+  countTrueIsWidgetSelected?: Maybe<Scalars['Int']['output']>;
+  /** Count of true values in the field widgetAutoOpen */
+  countTrueWidgetAutoOpen?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for autoGenerateTitle */
+  countUniqueValuesAutoGenerateTitle?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for avatar */
+  countUniqueValuesAvatar?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for backgroundColor */
+  countUniqueValuesBackgroundColor?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for chatWindowStyle */
+  countUniqueValuesChatWindowStyle?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for conversationMode */
+  countUniqueValuesConversationMode?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for createdAt */
+  countUniqueValuesCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for createdBy */
+  countUniqueValuesCreatedBy?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for creativity */
+  countUniqueValuesCreativity?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for deletedAt */
+  countUniqueValuesDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for department */
+  countUniqueValuesDepartment?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for description */
+  countUniqueValuesDescription?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for enableFunctionCalling */
+  countUniqueValuesEnableFunctionCalling?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for enableHistorySummary */
+  countUniqueValuesEnableHistorySummary?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for enableInternet */
+  countUniqueValuesEnableInternet?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for enableRAG */
+  countUniqueValuesEnableRAG?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for expressionDivergence */
+  countUniqueValuesExpressionDivergence?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for historyMessageLimit */
+  countUniqueValuesHistoryMessageLimit?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for id */
+  countUniqueValuesId?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for inputPreprocessing */
+  countUniqueValuesInputPreprocessing?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for isActive */
+  countUniqueValuesIsActive?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for isDefault */
+  countUniqueValuesIsDefault?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for isWidgetEnabled */
+  countUniqueValuesIsWidgetEnabled?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for isWidgetSelected */
+  countUniqueValuesIsWidgetSelected?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for maxTokens */
+  countUniqueValuesMaxTokens?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for messageThreshold */
+  countUniqueValuesMessageThreshold?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for metadata */
+  countUniqueValuesMetadata?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for model */
+  countUniqueValuesModel?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for name */
+  countUniqueValuesName?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for openingQuestions */
+  countUniqueValuesOpeningQuestions?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for openness */
+  countUniqueValuesOpenness?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for position */
+  countUniqueValuesPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for providerModelName */
+  countUniqueValuesProviderModelName?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for systemPrompt */
+  countUniqueValuesSystemPrompt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for tags */
+  countUniqueValuesTags?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for updatedAt */
+  countUniqueValuesUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for updatedBy */
+  countUniqueValuesUpdatedBy?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for vocabularyRichness */
+  countUniqueValuesVocabularyRichness?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for widgetAutoOpen */
+  countUniqueValuesWidgetAutoOpen?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for widgetGreeting */
+  countUniqueValuesWidgetGreeting?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for widgetPosition */
+  countUniqueValuesWidgetPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for widgetSize */
+  countUniqueValuesWidgetSize?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for widgetTheme */
+  countUniqueValuesWidgetTheme?: Maybe<Scalars['Int']['output']>;
+  edges?: Maybe<Array<AiAgentEdge>>;
+  /** Latest date contained in the field createdAt */
+  maxCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Maximum amount contained in the field creativity */
+  maxCreativity?: Maybe<Scalars['Float']['output']>;
+  /** Latest date contained in the field deletedAt */
+  maxDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Maximum amount contained in the field expressionDivergence */
+  maxExpressionDivergence?: Maybe<Scalars['Float']['output']>;
+  /** Maximum amount contained in the field historyMessageLimit */
+  maxHistoryMessageLimit?: Maybe<Scalars['Float']['output']>;
+  /** Maximum amount contained in the field maxTokens */
+  maxMaxTokens?: Maybe<Scalars['Float']['output']>;
+  /** Maximum amount contained in the field messageThreshold */
+  maxMessageThreshold?: Maybe<Scalars['Float']['output']>;
+  /** Maximum amount contained in the field openness */
+  maxOpenness?: Maybe<Scalars['Float']['output']>;
+  /** Latest date contained in the field updatedAt */
+  maxUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Maximum amount contained in the field vocabularyRichness */
+  maxVocabularyRichness?: Maybe<Scalars['Float']['output']>;
+  /** Earliest date contained in the field createdAt */
+  minCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Minimum amount contained in the field creativity */
+  minCreativity?: Maybe<Scalars['Float']['output']>;
+  /** Earliest date contained in the field deletedAt */
+  minDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Minimum amount contained in the field expressionDivergence */
+  minExpressionDivergence?: Maybe<Scalars['Float']['output']>;
+  /** Minimum amount contained in the field historyMessageLimit */
+  minHistoryMessageLimit?: Maybe<Scalars['Float']['output']>;
+  /** Minimum amount contained in the field maxTokens */
+  minMaxTokens?: Maybe<Scalars['Float']['output']>;
+  /** Minimum amount contained in the field messageThreshold */
+  minMessageThreshold?: Maybe<Scalars['Float']['output']>;
+  /** Minimum amount contained in the field openness */
+  minOpenness?: Maybe<Scalars['Float']['output']>;
+  /** Earliest date contained in the field updatedAt */
+  minUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Minimum amount contained in the field vocabularyRichness */
+  minVocabularyRichness?: Maybe<Scalars['Float']['output']>;
+  pageInfo?: Maybe<PageInfo>;
+  /** Percentage of empty values for autoGenerateTitle */
+  percentageEmptyAutoGenerateTitle?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for avatar */
+  percentageEmptyAvatar?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for backgroundColor */
+  percentageEmptyBackgroundColor?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for chatWindowStyle */
+  percentageEmptyChatWindowStyle?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for conversationMode */
+  percentageEmptyConversationMode?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for createdAt */
+  percentageEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for createdBy */
+  percentageEmptyCreatedBy?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for creativity */
+  percentageEmptyCreativity?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for deletedAt */
+  percentageEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for department */
+  percentageEmptyDepartment?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for description */
+  percentageEmptyDescription?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for enableFunctionCalling */
+  percentageEmptyEnableFunctionCalling?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for enableHistorySummary */
+  percentageEmptyEnableHistorySummary?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for enableInternet */
+  percentageEmptyEnableInternet?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for enableRAG */
+  percentageEmptyEnableRAG?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for expressionDivergence */
+  percentageEmptyExpressionDivergence?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for historyMessageLimit */
+  percentageEmptyHistoryMessageLimit?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for id */
+  percentageEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for inputPreprocessing */
+  percentageEmptyInputPreprocessing?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for isActive */
+  percentageEmptyIsActive?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for isDefault */
+  percentageEmptyIsDefault?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for isWidgetEnabled */
+  percentageEmptyIsWidgetEnabled?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for isWidgetSelected */
+  percentageEmptyIsWidgetSelected?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for maxTokens */
+  percentageEmptyMaxTokens?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for messageThreshold */
+  percentageEmptyMessageThreshold?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for metadata */
+  percentageEmptyMetadata?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for model */
+  percentageEmptyModel?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for name */
+  percentageEmptyName?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for openingQuestions */
+  percentageEmptyOpeningQuestions?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for openness */
+  percentageEmptyOpenness?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for position */
+  percentageEmptyPosition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for providerModelName */
+  percentageEmptyProviderModelName?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for systemPrompt */
+  percentageEmptySystemPrompt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for tags */
+  percentageEmptyTags?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for updatedAt */
+  percentageEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for updatedBy */
+  percentageEmptyUpdatedBy?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for vocabularyRichness */
+  percentageEmptyVocabularyRichness?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for widgetAutoOpen */
+  percentageEmptyWidgetAutoOpen?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for widgetGreeting */
+  percentageEmptyWidgetGreeting?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for widgetPosition */
+  percentageEmptyWidgetPosition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for widgetSize */
+  percentageEmptyWidgetSize?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for widgetTheme */
+  percentageEmptyWidgetTheme?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for autoGenerateTitle */
+  percentageNotEmptyAutoGenerateTitle?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for avatar */
+  percentageNotEmptyAvatar?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for backgroundColor */
+  percentageNotEmptyBackgroundColor?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for chatWindowStyle */
+  percentageNotEmptyChatWindowStyle?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for conversationMode */
+  percentageNotEmptyConversationMode?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for createdAt */
+  percentageNotEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for createdBy */
+  percentageNotEmptyCreatedBy?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for creativity */
+  percentageNotEmptyCreativity?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for deletedAt */
+  percentageNotEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for department */
+  percentageNotEmptyDepartment?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for description */
+  percentageNotEmptyDescription?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for enableFunctionCalling */
+  percentageNotEmptyEnableFunctionCalling?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for enableHistorySummary */
+  percentageNotEmptyEnableHistorySummary?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for enableInternet */
+  percentageNotEmptyEnableInternet?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for enableRAG */
+  percentageNotEmptyEnableRAG?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for expressionDivergence */
+  percentageNotEmptyExpressionDivergence?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for historyMessageLimit */
+  percentageNotEmptyHistoryMessageLimit?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for id */
+  percentageNotEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for inputPreprocessing */
+  percentageNotEmptyInputPreprocessing?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for isActive */
+  percentageNotEmptyIsActive?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for isDefault */
+  percentageNotEmptyIsDefault?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for isWidgetEnabled */
+  percentageNotEmptyIsWidgetEnabled?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for isWidgetSelected */
+  percentageNotEmptyIsWidgetSelected?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for maxTokens */
+  percentageNotEmptyMaxTokens?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for messageThreshold */
+  percentageNotEmptyMessageThreshold?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for metadata */
+  percentageNotEmptyMetadata?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for model */
+  percentageNotEmptyModel?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for name */
+  percentageNotEmptyName?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for openingQuestions */
+  percentageNotEmptyOpeningQuestions?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for openness */
+  percentageNotEmptyOpenness?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for position */
+  percentageNotEmptyPosition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for providerModelName */
+  percentageNotEmptyProviderModelName?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for systemPrompt */
+  percentageNotEmptySystemPrompt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for tags */
+  percentageNotEmptyTags?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for updatedAt */
+  percentageNotEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for updatedBy */
+  percentageNotEmptyUpdatedBy?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for vocabularyRichness */
+  percentageNotEmptyVocabularyRichness?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for widgetAutoOpen */
+  percentageNotEmptyWidgetAutoOpen?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for widgetGreeting */
+  percentageNotEmptyWidgetGreeting?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for widgetPosition */
+  percentageNotEmptyWidgetPosition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for widgetSize */
+  percentageNotEmptyWidgetSize?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for widgetTheme */
+  percentageNotEmptyWidgetTheme?: Maybe<Scalars['Float']['output']>;
+  /** Sum of amounts contained in the field creativity */
+  sumCreativity?: Maybe<Scalars['Float']['output']>;
+  /** Sum of amounts contained in the field expressionDivergence */
+  sumExpressionDivergence?: Maybe<Scalars['Float']['output']>;
+  /** Sum of amounts contained in the field historyMessageLimit */
+  sumHistoryMessageLimit?: Maybe<Scalars['Float']['output']>;
+  /** Sum of amounts contained in the field maxTokens */
+  sumMaxTokens?: Maybe<Scalars['Float']['output']>;
+  /** Sum of amounts contained in the field messageThreshold */
+  sumMessageThreshold?: Maybe<Scalars['Float']['output']>;
+  /** Sum of amounts contained in the field openness */
+  sumOpenness?: Maybe<Scalars['Float']['output']>;
+  /** Sum of amounts contained in the field vocabularyRichness */
+  sumVocabularyRichness?: Maybe<Scalars['Float']['output']>;
+  /** Total number of records in the connection */
+  totalCount?: Maybe<Scalars['Int']['output']>;
+};
+
+/** How the assistant processes conversations */
+export enum AiAgentConversationModeEnum {
+  /** Chat Mode */
+  chat = 'chat',
+  /** Document Mode */
+  document = 'document'
+}
+
+export type AiAgentConversationModeEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<AiAgentConversationModeEnum>>>;
+  eq?: InputMaybe<AiAgentConversationModeEnum>;
+  in?: InputMaybe<Array<InputMaybe<AiAgentConversationModeEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<AiAgentConversationModeEnum>;
+};
+
+/** AI Assistant Configuration */
+export type AiAgentCreateInput = {
+  /** Selected AI model for this assistant */
+  aiModel?: InputMaybe<Scalars['ID']['input']>;
+  /** Selected AI model for this assistant */
+  aiModelId?: InputMaybe<Scalars['ID']['input']>;
+  /** Automatically generate conversation titles */
+  autoGenerateTitle?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Avatar URL or emoji for the assistant */
+  avatar?: InputMaybe<Scalars['String']['input']>;
+  /** Background color for the assistant UI */
+  backgroundColor?: InputMaybe<Scalars['String']['input']>;
+  /** Style of the chat interface */
+  chatWindowStyle?: InputMaybe<AiAgentChatWindowStyleEnum>;
+  /** How the assistant processes conversations */
+  conversationMode?: InputMaybe<AiAgentConversationModeEnum>;
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** The creator of the agent */
+  createdBy?: InputMaybe<ActorCreateInput>;
+  /** Creativity setting - higher values make responses more creative */
+  creativity?: InputMaybe<Scalars['Float']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Department that owns this AI agent */
+  department?: InputMaybe<AiAgentDepartmentEnum>;
+  /** Brief description of the assistant's purpose */
+  description?: InputMaybe<Scalars['String']['input']>;
+  /** Whether to enable function calling */
+  enableFunctionCalling?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Automatically summarize long conversation history */
+  enableHistorySummary?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Whether to allow internet search */
+  enableInternet?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Whether to use RAG for responses */
+  enableRAG?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Frequency penalty - tendency to use varied expressions */
+  expressionDivergence?: InputMaybe<Scalars['Float']['input']>;
+  /** Number of previous messages to include in context */
+  historyMessageLimit?: InputMaybe<Scalars['Float']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Template for preprocessing user input */
+  inputPreprocessing?: InputMaybe<Scalars['String']['input']>;
+  /** Whether this assistant is currently active */
+  isActive?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Whether this is the default assistant */
+  isDefault?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Show this agent as a widget in the bottom right corner */
+  isWidgetEnabled?: InputMaybe<Scalars['Boolean']['input']>;
+  /** This agent is currently selected to display in the widget */
+  isWidgetSelected?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Maximum number of tokens in response */
+  maxTokens?: InputMaybe<Scalars['Float']['input']>;
+  /** Auto-generate title when message count exceeds this */
+  messageThreshold?: InputMaybe<Scalars['Float']['input']>;
+  /** Additional agent configuration */
+  metadata?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** AI model to use */
+  model?: InputMaybe<Scalars['String']['input']>;
+  /** Agent name */
+  name?: InputMaybe<Scalars['String']['input']>;
+  /** Suggested questions displayed at conversation start */
+  openingQuestions?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Top-p setting - how many potential answers to consider */
+  openness?: InputMaybe<Scalars['Float']['input']>;
+  /** Agent position */
+  position?: InputMaybe<Scalars['Position']['input']>;
+  /** Direct provider model name (e.g., gpt-4, gemini-pro) */
+  providerModelName?: InputMaybe<Scalars['String']['input']>;
+  /** Detailed role setup including description, capabilities, expertise, experience, personality, goals, and resources */
+  systemPrompt?: InputMaybe<Scalars['String']['input']>;
+  /** Tags for categorizing the assistant */
+  tags?: InputMaybe<Array<InputMaybe<AiAgentTagsEnum>>>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** The last person who updated the agent */
+  updatedBy?: InputMaybe<ActorCreateInput>;
+  /** Presence penalty - diversity of vocabulary used */
+  vocabularyRichness?: InputMaybe<Scalars['Float']['input']>;
+  /** Automatically open widget when page loads */
+  widgetAutoOpen?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Custom greeting message for widget users */
+  widgetGreeting?: InputMaybe<Scalars['String']['input']>;
+  /** Position of the widget on screen */
+  widgetPosition?: InputMaybe<AiAgentWidgetPositionEnum>;
+  /** Size of the chat widget */
+  widgetSize?: InputMaybe<AiAgentWidgetSizeEnum>;
+  /** Visual theme for the widget */
+  widgetTheme?: InputMaybe<AiAgentWidgetThemeEnum>;
+};
+
+/** Department that owns this AI agent */
+export enum AiAgentDepartmentEnum {
+  /** Engineering */
+  engineering = 'engineering',
+  /** Finance */
+  finance = 'finance',
+  /** General/Shared */
+  general = 'general',
+  /** Human Resources */
+  hr = 'hr',
+  /** Marketing */
+  marketing = 'marketing',
+  /** Sales */
+  sales = 'sales',
+  /** Support */
+  support = 'support'
+}
+
+export type AiAgentDepartmentEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<AiAgentDepartmentEnum>>>;
+  eq?: InputMaybe<AiAgentDepartmentEnum>;
+  in?: InputMaybe<Array<InputMaybe<AiAgentDepartmentEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<AiAgentDepartmentEnum>;
+};
+
+/** AI Assistant Configuration */
+export type AiAgentEdge = {
+  __typename?: 'AiAgentEdge';
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  node?: Maybe<AiAgent>;
+};
+
+/** AI Assistant Configuration */
+export type AiAgentFilterInput = {
+  /** Selected AI model for this assistant */
+  aiModel?: InputMaybe<UuidFilter>;
+  /** Selected AI model for this assistant */
+  aiModelId?: InputMaybe<UuidFilter>;
+  and?: InputMaybe<Array<InputMaybe<AiAgentFilterInput>>>;
+  /** Automatically generate conversation titles */
+  autoGenerateTitle?: InputMaybe<BooleanFilter>;
+  /** Avatar URL or emoji for the assistant */
+  avatar?: InputMaybe<StringFilter>;
+  /** Background color for the assistant UI */
+  backgroundColor?: InputMaybe<StringFilter>;
+  /** Style of the chat interface */
+  chatWindowStyle?: InputMaybe<AiAgentChatWindowStyleEnumFilter>;
+  /** How the assistant processes conversations */
+  conversationMode?: InputMaybe<AiAgentConversationModeEnumFilter>;
+  /** Creation date */
+  createdAt?: InputMaybe<DateFilter>;
+  /** The creator of the agent */
+  createdBy?: InputMaybe<ActorFilterInput>;
+  /** Creativity setting - higher values make responses more creative */
+  creativity?: InputMaybe<FloatFilter>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<DateFilter>;
+  /** Department that owns this AI agent */
+  department?: InputMaybe<AiAgentDepartmentEnumFilter>;
+  /** Brief description of the assistant's purpose */
+  description?: InputMaybe<StringFilter>;
+  /** Whether to enable function calling */
+  enableFunctionCalling?: InputMaybe<BooleanFilter>;
+  /** Automatically summarize long conversation history */
+  enableHistorySummary?: InputMaybe<BooleanFilter>;
+  /** Whether to allow internet search */
+  enableInternet?: InputMaybe<BooleanFilter>;
+  /** Whether to use RAG for responses */
+  enableRAG?: InputMaybe<BooleanFilter>;
+  /** Frequency penalty - tendency to use varied expressions */
+  expressionDivergence?: InputMaybe<FloatFilter>;
+  /** Number of previous messages to include in context */
+  historyMessageLimit?: InputMaybe<FloatFilter>;
+  /** Id */
+  id?: InputMaybe<UuidFilter>;
+  /** Template for preprocessing user input */
+  inputPreprocessing?: InputMaybe<StringFilter>;
+  /** Whether this assistant is currently active */
+  isActive?: InputMaybe<BooleanFilter>;
+  /** Whether this is the default assistant */
+  isDefault?: InputMaybe<BooleanFilter>;
+  /** Show this agent as a widget in the bottom right corner */
+  isWidgetEnabled?: InputMaybe<BooleanFilter>;
+  /** This agent is currently selected to display in the widget */
+  isWidgetSelected?: InputMaybe<BooleanFilter>;
+  /** Maximum number of tokens in response */
+  maxTokens?: InputMaybe<FloatFilter>;
+  /** Auto-generate title when message count exceeds this */
+  messageThreshold?: InputMaybe<FloatFilter>;
+  /** Additional agent configuration */
+  metadata?: InputMaybe<RawJsonFilter>;
+  /** AI model to use */
+  model?: InputMaybe<StringFilter>;
+  /** Agent name */
+  name?: InputMaybe<StringFilter>;
+  not?: InputMaybe<AiAgentFilterInput>;
+  /** Suggested questions displayed at conversation start */
+  openingQuestions?: InputMaybe<RawJsonFilter>;
+  /** Top-p setting - how many potential answers to consider */
+  openness?: InputMaybe<FloatFilter>;
+  or?: InputMaybe<Array<InputMaybe<AiAgentFilterInput>>>;
+  /** Agent position */
+  position?: InputMaybe<FloatFilter>;
+  /** Direct provider model name (e.g., gpt-4, gemini-pro) */
+  providerModelName?: InputMaybe<StringFilter>;
+  /** Detailed role setup including description, capabilities, expertise, experience, personality, goals, and resources */
+  systemPrompt?: InputMaybe<StringFilter>;
+  /** Tags for categorizing the assistant */
+  tags?: InputMaybe<AiAgentTagsEnumFilter>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<DateFilter>;
+  /** The last person who updated the agent */
+  updatedBy?: InputMaybe<ActorFilterInput>;
+  /** Presence penalty - diversity of vocabulary used */
+  vocabularyRichness?: InputMaybe<FloatFilter>;
+  /** Automatically open widget when page loads */
+  widgetAutoOpen?: InputMaybe<BooleanFilter>;
+  /** Custom greeting message for widget users */
+  widgetGreeting?: InputMaybe<StringFilter>;
+  /** Position of the widget on screen */
+  widgetPosition?: InputMaybe<AiAgentWidgetPositionEnumFilter>;
+  /** Size of the chat widget */
+  widgetSize?: InputMaybe<AiAgentWidgetSizeEnumFilter>;
+  /** Visual theme for the widget */
+  widgetTheme?: InputMaybe<AiAgentWidgetThemeEnumFilter>;
+};
+
+/** AI Assistant Configuration */
+export type AiAgentOrderByInput = {
+  /** Selected AI model for this assistant */
+  aiModel?: InputMaybe<OrderByDirection>;
+  /** Selected AI model for this assistant */
+  aiModelId?: InputMaybe<OrderByDirection>;
+  /** Automatically generate conversation titles */
+  autoGenerateTitle?: InputMaybe<OrderByDirection>;
+  /** Avatar URL or emoji for the assistant */
+  avatar?: InputMaybe<OrderByDirection>;
+  /** Background color for the assistant UI */
+  backgroundColor?: InputMaybe<OrderByDirection>;
+  /** Style of the chat interface */
+  chatWindowStyle?: InputMaybe<OrderByDirection>;
+  /** How the assistant processes conversations */
+  conversationMode?: InputMaybe<OrderByDirection>;
+  /** Creation date */
+  createdAt?: InputMaybe<OrderByDirection>;
+  /** The creator of the agent */
+  createdBy?: InputMaybe<ActorOrderByInput>;
+  /** Creativity setting - higher values make responses more creative */
+  creativity?: InputMaybe<OrderByDirection>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<OrderByDirection>;
+  /** Department that owns this AI agent */
+  department?: InputMaybe<OrderByDirection>;
+  /** Brief description of the assistant's purpose */
+  description?: InputMaybe<OrderByDirection>;
+  /** Whether to enable function calling */
+  enableFunctionCalling?: InputMaybe<OrderByDirection>;
+  /** Automatically summarize long conversation history */
+  enableHistorySummary?: InputMaybe<OrderByDirection>;
+  /** Whether to allow internet search */
+  enableInternet?: InputMaybe<OrderByDirection>;
+  /** Whether to use RAG for responses */
+  enableRAG?: InputMaybe<OrderByDirection>;
+  /** Frequency penalty - tendency to use varied expressions */
+  expressionDivergence?: InputMaybe<OrderByDirection>;
+  /** Number of previous messages to include in context */
+  historyMessageLimit?: InputMaybe<OrderByDirection>;
+  /** Id */
+  id?: InputMaybe<OrderByDirection>;
+  /** Template for preprocessing user input */
+  inputPreprocessing?: InputMaybe<OrderByDirection>;
+  /** Whether this assistant is currently active */
+  isActive?: InputMaybe<OrderByDirection>;
+  /** Whether this is the default assistant */
+  isDefault?: InputMaybe<OrderByDirection>;
+  /** Show this agent as a widget in the bottom right corner */
+  isWidgetEnabled?: InputMaybe<OrderByDirection>;
+  /** This agent is currently selected to display in the widget */
+  isWidgetSelected?: InputMaybe<OrderByDirection>;
+  /** Maximum number of tokens in response */
+  maxTokens?: InputMaybe<OrderByDirection>;
+  /** Auto-generate title when message count exceeds this */
+  messageThreshold?: InputMaybe<OrderByDirection>;
+  /** Additional agent configuration */
+  metadata?: InputMaybe<OrderByDirection>;
+  /** AI model to use */
+  model?: InputMaybe<OrderByDirection>;
+  /** Agent name */
+  name?: InputMaybe<OrderByDirection>;
+  /** Suggested questions displayed at conversation start */
+  openingQuestions?: InputMaybe<OrderByDirection>;
+  /** Top-p setting - how many potential answers to consider */
+  openness?: InputMaybe<OrderByDirection>;
+  /** Agent position */
+  position?: InputMaybe<OrderByDirection>;
+  /** Direct provider model name (e.g., gpt-4, gemini-pro) */
+  providerModelName?: InputMaybe<OrderByDirection>;
+  /** Detailed role setup including description, capabilities, expertise, experience, personality, goals, and resources */
+  systemPrompt?: InputMaybe<OrderByDirection>;
+  /** Tags for categorizing the assistant */
+  tags?: InputMaybe<Array<InputMaybe<OrderByDirection>>>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<OrderByDirection>;
+  /** The last person who updated the agent */
+  updatedBy?: InputMaybe<ActorOrderByInput>;
+  /** Presence penalty - diversity of vocabulary used */
+  vocabularyRichness?: InputMaybe<OrderByDirection>;
+  /** Automatically open widget when page loads */
+  widgetAutoOpen?: InputMaybe<OrderByDirection>;
+  /** Custom greeting message for widget users */
+  widgetGreeting?: InputMaybe<OrderByDirection>;
+  /** Position of the widget on screen */
+  widgetPosition?: InputMaybe<OrderByDirection>;
+  /** Size of the chat widget */
+  widgetSize?: InputMaybe<OrderByDirection>;
+  /** Visual theme for the widget */
+  widgetTheme?: InputMaybe<OrderByDirection>;
+};
+
+/** Tags for categorizing the assistant */
+export enum AiAgentTagsEnum {
+  /** Content */
+  content = 'content',
+  /** Customer Support */
+  customerSupport = 'customerSupport',
+  /** General */
+  general = 'general',
+  /** Marketing */
+  marketing = 'marketing',
+  /** Sales */
+  sales = 'sales',
+  /** Technical */
+  technical = 'technical'
+}
+
+export type AiAgentTagsEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<AiAgentTagsEnum>>>;
+  eq?: InputMaybe<AiAgentTagsEnum>;
+  in?: InputMaybe<Array<InputMaybe<AiAgentTagsEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<AiAgentTagsEnum>;
+};
+
+/** AI Assistant Configuration */
+export type AiAgentUpdateInput = {
+  /** Selected AI model for this assistant */
+  aiModel?: InputMaybe<Scalars['ID']['input']>;
+  /** Selected AI model for this assistant */
+  aiModelId?: InputMaybe<Scalars['ID']['input']>;
+  /** Automatically generate conversation titles */
+  autoGenerateTitle?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Avatar URL or emoji for the assistant */
+  avatar?: InputMaybe<Scalars['String']['input']>;
+  /** Background color for the assistant UI */
+  backgroundColor?: InputMaybe<Scalars['String']['input']>;
+  /** Style of the chat interface */
+  chatWindowStyle?: InputMaybe<AiAgentChatWindowStyleEnum>;
+  /** How the assistant processes conversations */
+  conversationMode?: InputMaybe<AiAgentConversationModeEnum>;
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** The creator of the agent */
+  createdBy?: InputMaybe<ActorUpdateInput>;
+  /** Creativity setting - higher values make responses more creative */
+  creativity?: InputMaybe<Scalars['Float']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Department that owns this AI agent */
+  department?: InputMaybe<AiAgentDepartmentEnum>;
+  /** Brief description of the assistant's purpose */
+  description?: InputMaybe<Scalars['String']['input']>;
+  /** Whether to enable function calling */
+  enableFunctionCalling?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Automatically summarize long conversation history */
+  enableHistorySummary?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Whether to allow internet search */
+  enableInternet?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Whether to use RAG for responses */
+  enableRAG?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Frequency penalty - tendency to use varied expressions */
+  expressionDivergence?: InputMaybe<Scalars['Float']['input']>;
+  /** Number of previous messages to include in context */
+  historyMessageLimit?: InputMaybe<Scalars['Float']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Template for preprocessing user input */
+  inputPreprocessing?: InputMaybe<Scalars['String']['input']>;
+  /** Whether this assistant is currently active */
+  isActive?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Whether this is the default assistant */
+  isDefault?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Show this agent as a widget in the bottom right corner */
+  isWidgetEnabled?: InputMaybe<Scalars['Boolean']['input']>;
+  /** This agent is currently selected to display in the widget */
+  isWidgetSelected?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Maximum number of tokens in response */
+  maxTokens?: InputMaybe<Scalars['Float']['input']>;
+  /** Auto-generate title when message count exceeds this */
+  messageThreshold?: InputMaybe<Scalars['Float']['input']>;
+  /** Additional agent configuration */
+  metadata?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** AI model to use */
+  model?: InputMaybe<Scalars['String']['input']>;
+  /** Agent name */
+  name?: InputMaybe<Scalars['String']['input']>;
+  /** Suggested questions displayed at conversation start */
+  openingQuestions?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Top-p setting - how many potential answers to consider */
+  openness?: InputMaybe<Scalars['Float']['input']>;
+  /** Agent position */
+  position?: InputMaybe<Scalars['Position']['input']>;
+  /** Direct provider model name (e.g., gpt-4, gemini-pro) */
+  providerModelName?: InputMaybe<Scalars['String']['input']>;
+  /** Detailed role setup including description, capabilities, expertise, experience, personality, goals, and resources */
+  systemPrompt?: InputMaybe<Scalars['String']['input']>;
+  /** Tags for categorizing the assistant */
+  tags?: InputMaybe<Array<InputMaybe<AiAgentTagsEnum>>>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** The last person who updated the agent */
+  updatedBy?: InputMaybe<ActorUpdateInput>;
+  /** Presence penalty - diversity of vocabulary used */
+  vocabularyRichness?: InputMaybe<Scalars['Float']['input']>;
+  /** Automatically open widget when page loads */
+  widgetAutoOpen?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Custom greeting message for widget users */
+  widgetGreeting?: InputMaybe<Scalars['String']['input']>;
+  /** Position of the widget on screen */
+  widgetPosition?: InputMaybe<AiAgentWidgetPositionEnum>;
+  /** Size of the chat widget */
+  widgetSize?: InputMaybe<AiAgentWidgetSizeEnum>;
+  /** Visual theme for the widget */
+  widgetTheme?: InputMaybe<AiAgentWidgetThemeEnum>;
+};
+
+/** Position of the widget on screen */
+export enum AiAgentWidgetPositionEnum {
+  /** Bottom Left */
+  BOTTOM_LEFT = 'BOTTOM_LEFT',
+  /** Bottom Right */
+  BOTTOM_RIGHT = 'BOTTOM_RIGHT',
+  /** Top Left */
+  TOP_LEFT = 'TOP_LEFT',
+  /** Top Right */
+  TOP_RIGHT = 'TOP_RIGHT'
+}
+
+export type AiAgentWidgetPositionEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<AiAgentWidgetPositionEnum>>>;
+  eq?: InputMaybe<AiAgentWidgetPositionEnum>;
+  in?: InputMaybe<Array<InputMaybe<AiAgentWidgetPositionEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<AiAgentWidgetPositionEnum>;
+};
+
+/** Size of the chat widget */
+export enum AiAgentWidgetSizeEnum {
+  /** Large */
+  large = 'large',
+  /** Medium */
+  medium = 'medium',
+  /** Small */
+  small = 'small'
+}
+
+export type AiAgentWidgetSizeEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<AiAgentWidgetSizeEnum>>>;
+  eq?: InputMaybe<AiAgentWidgetSizeEnum>;
+  in?: InputMaybe<Array<InputMaybe<AiAgentWidgetSizeEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<AiAgentWidgetSizeEnum>;
+};
+
+/** Visual theme for the widget */
+export enum AiAgentWidgetThemeEnum {
+  /** Auto (System) */
+  auto = 'auto',
+  /** Dark */
+  dark = 'dark',
+  /** Light */
+  light = 'light'
+}
+
+export type AiAgentWidgetThemeEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<AiAgentWidgetThemeEnum>>>;
+  eq?: InputMaybe<AiAgentWidgetThemeEnum>;
+  in?: InputMaybe<Array<InputMaybe<AiAgentWidgetThemeEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<AiAgentWidgetThemeEnum>;
+};
+
+/** AI-generated alerts for critical business situations */
+export type AiAlert = {
+  __typename?: 'AiAlert';
+  /** When the alert was acknowledged */
+  acknowledgedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** User who acknowledged the alert */
+  acknowledgedById?: Maybe<Scalars['UUID']['output']>;
+  /** Entities affected by this alert */
+  affectedEntities?: Maybe<Scalars['RawJSONScalar']['output']>;
+  /** AI model used for generation */
+  aiModel?: Maybe<Scalars['String']['output']>;
+  /** Type of alert */
+  alertType?: Maybe<AiAlertAlertTypeEnum>;
+  /** When the alert should auto-resolve */
+  autoResolveAt?: Maybe<Scalars['DateTime']['output']>;
+  /** AI confidence score (0-1) */
+  confidenceScore?: Maybe<Scalars['Float']['output']>;
+  /** Creation date */
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  /** The creator of the record */
+  createdBy?: Maybe<Actor>;
+  /** Date when the record was deleted */
+  deletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Additional feedback comment */
+  feedbackComment?: Maybe<Scalars['String']['output']>;
+  /** Id */
+  id?: Maybe<Scalars['UUID']['output']>;
+  /** Alert message */
+  message?: Maybe<Scalars['String']['output']>;
+  /** Alert position */
+  position?: Maybe<Scalars['Position']['output']>;
+  /** Recommended actions to resolve the alert */
+  recommendedActions?: Maybe<Scalars['RawJSONScalar']['output']>;
+  /** Criteria for auto-resolution */
+  resolutionCriteria?: Maybe<Scalars['RawJSONScalar']['output']>;
+  /** When the alert was resolved */
+  resolvedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** User who resolved the alert */
+  resolvedById?: Maybe<Scalars['UUID']['output']>;
+  /** Alert severity level */
+  severity?: Maybe<AiAlertSeverityEnum>;
+  /** Alert status */
+  status?: Maybe<AiAlertStatusEnum>;
+  /** Alert title */
+  title?: Maybe<Scalars['String']['output']>;
+  /** Conditions that triggered the alert */
+  triggerCondition?: Maybe<Scalars['RawJSONScalar']['output']>;
+  /** Last time the record was changed */
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** User feedback on alert */
+  userFeedback?: Maybe<AiAlertUserFeedbackEnum>;
+};
+
+/** Type of alert */
+export enum AiAlertAlertTypeEnum {
+  /** Conversion Drop */
+  conversion_drop = 'conversion_drop',
+  /** Customer Churn Risk */
+  customer_churn_risk = 'customer_churn_risk',
+  /** Deal Stalled */
+  deal_stalled = 'deal_stalled',
+  /** High Value Lead */
+  high_value_lead = 'high_value_lead',
+  /** Overdue Follow-up */
+  overdue_followup = 'overdue_followup',
+  /** Revenue Risk */
+  revenue_risk = 'revenue_risk',
+  /** Urgent Leads */
+  urgent_leads = 'urgent_leads'
+}
+
+export type AiAlertAlertTypeEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<AiAlertAlertTypeEnum>>>;
+  eq?: InputMaybe<AiAlertAlertTypeEnum>;
+  in?: InputMaybe<Array<InputMaybe<AiAlertAlertTypeEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<AiAlertAlertTypeEnum>;
+};
+
+/** AI-generated alerts for critical business situations */
+export type AiAlertConnection = {
+  __typename?: 'AiAlertConnection';
+  /** Average amount contained in the field confidenceScore */
+  avgConfidenceScore?: Maybe<Scalars['Float']['output']>;
+  /** Number of empty values for acknowledgedAt */
+  countEmptyAcknowledgedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for acknowledgedById */
+  countEmptyAcknowledgedById?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for affectedEntities */
+  countEmptyAffectedEntities?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for aiModel */
+  countEmptyAiModel?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for alertType */
+  countEmptyAlertType?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for autoResolveAt */
+  countEmptyAutoResolveAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for confidenceScore */
+  countEmptyConfidenceScore?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for createdAt */
+  countEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for createdBy */
+  countEmptyCreatedBy?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for deletedAt */
+  countEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for feedbackComment */
+  countEmptyFeedbackComment?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for id */
+  countEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for message */
+  countEmptyMessage?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for position */
+  countEmptyPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for recommendedActions */
+  countEmptyRecommendedActions?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for resolutionCriteria */
+  countEmptyResolutionCriteria?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for resolvedAt */
+  countEmptyResolvedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for resolvedById */
+  countEmptyResolvedById?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for severity */
+  countEmptySeverity?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for status */
+  countEmptyStatus?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for title */
+  countEmptyTitle?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for triggerCondition */
+  countEmptyTriggerCondition?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for updatedAt */
+  countEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for userFeedback */
+  countEmptyUserFeedback?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for acknowledgedAt */
+  countNotEmptyAcknowledgedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for acknowledgedById */
+  countNotEmptyAcknowledgedById?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for affectedEntities */
+  countNotEmptyAffectedEntities?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for aiModel */
+  countNotEmptyAiModel?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for alertType */
+  countNotEmptyAlertType?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for autoResolveAt */
+  countNotEmptyAutoResolveAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for confidenceScore */
+  countNotEmptyConfidenceScore?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for createdAt */
+  countNotEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for createdBy */
+  countNotEmptyCreatedBy?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for deletedAt */
+  countNotEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for feedbackComment */
+  countNotEmptyFeedbackComment?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for id */
+  countNotEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for message */
+  countNotEmptyMessage?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for position */
+  countNotEmptyPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for recommendedActions */
+  countNotEmptyRecommendedActions?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for resolutionCriteria */
+  countNotEmptyResolutionCriteria?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for resolvedAt */
+  countNotEmptyResolvedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for resolvedById */
+  countNotEmptyResolvedById?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for severity */
+  countNotEmptySeverity?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for status */
+  countNotEmptyStatus?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for title */
+  countNotEmptyTitle?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for triggerCondition */
+  countNotEmptyTriggerCondition?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for updatedAt */
+  countNotEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for userFeedback */
+  countNotEmptyUserFeedback?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for acknowledgedAt */
+  countUniqueValuesAcknowledgedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for acknowledgedById */
+  countUniqueValuesAcknowledgedById?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for affectedEntities */
+  countUniqueValuesAffectedEntities?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for aiModel */
+  countUniqueValuesAiModel?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for alertType */
+  countUniqueValuesAlertType?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for autoResolveAt */
+  countUniqueValuesAutoResolveAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for confidenceScore */
+  countUniqueValuesConfidenceScore?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for createdAt */
+  countUniqueValuesCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for createdBy */
+  countUniqueValuesCreatedBy?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for deletedAt */
+  countUniqueValuesDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for feedbackComment */
+  countUniqueValuesFeedbackComment?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for id */
+  countUniqueValuesId?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for message */
+  countUniqueValuesMessage?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for position */
+  countUniqueValuesPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for recommendedActions */
+  countUniqueValuesRecommendedActions?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for resolutionCriteria */
+  countUniqueValuesResolutionCriteria?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for resolvedAt */
+  countUniqueValuesResolvedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for resolvedById */
+  countUniqueValuesResolvedById?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for severity */
+  countUniqueValuesSeverity?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for status */
+  countUniqueValuesStatus?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for title */
+  countUniqueValuesTitle?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for triggerCondition */
+  countUniqueValuesTriggerCondition?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for updatedAt */
+  countUniqueValuesUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for userFeedback */
+  countUniqueValuesUserFeedback?: Maybe<Scalars['Int']['output']>;
+  edges?: Maybe<Array<AiAlertEdge>>;
+  /** Latest date contained in the field acknowledgedAt */
+  maxAcknowledgedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field autoResolveAt */
+  maxAutoResolveAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Maximum amount contained in the field confidenceScore */
+  maxConfidenceScore?: Maybe<Scalars['Float']['output']>;
+  /** Latest date contained in the field createdAt */
+  maxCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field deletedAt */
+  maxDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field resolvedAt */
+  maxResolvedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field updatedAt */
+  maxUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field acknowledgedAt */
+  minAcknowledgedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field autoResolveAt */
+  minAutoResolveAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Minimum amount contained in the field confidenceScore */
+  minConfidenceScore?: Maybe<Scalars['Float']['output']>;
+  /** Earliest date contained in the field createdAt */
+  minCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field deletedAt */
+  minDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field resolvedAt */
+  minResolvedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field updatedAt */
+  minUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  pageInfo?: Maybe<PageInfo>;
+  /** Percentage of empty values for acknowledgedAt */
+  percentageEmptyAcknowledgedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for acknowledgedById */
+  percentageEmptyAcknowledgedById?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for affectedEntities */
+  percentageEmptyAffectedEntities?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for aiModel */
+  percentageEmptyAiModel?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for alertType */
+  percentageEmptyAlertType?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for autoResolveAt */
+  percentageEmptyAutoResolveAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for confidenceScore */
+  percentageEmptyConfidenceScore?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for createdAt */
+  percentageEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for createdBy */
+  percentageEmptyCreatedBy?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for deletedAt */
+  percentageEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for feedbackComment */
+  percentageEmptyFeedbackComment?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for id */
+  percentageEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for message */
+  percentageEmptyMessage?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for position */
+  percentageEmptyPosition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for recommendedActions */
+  percentageEmptyRecommendedActions?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for resolutionCriteria */
+  percentageEmptyResolutionCriteria?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for resolvedAt */
+  percentageEmptyResolvedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for resolvedById */
+  percentageEmptyResolvedById?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for severity */
+  percentageEmptySeverity?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for status */
+  percentageEmptyStatus?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for title */
+  percentageEmptyTitle?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for triggerCondition */
+  percentageEmptyTriggerCondition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for updatedAt */
+  percentageEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for userFeedback */
+  percentageEmptyUserFeedback?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for acknowledgedAt */
+  percentageNotEmptyAcknowledgedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for acknowledgedById */
+  percentageNotEmptyAcknowledgedById?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for affectedEntities */
+  percentageNotEmptyAffectedEntities?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for aiModel */
+  percentageNotEmptyAiModel?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for alertType */
+  percentageNotEmptyAlertType?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for autoResolveAt */
+  percentageNotEmptyAutoResolveAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for confidenceScore */
+  percentageNotEmptyConfidenceScore?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for createdAt */
+  percentageNotEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for createdBy */
+  percentageNotEmptyCreatedBy?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for deletedAt */
+  percentageNotEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for feedbackComment */
+  percentageNotEmptyFeedbackComment?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for id */
+  percentageNotEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for message */
+  percentageNotEmptyMessage?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for position */
+  percentageNotEmptyPosition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for recommendedActions */
+  percentageNotEmptyRecommendedActions?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for resolutionCriteria */
+  percentageNotEmptyResolutionCriteria?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for resolvedAt */
+  percentageNotEmptyResolvedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for resolvedById */
+  percentageNotEmptyResolvedById?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for severity */
+  percentageNotEmptySeverity?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for status */
+  percentageNotEmptyStatus?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for title */
+  percentageNotEmptyTitle?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for triggerCondition */
+  percentageNotEmptyTriggerCondition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for updatedAt */
+  percentageNotEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for userFeedback */
+  percentageNotEmptyUserFeedback?: Maybe<Scalars['Float']['output']>;
+  /** Sum of amounts contained in the field confidenceScore */
+  sumConfidenceScore?: Maybe<Scalars['Float']['output']>;
+  /** Total number of records in the connection */
+  totalCount?: Maybe<Scalars['Int']['output']>;
+};
+
+/** AI-generated alerts for critical business situations */
+export type AiAlertCreateInput = {
+  /** When the alert was acknowledged */
+  acknowledgedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** User who acknowledged the alert */
+  acknowledgedById?: InputMaybe<Scalars['UUID']['input']>;
+  /** Entities affected by this alert */
+  affectedEntities?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** AI model used for generation */
+  aiModel?: InputMaybe<Scalars['String']['input']>;
+  /** Type of alert */
+  alertType?: InputMaybe<AiAlertAlertTypeEnum>;
+  /** When the alert should auto-resolve */
+  autoResolveAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** AI confidence score (0-1) */
+  confidenceScore: Scalars['Float']['input'];
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** The creator of the record */
+  createdBy?: InputMaybe<ActorCreateInput>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Additional feedback comment */
+  feedbackComment?: InputMaybe<Scalars['String']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Alert message */
+  message?: InputMaybe<Scalars['String']['input']>;
+  /** Alert position */
+  position?: InputMaybe<Scalars['Position']['input']>;
+  /** Recommended actions to resolve the alert */
+  recommendedActions?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Criteria for auto-resolution */
+  resolutionCriteria?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** When the alert was resolved */
+  resolvedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** User who resolved the alert */
+  resolvedById?: InputMaybe<Scalars['UUID']['input']>;
+  /** Alert severity level */
+  severity?: InputMaybe<AiAlertSeverityEnum>;
+  /** Alert status */
+  status?: InputMaybe<AiAlertStatusEnum>;
+  /** Alert title */
+  title?: InputMaybe<Scalars['String']['input']>;
+  /** Conditions that triggered the alert */
+  triggerCondition: Scalars['RawJSONScalar']['input'];
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** User feedback on alert */
+  userFeedback?: InputMaybe<AiAlertUserFeedbackEnum>;
+};
+
+/** AI-generated alerts for critical business situations */
+export type AiAlertEdge = {
+  __typename?: 'AiAlertEdge';
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  node?: Maybe<AiAlert>;
+};
+
+/** AI-generated alerts for critical business situations */
+export type AiAlertFilterInput = {
+  /** When the alert was acknowledged */
+  acknowledgedAt?: InputMaybe<DateFilter>;
+  /** User who acknowledged the alert */
+  acknowledgedById?: InputMaybe<UuidFilter>;
+  /** Entities affected by this alert */
+  affectedEntities?: InputMaybe<RawJsonFilter>;
+  /** AI model used for generation */
+  aiModel?: InputMaybe<StringFilter>;
+  /** Type of alert */
+  alertType?: InputMaybe<AiAlertAlertTypeEnumFilter>;
+  and?: InputMaybe<Array<InputMaybe<AiAlertFilterInput>>>;
+  /** When the alert should auto-resolve */
+  autoResolveAt?: InputMaybe<DateFilter>;
+  /** AI confidence score (0-1) */
+  confidenceScore?: InputMaybe<FloatFilter>;
+  /** Creation date */
+  createdAt?: InputMaybe<DateFilter>;
+  /** The creator of the record */
+  createdBy?: InputMaybe<ActorFilterInput>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<DateFilter>;
+  /** Additional feedback comment */
+  feedbackComment?: InputMaybe<StringFilter>;
+  /** Id */
+  id?: InputMaybe<UuidFilter>;
+  /** Alert message */
+  message?: InputMaybe<StringFilter>;
+  not?: InputMaybe<AiAlertFilterInput>;
+  or?: InputMaybe<Array<InputMaybe<AiAlertFilterInput>>>;
+  /** Alert position */
+  position?: InputMaybe<FloatFilter>;
+  /** Recommended actions to resolve the alert */
+  recommendedActions?: InputMaybe<RawJsonFilter>;
+  /** Criteria for auto-resolution */
+  resolutionCriteria?: InputMaybe<RawJsonFilter>;
+  /** When the alert was resolved */
+  resolvedAt?: InputMaybe<DateFilter>;
+  /** User who resolved the alert */
+  resolvedById?: InputMaybe<UuidFilter>;
+  /** Alert severity level */
+  severity?: InputMaybe<AiAlertSeverityEnumFilter>;
+  /** Alert status */
+  status?: InputMaybe<AiAlertStatusEnumFilter>;
+  /** Alert title */
+  title?: InputMaybe<StringFilter>;
+  /** Conditions that triggered the alert */
+  triggerCondition?: InputMaybe<RawJsonFilter>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<DateFilter>;
+  /** User feedback on alert */
+  userFeedback?: InputMaybe<AiAlertUserFeedbackEnumFilter>;
+};
+
+/** AI-generated alerts for critical business situations */
+export type AiAlertOrderByInput = {
+  /** When the alert was acknowledged */
+  acknowledgedAt?: InputMaybe<OrderByDirection>;
+  /** User who acknowledged the alert */
+  acknowledgedById?: InputMaybe<OrderByDirection>;
+  /** Entities affected by this alert */
+  affectedEntities?: InputMaybe<OrderByDirection>;
+  /** AI model used for generation */
+  aiModel?: InputMaybe<OrderByDirection>;
+  /** Type of alert */
+  alertType?: InputMaybe<OrderByDirection>;
+  /** When the alert should auto-resolve */
+  autoResolveAt?: InputMaybe<OrderByDirection>;
+  /** AI confidence score (0-1) */
+  confidenceScore?: InputMaybe<OrderByDirection>;
+  /** Creation date */
+  createdAt?: InputMaybe<OrderByDirection>;
+  /** The creator of the record */
+  createdBy?: InputMaybe<ActorOrderByInput>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<OrderByDirection>;
+  /** Additional feedback comment */
+  feedbackComment?: InputMaybe<OrderByDirection>;
+  /** Id */
+  id?: InputMaybe<OrderByDirection>;
+  /** Alert message */
+  message?: InputMaybe<OrderByDirection>;
+  /** Alert position */
+  position?: InputMaybe<OrderByDirection>;
+  /** Recommended actions to resolve the alert */
+  recommendedActions?: InputMaybe<OrderByDirection>;
+  /** Criteria for auto-resolution */
+  resolutionCriteria?: InputMaybe<OrderByDirection>;
+  /** When the alert was resolved */
+  resolvedAt?: InputMaybe<OrderByDirection>;
+  /** User who resolved the alert */
+  resolvedById?: InputMaybe<OrderByDirection>;
+  /** Alert severity level */
+  severity?: InputMaybe<OrderByDirection>;
+  /** Alert status */
+  status?: InputMaybe<OrderByDirection>;
+  /** Alert title */
+  title?: InputMaybe<OrderByDirection>;
+  /** Conditions that triggered the alert */
+  triggerCondition?: InputMaybe<OrderByDirection>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<OrderByDirection>;
+  /** User feedback on alert */
+  userFeedback?: InputMaybe<OrderByDirection>;
+};
+
+/** Alert severity level */
+export enum AiAlertSeverityEnum {
+  /** Critical */
+  critical = 'critical',
+  /** Info */
+  info = 'info',
+  /** Warning */
+  warning = 'warning'
+}
+
+export type AiAlertSeverityEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<AiAlertSeverityEnum>>>;
+  eq?: InputMaybe<AiAlertSeverityEnum>;
+  in?: InputMaybe<Array<InputMaybe<AiAlertSeverityEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<AiAlertSeverityEnum>;
+};
+
+/** Alert status */
+export enum AiAlertStatusEnum {
+  /** Acknowledged */
+  acknowledged = 'acknowledged',
+  /** Active */
+  active = 'active',
+  /** Dismissed */
+  dismissed = 'dismissed',
+  /** Resolved */
+  resolved = 'resolved'
+}
+
+export type AiAlertStatusEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<AiAlertStatusEnum>>>;
+  eq?: InputMaybe<AiAlertStatusEnum>;
+  in?: InputMaybe<Array<InputMaybe<AiAlertStatusEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<AiAlertStatusEnum>;
+};
+
+/** AI-generated alerts for critical business situations */
+export type AiAlertUpdateInput = {
+  /** When the alert was acknowledged */
+  acknowledgedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** User who acknowledged the alert */
+  acknowledgedById?: InputMaybe<Scalars['UUID']['input']>;
+  /** Entities affected by this alert */
+  affectedEntities?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** AI model used for generation */
+  aiModel?: InputMaybe<Scalars['String']['input']>;
+  /** Type of alert */
+  alertType?: InputMaybe<AiAlertAlertTypeEnum>;
+  /** When the alert should auto-resolve */
+  autoResolveAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** AI confidence score (0-1) */
+  confidenceScore?: InputMaybe<Scalars['Float']['input']>;
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** The creator of the record */
+  createdBy?: InputMaybe<ActorUpdateInput>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Additional feedback comment */
+  feedbackComment?: InputMaybe<Scalars['String']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Alert message */
+  message?: InputMaybe<Scalars['String']['input']>;
+  /** Alert position */
+  position?: InputMaybe<Scalars['Position']['input']>;
+  /** Recommended actions to resolve the alert */
+  recommendedActions?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Criteria for auto-resolution */
+  resolutionCriteria?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** When the alert was resolved */
+  resolvedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** User who resolved the alert */
+  resolvedById?: InputMaybe<Scalars['UUID']['input']>;
+  /** Alert severity level */
+  severity?: InputMaybe<AiAlertSeverityEnum>;
+  /** Alert status */
+  status?: InputMaybe<AiAlertStatusEnum>;
+  /** Alert title */
+  title?: InputMaybe<Scalars['String']['input']>;
+  /** Conditions that triggered the alert */
+  triggerCondition?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** User feedback on alert */
+  userFeedback?: InputMaybe<AiAlertUserFeedbackEnum>;
+};
+
+/** User feedback on alert */
+export enum AiAlertUserFeedbackEnum {
+  /** False Positive */
+  false_positive = 'false_positive',
+  /** Helpful */
+  helpful = 'helpful',
+  /** Not Helpful */
+  not_helpful = 'not_helpful'
+}
+
+export type AiAlertUserFeedbackEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<AiAlertUserFeedbackEnum>>>;
+  eq?: InputMaybe<AiAlertUserFeedbackEnum>;
+  in?: InputMaybe<Array<InputMaybe<AiAlertUserFeedbackEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<AiAlertUserFeedbackEnum>;
+};
+
+/** AI-generated business insights and analytics */
+export type AiInsight = {
+  __typename?: 'AiInsight';
+  /** AI-generated analysis text */
+  aiAnalysis?: Maybe<Scalars['String']['output']>;
+  /** AI model used for generation */
+  aiModel?: Maybe<Scalars['String']['output']>;
+  /** Time period analyzed */
+  analysisPeriod?: Maybe<Scalars['RawJSONScalar']['output']>;
+  /** Number of times bookmarked */
+  bookmarkCount?: Maybe<Scalars['Float']['output']>;
+  /** Business category */
+  category?: Maybe<AiInsightCategoryEnum>;
+  /** Period comparison data */
+  comparisonData?: Maybe<Scalars['RawJSONScalar']['output']>;
+  /** AI confidence score (0-1) */
+  confidenceScore?: Maybe<Scalars['Float']['output']>;
+  /** Creation date */
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  /** The creator of the record */
+  createdBy?: Maybe<Actor>;
+  /** How fresh is the data */
+  dataFreshness?: Maybe<AiInsightDataFreshnessEnum>;
+  /** Quality of underlying data (0-1) */
+  dataQualityScore?: Maybe<Scalars['Float']['output']>;
+  /** Sources used for analysis */
+  dataSources?: Maybe<Scalars['RawJSONScalar']['output']>;
+  /** Date when the record was deleted */
+  deletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Insight description */
+  description?: Maybe<Scalars['String']['output']>;
+  /** Additional feedback comment */
+  feedbackComment?: Maybe<Scalars['String']['output']>;
+  /** Id */
+  id?: Maybe<Scalars['UUID']['output']>;
+  /** Type of insight */
+  insightType?: Maybe<AiInsightInsightTypeEnum>;
+  /** Key findings from analysis */
+  keyFindings?: Maybe<Scalars['RawJSONScalar']['output']>;
+  /** Key metrics and values */
+  metrics?: Maybe<Scalars['RawJSONScalar']['output']>;
+  /** Insight position */
+  position?: Maybe<Scalars['Position']['output']>;
+  /** AI recommendations */
+  recommendations?: Maybe<Scalars['RawJSONScalar']['output']>;
+  /** Number of records analyzed */
+  sampleSize?: Maybe<Scalars['Float']['output']>;
+  /** Number of times shared */
+  shareCount?: Maybe<Scalars['Float']['output']>;
+  /** Insight status */
+  status?: Maybe<AiInsightStatusEnum>;
+  /** Insight title */
+  title?: Maybe<Scalars['String']['output']>;
+  /** Trend analysis data */
+  trendData?: Maybe<Scalars['RawJSONScalar']['output']>;
+  /** Last time the record was changed */
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** User feedback on insight */
+  userFeedback?: Maybe<AiInsightUserFeedbackEnum>;
+  /** When the insight expires */
+  validUntil?: Maybe<Scalars['DateTime']['output']>;
+  /** Number of times viewed */
+  viewCount?: Maybe<Scalars['Float']['output']>;
+};
+
+/** Business category */
+export enum AiInsightCategoryEnum {
+  /** Customers */
+  customers = 'customers',
+  /** Leads */
+  leads = 'leads',
+  /** Marketing */
+  marketing = 'marketing',
+  /** Operations */
+  operations = 'operations',
+  /** Revenue */
+  revenue = 'revenue',
+  /** Sales */
+  sales = 'sales'
+}
+
+export type AiInsightCategoryEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<AiInsightCategoryEnum>>>;
+  eq?: InputMaybe<AiInsightCategoryEnum>;
+  in?: InputMaybe<Array<InputMaybe<AiInsightCategoryEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<AiInsightCategoryEnum>;
+};
+
+/** AI-generated business insights and analytics */
+export type AiInsightConnection = {
+  __typename?: 'AiInsightConnection';
+  /** Average amount contained in the field bookmarkCount */
+  avgBookmarkCount?: Maybe<Scalars['Float']['output']>;
+  /** Average amount contained in the field confidenceScore */
+  avgConfidenceScore?: Maybe<Scalars['Float']['output']>;
+  /** Average amount contained in the field dataQualityScore */
+  avgDataQualityScore?: Maybe<Scalars['Float']['output']>;
+  /** Average amount contained in the field sampleSize */
+  avgSampleSize?: Maybe<Scalars['Float']['output']>;
+  /** Average amount contained in the field shareCount */
+  avgShareCount?: Maybe<Scalars['Float']['output']>;
+  /** Average amount contained in the field viewCount */
+  avgViewCount?: Maybe<Scalars['Float']['output']>;
+  /** Number of empty values for aiAnalysis */
+  countEmptyAiAnalysis?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for aiModel */
+  countEmptyAiModel?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for analysisPeriod */
+  countEmptyAnalysisPeriod?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for bookmarkCount */
+  countEmptyBookmarkCount?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for category */
+  countEmptyCategory?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for comparisonData */
+  countEmptyComparisonData?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for confidenceScore */
+  countEmptyConfidenceScore?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for createdAt */
+  countEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for createdBy */
+  countEmptyCreatedBy?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for dataFreshness */
+  countEmptyDataFreshness?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for dataQualityScore */
+  countEmptyDataQualityScore?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for dataSources */
+  countEmptyDataSources?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for deletedAt */
+  countEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for description */
+  countEmptyDescription?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for feedbackComment */
+  countEmptyFeedbackComment?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for id */
+  countEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for insightType */
+  countEmptyInsightType?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for keyFindings */
+  countEmptyKeyFindings?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for metrics */
+  countEmptyMetrics?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for position */
+  countEmptyPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for recommendations */
+  countEmptyRecommendations?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for sampleSize */
+  countEmptySampleSize?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for shareCount */
+  countEmptyShareCount?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for status */
+  countEmptyStatus?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for title */
+  countEmptyTitle?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for trendData */
+  countEmptyTrendData?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for updatedAt */
+  countEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for userFeedback */
+  countEmptyUserFeedback?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for validUntil */
+  countEmptyValidUntil?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for viewCount */
+  countEmptyViewCount?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for aiAnalysis */
+  countNotEmptyAiAnalysis?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for aiModel */
+  countNotEmptyAiModel?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for analysisPeriod */
+  countNotEmptyAnalysisPeriod?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for bookmarkCount */
+  countNotEmptyBookmarkCount?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for category */
+  countNotEmptyCategory?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for comparisonData */
+  countNotEmptyComparisonData?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for confidenceScore */
+  countNotEmptyConfidenceScore?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for createdAt */
+  countNotEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for createdBy */
+  countNotEmptyCreatedBy?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for dataFreshness */
+  countNotEmptyDataFreshness?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for dataQualityScore */
+  countNotEmptyDataQualityScore?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for dataSources */
+  countNotEmptyDataSources?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for deletedAt */
+  countNotEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for description */
+  countNotEmptyDescription?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for feedbackComment */
+  countNotEmptyFeedbackComment?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for id */
+  countNotEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for insightType */
+  countNotEmptyInsightType?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for keyFindings */
+  countNotEmptyKeyFindings?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for metrics */
+  countNotEmptyMetrics?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for position */
+  countNotEmptyPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for recommendations */
+  countNotEmptyRecommendations?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for sampleSize */
+  countNotEmptySampleSize?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for shareCount */
+  countNotEmptyShareCount?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for status */
+  countNotEmptyStatus?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for title */
+  countNotEmptyTitle?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for trendData */
+  countNotEmptyTrendData?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for updatedAt */
+  countNotEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for userFeedback */
+  countNotEmptyUserFeedback?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for validUntil */
+  countNotEmptyValidUntil?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for viewCount */
+  countNotEmptyViewCount?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for aiAnalysis */
+  countUniqueValuesAiAnalysis?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for aiModel */
+  countUniqueValuesAiModel?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for analysisPeriod */
+  countUniqueValuesAnalysisPeriod?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for bookmarkCount */
+  countUniqueValuesBookmarkCount?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for category */
+  countUniqueValuesCategory?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for comparisonData */
+  countUniqueValuesComparisonData?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for confidenceScore */
+  countUniqueValuesConfidenceScore?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for createdAt */
+  countUniqueValuesCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for createdBy */
+  countUniqueValuesCreatedBy?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for dataFreshness */
+  countUniqueValuesDataFreshness?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for dataQualityScore */
+  countUniqueValuesDataQualityScore?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for dataSources */
+  countUniqueValuesDataSources?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for deletedAt */
+  countUniqueValuesDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for description */
+  countUniqueValuesDescription?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for feedbackComment */
+  countUniqueValuesFeedbackComment?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for id */
+  countUniqueValuesId?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for insightType */
+  countUniqueValuesInsightType?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for keyFindings */
+  countUniqueValuesKeyFindings?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for metrics */
+  countUniqueValuesMetrics?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for position */
+  countUniqueValuesPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for recommendations */
+  countUniqueValuesRecommendations?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for sampleSize */
+  countUniqueValuesSampleSize?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for shareCount */
+  countUniqueValuesShareCount?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for status */
+  countUniqueValuesStatus?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for title */
+  countUniqueValuesTitle?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for trendData */
+  countUniqueValuesTrendData?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for updatedAt */
+  countUniqueValuesUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for userFeedback */
+  countUniqueValuesUserFeedback?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for validUntil */
+  countUniqueValuesValidUntil?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for viewCount */
+  countUniqueValuesViewCount?: Maybe<Scalars['Int']['output']>;
+  edges?: Maybe<Array<AiInsightEdge>>;
+  /** Maximum amount contained in the field bookmarkCount */
+  maxBookmarkCount?: Maybe<Scalars['Float']['output']>;
+  /** Maximum amount contained in the field confidenceScore */
+  maxConfidenceScore?: Maybe<Scalars['Float']['output']>;
+  /** Latest date contained in the field createdAt */
+  maxCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Maximum amount contained in the field dataQualityScore */
+  maxDataQualityScore?: Maybe<Scalars['Float']['output']>;
+  /** Latest date contained in the field deletedAt */
+  maxDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Maximum amount contained in the field sampleSize */
+  maxSampleSize?: Maybe<Scalars['Float']['output']>;
+  /** Maximum amount contained in the field shareCount */
+  maxShareCount?: Maybe<Scalars['Float']['output']>;
+  /** Latest date contained in the field updatedAt */
+  maxUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field validUntil */
+  maxValidUntil?: Maybe<Scalars['DateTime']['output']>;
+  /** Maximum amount contained in the field viewCount */
+  maxViewCount?: Maybe<Scalars['Float']['output']>;
+  /** Minimum amount contained in the field bookmarkCount */
+  minBookmarkCount?: Maybe<Scalars['Float']['output']>;
+  /** Minimum amount contained in the field confidenceScore */
+  minConfidenceScore?: Maybe<Scalars['Float']['output']>;
+  /** Earliest date contained in the field createdAt */
+  minCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Minimum amount contained in the field dataQualityScore */
+  minDataQualityScore?: Maybe<Scalars['Float']['output']>;
+  /** Earliest date contained in the field deletedAt */
+  minDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Minimum amount contained in the field sampleSize */
+  minSampleSize?: Maybe<Scalars['Float']['output']>;
+  /** Minimum amount contained in the field shareCount */
+  minShareCount?: Maybe<Scalars['Float']['output']>;
+  /** Earliest date contained in the field updatedAt */
+  minUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field validUntil */
+  minValidUntil?: Maybe<Scalars['DateTime']['output']>;
+  /** Minimum amount contained in the field viewCount */
+  minViewCount?: Maybe<Scalars['Float']['output']>;
+  pageInfo?: Maybe<PageInfo>;
+  /** Percentage of empty values for aiAnalysis */
+  percentageEmptyAiAnalysis?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for aiModel */
+  percentageEmptyAiModel?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for analysisPeriod */
+  percentageEmptyAnalysisPeriod?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for bookmarkCount */
+  percentageEmptyBookmarkCount?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for category */
+  percentageEmptyCategory?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for comparisonData */
+  percentageEmptyComparisonData?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for confidenceScore */
+  percentageEmptyConfidenceScore?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for createdAt */
+  percentageEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for createdBy */
+  percentageEmptyCreatedBy?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for dataFreshness */
+  percentageEmptyDataFreshness?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for dataQualityScore */
+  percentageEmptyDataQualityScore?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for dataSources */
+  percentageEmptyDataSources?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for deletedAt */
+  percentageEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for description */
+  percentageEmptyDescription?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for feedbackComment */
+  percentageEmptyFeedbackComment?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for id */
+  percentageEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for insightType */
+  percentageEmptyInsightType?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for keyFindings */
+  percentageEmptyKeyFindings?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for metrics */
+  percentageEmptyMetrics?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for position */
+  percentageEmptyPosition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for recommendations */
+  percentageEmptyRecommendations?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for sampleSize */
+  percentageEmptySampleSize?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for shareCount */
+  percentageEmptyShareCount?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for status */
+  percentageEmptyStatus?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for title */
+  percentageEmptyTitle?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for trendData */
+  percentageEmptyTrendData?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for updatedAt */
+  percentageEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for userFeedback */
+  percentageEmptyUserFeedback?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for validUntil */
+  percentageEmptyValidUntil?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for viewCount */
+  percentageEmptyViewCount?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for aiAnalysis */
+  percentageNotEmptyAiAnalysis?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for aiModel */
+  percentageNotEmptyAiModel?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for analysisPeriod */
+  percentageNotEmptyAnalysisPeriod?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for bookmarkCount */
+  percentageNotEmptyBookmarkCount?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for category */
+  percentageNotEmptyCategory?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for comparisonData */
+  percentageNotEmptyComparisonData?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for confidenceScore */
+  percentageNotEmptyConfidenceScore?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for createdAt */
+  percentageNotEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for createdBy */
+  percentageNotEmptyCreatedBy?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for dataFreshness */
+  percentageNotEmptyDataFreshness?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for dataQualityScore */
+  percentageNotEmptyDataQualityScore?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for dataSources */
+  percentageNotEmptyDataSources?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for deletedAt */
+  percentageNotEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for description */
+  percentageNotEmptyDescription?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for feedbackComment */
+  percentageNotEmptyFeedbackComment?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for id */
+  percentageNotEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for insightType */
+  percentageNotEmptyInsightType?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for keyFindings */
+  percentageNotEmptyKeyFindings?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for metrics */
+  percentageNotEmptyMetrics?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for position */
+  percentageNotEmptyPosition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for recommendations */
+  percentageNotEmptyRecommendations?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for sampleSize */
+  percentageNotEmptySampleSize?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for shareCount */
+  percentageNotEmptyShareCount?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for status */
+  percentageNotEmptyStatus?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for title */
+  percentageNotEmptyTitle?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for trendData */
+  percentageNotEmptyTrendData?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for updatedAt */
+  percentageNotEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for userFeedback */
+  percentageNotEmptyUserFeedback?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for validUntil */
+  percentageNotEmptyValidUntil?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for viewCount */
+  percentageNotEmptyViewCount?: Maybe<Scalars['Float']['output']>;
+  /** Sum of amounts contained in the field bookmarkCount */
+  sumBookmarkCount?: Maybe<Scalars['Float']['output']>;
+  /** Sum of amounts contained in the field confidenceScore */
+  sumConfidenceScore?: Maybe<Scalars['Float']['output']>;
+  /** Sum of amounts contained in the field dataQualityScore */
+  sumDataQualityScore?: Maybe<Scalars['Float']['output']>;
+  /** Sum of amounts contained in the field sampleSize */
+  sumSampleSize?: Maybe<Scalars['Float']['output']>;
+  /** Sum of amounts contained in the field shareCount */
+  sumShareCount?: Maybe<Scalars['Float']['output']>;
+  /** Sum of amounts contained in the field viewCount */
+  sumViewCount?: Maybe<Scalars['Float']['output']>;
+  /** Total number of records in the connection */
+  totalCount?: Maybe<Scalars['Int']['output']>;
+};
+
+/** AI-generated business insights and analytics */
+export type AiInsightCreateInput = {
+  /** AI-generated analysis text */
+  aiAnalysis?: InputMaybe<Scalars['String']['input']>;
+  /** AI model used for generation */
+  aiModel?: InputMaybe<Scalars['String']['input']>;
+  /** Time period analyzed */
+  analysisPeriod?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Number of times bookmarked */
+  bookmarkCount?: InputMaybe<Scalars['Float']['input']>;
+  /** Business category */
+  category?: InputMaybe<AiInsightCategoryEnum>;
+  /** Period comparison data */
+  comparisonData?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** AI confidence score (0-1) */
+  confidenceScore: Scalars['Float']['input'];
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** The creator of the record */
+  createdBy?: InputMaybe<ActorCreateInput>;
+  /** How fresh is the data */
+  dataFreshness?: InputMaybe<AiInsightDataFreshnessEnum>;
+  /** Quality of underlying data (0-1) */
+  dataQualityScore?: InputMaybe<Scalars['Float']['input']>;
+  /** Sources used for analysis */
+  dataSources?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Insight description */
+  description?: InputMaybe<Scalars['String']['input']>;
+  /** Additional feedback comment */
+  feedbackComment?: InputMaybe<Scalars['String']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Type of insight */
+  insightType?: InputMaybe<AiInsightInsightTypeEnum>;
+  /** Key findings from analysis */
+  keyFindings?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Key metrics and values */
+  metrics: Scalars['RawJSONScalar']['input'];
+  /** Insight position */
+  position?: InputMaybe<Scalars['Position']['input']>;
+  /** AI recommendations */
+  recommendations?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Number of records analyzed */
+  sampleSize?: InputMaybe<Scalars['Float']['input']>;
+  /** Number of times shared */
+  shareCount?: InputMaybe<Scalars['Float']['input']>;
+  /** Insight status */
+  status?: InputMaybe<AiInsightStatusEnum>;
+  /** Insight title */
+  title?: InputMaybe<Scalars['String']['input']>;
+  /** Trend analysis data */
+  trendData?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** User feedback on insight */
+  userFeedback?: InputMaybe<AiInsightUserFeedbackEnum>;
+  /** When the insight expires */
+  validUntil?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Number of times viewed */
+  viewCount?: InputMaybe<Scalars['Float']['input']>;
+};
+
+/** How fresh is the data */
+export enum AiInsightDataFreshnessEnum {
+  /** Daily */
+  daily = 'daily',
+  /** Hourly */
+  hourly = 'hourly',
+  /** Real-time */
+  real_time = 'real_time',
+  /** Stale */
+  stale = 'stale',
+  /** Weekly */
+  weekly = 'weekly'
+}
+
+export type AiInsightDataFreshnessEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<AiInsightDataFreshnessEnum>>>;
+  eq?: InputMaybe<AiInsightDataFreshnessEnum>;
+  in?: InputMaybe<Array<InputMaybe<AiInsightDataFreshnessEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<AiInsightDataFreshnessEnum>;
+};
+
+/** AI-generated business insights and analytics */
+export type AiInsightEdge = {
+  __typename?: 'AiInsightEdge';
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  node?: Maybe<AiInsight>;
+};
+
+/** AI-generated business insights and analytics */
+export type AiInsightFilterInput = {
+  /** AI-generated analysis text */
+  aiAnalysis?: InputMaybe<StringFilter>;
+  /** AI model used for generation */
+  aiModel?: InputMaybe<StringFilter>;
+  /** Time period analyzed */
+  analysisPeriod?: InputMaybe<RawJsonFilter>;
+  and?: InputMaybe<Array<InputMaybe<AiInsightFilterInput>>>;
+  /** Number of times bookmarked */
+  bookmarkCount?: InputMaybe<FloatFilter>;
+  /** Business category */
+  category?: InputMaybe<AiInsightCategoryEnumFilter>;
+  /** Period comparison data */
+  comparisonData?: InputMaybe<RawJsonFilter>;
+  /** AI confidence score (0-1) */
+  confidenceScore?: InputMaybe<FloatFilter>;
+  /** Creation date */
+  createdAt?: InputMaybe<DateFilter>;
+  /** The creator of the record */
+  createdBy?: InputMaybe<ActorFilterInput>;
+  /** How fresh is the data */
+  dataFreshness?: InputMaybe<AiInsightDataFreshnessEnumFilter>;
+  /** Quality of underlying data (0-1) */
+  dataQualityScore?: InputMaybe<FloatFilter>;
+  /** Sources used for analysis */
+  dataSources?: InputMaybe<RawJsonFilter>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<DateFilter>;
+  /** Insight description */
+  description?: InputMaybe<StringFilter>;
+  /** Additional feedback comment */
+  feedbackComment?: InputMaybe<StringFilter>;
+  /** Id */
+  id?: InputMaybe<UuidFilter>;
+  /** Type of insight */
+  insightType?: InputMaybe<AiInsightInsightTypeEnumFilter>;
+  /** Key findings from analysis */
+  keyFindings?: InputMaybe<RawJsonFilter>;
+  /** Key metrics and values */
+  metrics?: InputMaybe<RawJsonFilter>;
+  not?: InputMaybe<AiInsightFilterInput>;
+  or?: InputMaybe<Array<InputMaybe<AiInsightFilterInput>>>;
+  /** Insight position */
+  position?: InputMaybe<FloatFilter>;
+  /** AI recommendations */
+  recommendations?: InputMaybe<RawJsonFilter>;
+  /** Number of records analyzed */
+  sampleSize?: InputMaybe<FloatFilter>;
+  /** Number of times shared */
+  shareCount?: InputMaybe<FloatFilter>;
+  /** Insight status */
+  status?: InputMaybe<AiInsightStatusEnumFilter>;
+  /** Insight title */
+  title?: InputMaybe<StringFilter>;
+  /** Trend analysis data */
+  trendData?: InputMaybe<RawJsonFilter>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<DateFilter>;
+  /** User feedback on insight */
+  userFeedback?: InputMaybe<AiInsightUserFeedbackEnumFilter>;
+  /** When the insight expires */
+  validUntil?: InputMaybe<DateFilter>;
+  /** Number of times viewed */
+  viewCount?: InputMaybe<FloatFilter>;
+};
+
+/** Type of insight */
+export enum AiInsightInsightTypeEnum {
+  /** Anomaly */
+  anomaly = 'anomaly',
+  /** Opportunity */
+  opportunity = 'opportunity',
+  /** Performance Trend */
+  performance_trend = 'performance_trend',
+  /** Prediction */
+  prediction = 'prediction',
+  /** Recommendation */
+  recommendation = 'recommendation'
+}
+
+export type AiInsightInsightTypeEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<AiInsightInsightTypeEnum>>>;
+  eq?: InputMaybe<AiInsightInsightTypeEnum>;
+  in?: InputMaybe<Array<InputMaybe<AiInsightInsightTypeEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<AiInsightInsightTypeEnum>;
+};
+
+/** AI-generated business insights and analytics */
+export type AiInsightOrderByInput = {
+  /** AI-generated analysis text */
+  aiAnalysis?: InputMaybe<OrderByDirection>;
+  /** AI model used for generation */
+  aiModel?: InputMaybe<OrderByDirection>;
+  /** Time period analyzed */
+  analysisPeriod?: InputMaybe<OrderByDirection>;
+  /** Number of times bookmarked */
+  bookmarkCount?: InputMaybe<OrderByDirection>;
+  /** Business category */
+  category?: InputMaybe<OrderByDirection>;
+  /** Period comparison data */
+  comparisonData?: InputMaybe<OrderByDirection>;
+  /** AI confidence score (0-1) */
+  confidenceScore?: InputMaybe<OrderByDirection>;
+  /** Creation date */
+  createdAt?: InputMaybe<OrderByDirection>;
+  /** The creator of the record */
+  createdBy?: InputMaybe<ActorOrderByInput>;
+  /** How fresh is the data */
+  dataFreshness?: InputMaybe<OrderByDirection>;
+  /** Quality of underlying data (0-1) */
+  dataQualityScore?: InputMaybe<OrderByDirection>;
+  /** Sources used for analysis */
+  dataSources?: InputMaybe<OrderByDirection>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<OrderByDirection>;
+  /** Insight description */
+  description?: InputMaybe<OrderByDirection>;
+  /** Additional feedback comment */
+  feedbackComment?: InputMaybe<OrderByDirection>;
+  /** Id */
+  id?: InputMaybe<OrderByDirection>;
+  /** Type of insight */
+  insightType?: InputMaybe<OrderByDirection>;
+  /** Key findings from analysis */
+  keyFindings?: InputMaybe<OrderByDirection>;
+  /** Key metrics and values */
+  metrics?: InputMaybe<OrderByDirection>;
+  /** Insight position */
+  position?: InputMaybe<OrderByDirection>;
+  /** AI recommendations */
+  recommendations?: InputMaybe<OrderByDirection>;
+  /** Number of records analyzed */
+  sampleSize?: InputMaybe<OrderByDirection>;
+  /** Number of times shared */
+  shareCount?: InputMaybe<OrderByDirection>;
+  /** Insight status */
+  status?: InputMaybe<OrderByDirection>;
+  /** Insight title */
+  title?: InputMaybe<OrderByDirection>;
+  /** Trend analysis data */
+  trendData?: InputMaybe<OrderByDirection>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<OrderByDirection>;
+  /** User feedback on insight */
+  userFeedback?: InputMaybe<OrderByDirection>;
+  /** When the insight expires */
+  validUntil?: InputMaybe<OrderByDirection>;
+  /** Number of times viewed */
+  viewCount?: InputMaybe<OrderByDirection>;
+};
+
+/** Insight status */
+export enum AiInsightStatusEnum {
+  /** Active */
+  active = 'active',
+  /** Archived */
+  archived = 'archived',
+  /** Superseded */
+  superseded = 'superseded'
+}
+
+export type AiInsightStatusEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<AiInsightStatusEnum>>>;
+  eq?: InputMaybe<AiInsightStatusEnum>;
+  in?: InputMaybe<Array<InputMaybe<AiInsightStatusEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<AiInsightStatusEnum>;
+};
+
+/** AI-generated business insights and analytics */
+export type AiInsightUpdateInput = {
+  /** AI-generated analysis text */
+  aiAnalysis?: InputMaybe<Scalars['String']['input']>;
+  /** AI model used for generation */
+  aiModel?: InputMaybe<Scalars['String']['input']>;
+  /** Time period analyzed */
+  analysisPeriod?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Number of times bookmarked */
+  bookmarkCount?: InputMaybe<Scalars['Float']['input']>;
+  /** Business category */
+  category?: InputMaybe<AiInsightCategoryEnum>;
+  /** Period comparison data */
+  comparisonData?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** AI confidence score (0-1) */
+  confidenceScore?: InputMaybe<Scalars['Float']['input']>;
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** The creator of the record */
+  createdBy?: InputMaybe<ActorUpdateInput>;
+  /** How fresh is the data */
+  dataFreshness?: InputMaybe<AiInsightDataFreshnessEnum>;
+  /** Quality of underlying data (0-1) */
+  dataQualityScore?: InputMaybe<Scalars['Float']['input']>;
+  /** Sources used for analysis */
+  dataSources?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Insight description */
+  description?: InputMaybe<Scalars['String']['input']>;
+  /** Additional feedback comment */
+  feedbackComment?: InputMaybe<Scalars['String']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Type of insight */
+  insightType?: InputMaybe<AiInsightInsightTypeEnum>;
+  /** Key findings from analysis */
+  keyFindings?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Key metrics and values */
+  metrics?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Insight position */
+  position?: InputMaybe<Scalars['Position']['input']>;
+  /** AI recommendations */
+  recommendations?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Number of records analyzed */
+  sampleSize?: InputMaybe<Scalars['Float']['input']>;
+  /** Number of times shared */
+  shareCount?: InputMaybe<Scalars['Float']['input']>;
+  /** Insight status */
+  status?: InputMaybe<AiInsightStatusEnum>;
+  /** Insight title */
+  title?: InputMaybe<Scalars['String']['input']>;
+  /** Trend analysis data */
+  trendData?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** User feedback on insight */
+  userFeedback?: InputMaybe<AiInsightUserFeedbackEnum>;
+  /** When the insight expires */
+  validUntil?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Number of times viewed */
+  viewCount?: InputMaybe<Scalars['Float']['input']>;
+};
+
+/** User feedback on insight */
+export enum AiInsightUserFeedbackEnum {
+  /** Inaccurate */
+  inaccurate = 'inaccurate',
+  /** Not Useful */
+  not_useful = 'not_useful',
+  /** Somewhat Useful */
+  somewhat_useful = 'somewhat_useful',
+  /** Valuable */
+  valuable = 'valuable'
+}
+
+export type AiInsightUserFeedbackEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<AiInsightUserFeedbackEnum>>>;
+  eq?: InputMaybe<AiInsightUserFeedbackEnum>;
+  in?: InputMaybe<Array<InputMaybe<AiInsightUserFeedbackEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<AiInsightUserFeedbackEnum>;
+};
+
+/** Configuration for AI insights follow-up rules and scoring */
+export type AiInsightsConfig = {
+  __typename?: 'AiInsightsConfig';
+  /** Type of configuration */
+  configType?: Maybe<AiInsightsConfigConfigTypeEnum>;
+  /** JSON configuration data */
+  configuration?: Maybe<Scalars['RawJSONScalar']['output']>;
+  /** Creation date */
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Date when the record was deleted */
+  deletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Description of this configuration */
+  description?: Maybe<Scalars['String']['output']>;
+  /** Id */
+  id?: Maybe<Scalars['UUID']['output']>;
+  /** Whether this configuration is active */
+  isActive?: Maybe<Scalars['Boolean']['output']>;
+  /** Name of the configuration (e.g., VIP_ACTIVE, PREMIUM_RISK) */
+  name?: Maybe<Scalars['String']['output']>;
+  /** Priority order for applying configs (lower = higher priority) */
+  priority?: Maybe<Scalars['Float']['output']>;
+  /** Customer segment (VIP, PREMIUM, STANDARD, GROWING, etc.) */
+  segment?: Maybe<Scalars['String']['output']>;
+  /** Customer stage (ACTIVE, INACTIVE, RISK, NEW, etc.) */
+  stage?: Maybe<Scalars['String']['output']>;
+  /** Comma-separated tags for filtering */
+  tags?: Maybe<Scalars['String']['output']>;
+  /** Last time the record was changed */
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+/** Type of configuration */
+export enum AiInsightsConfigConfigTypeEnum {
+  /** Business Hours */
+  BUSINESS_HOURS = 'BUSINESS_HOURS',
+  /** Cadence Policy */
+  CADENCE_POLICY = 'CADENCE_POLICY',
+  /** Notification Settings */
+  NOTIFICATION_SETTINGS = 'NOTIFICATION_SETTINGS',
+  /** Priority Scoring */
+  PRIORITY_SCORING = 'PRIORITY_SCORING',
+  /** Urgency Rules */
+  URGENCY_RULES = 'URGENCY_RULES'
+}
+
+export type AiInsightsConfigConfigTypeEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<AiInsightsConfigConfigTypeEnum>>>;
+  eq?: InputMaybe<AiInsightsConfigConfigTypeEnum>;
+  in?: InputMaybe<Array<InputMaybe<AiInsightsConfigConfigTypeEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<AiInsightsConfigConfigTypeEnum>;
+};
+
+/** Configuration for AI insights follow-up rules and scoring */
+export type AiInsightsConfigConnection = {
+  __typename?: 'AiInsightsConfigConnection';
+  /** Average amount contained in the field priority */
+  avgPriority?: Maybe<Scalars['Float']['output']>;
+  /** Number of empty values for configType */
+  countEmptyConfigType?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for configuration */
+  countEmptyConfiguration?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for createdAt */
+  countEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for deletedAt */
+  countEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for description */
+  countEmptyDescription?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for id */
+  countEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for isActive */
+  countEmptyIsActive?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for name */
+  countEmptyName?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for priority */
+  countEmptyPriority?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for segment */
+  countEmptySegment?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for stage */
+  countEmptyStage?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for tags */
+  countEmptyTags?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for updatedAt */
+  countEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Count of false values in the field isActive */
+  countFalseIsActive?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for configType */
+  countNotEmptyConfigType?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for configuration */
+  countNotEmptyConfiguration?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for createdAt */
+  countNotEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for deletedAt */
+  countNotEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for description */
+  countNotEmptyDescription?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for id */
+  countNotEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for isActive */
+  countNotEmptyIsActive?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for name */
+  countNotEmptyName?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for priority */
+  countNotEmptyPriority?: Maybe<Scalars['Int

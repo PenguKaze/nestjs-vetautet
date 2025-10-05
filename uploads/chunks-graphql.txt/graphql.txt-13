@@ -1,0 +1,2507 @@
+ of empty values for createdAt */
+  countEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for createdBy */
+  countEmptyCreatedBy?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for deletedAt */
+  countEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for endedAt */
+  countEmptyEndedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for id */
+  countEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for name */
+  countEmptyName?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for output */
+  countEmptyOutput?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for position */
+  countEmptyPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for startedAt */
+  countEmptyStartedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for status */
+  countEmptyStatus?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for updatedAt */
+  countEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for context */
+  countNotEmptyContext?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for createdAt */
+  countNotEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for createdBy */
+  countNotEmptyCreatedBy?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for deletedAt */
+  countNotEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for endedAt */
+  countNotEmptyEndedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for id */
+  countNotEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for name */
+  countNotEmptyName?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for output */
+  countNotEmptyOutput?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for position */
+  countNotEmptyPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for startedAt */
+  countNotEmptyStartedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for status */
+  countNotEmptyStatus?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for updatedAt */
+  countNotEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for context */
+  countUniqueValuesContext?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for createdAt */
+  countUniqueValuesCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for createdBy */
+  countUniqueValuesCreatedBy?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for deletedAt */
+  countUniqueValuesDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for endedAt */
+  countUniqueValuesEndedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for id */
+  countUniqueValuesId?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for name */
+  countUniqueValuesName?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for output */
+  countUniqueValuesOutput?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for position */
+  countUniqueValuesPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for startedAt */
+  countUniqueValuesStartedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for status */
+  countUniqueValuesStatus?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for updatedAt */
+  countUniqueValuesUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  edges?: Maybe<Array<WorkflowRunEdge>>;
+  /** Latest date contained in the field createdAt */
+  maxCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field deletedAt */
+  maxDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field endedAt */
+  maxEndedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field startedAt */
+  maxStartedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field updatedAt */
+  maxUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field createdAt */
+  minCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field deletedAt */
+  minDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field endedAt */
+  minEndedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field startedAt */
+  minStartedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field updatedAt */
+  minUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  pageInfo?: Maybe<PageInfo>;
+  /** Percentage of empty values for context */
+  percentageEmptyContext?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for createdAt */
+  percentageEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for createdBy */
+  percentageEmptyCreatedBy?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for deletedAt */
+  percentageEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for endedAt */
+  percentageEmptyEndedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for id */
+  percentageEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for name */
+  percentageEmptyName?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for output */
+  percentageEmptyOutput?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for position */
+  percentageEmptyPosition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for startedAt */
+  percentageEmptyStartedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for status */
+  percentageEmptyStatus?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for updatedAt */
+  percentageEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for context */
+  percentageNotEmptyContext?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for createdAt */
+  percentageNotEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for createdBy */
+  percentageNotEmptyCreatedBy?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for deletedAt */
+  percentageNotEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for endedAt */
+  percentageNotEmptyEndedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for id */
+  percentageNotEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for name */
+  percentageNotEmptyName?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for output */
+  percentageNotEmptyOutput?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for position */
+  percentageNotEmptyPosition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for startedAt */
+  percentageNotEmptyStartedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for status */
+  percentageNotEmptyStatus?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for updatedAt */
+  percentageNotEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Total number of records in the connection */
+  totalCount?: Maybe<Scalars['Int']['output']>;
+};
+
+/** A workflow run */
+export type WorkflowRunCreateInput = {
+  /** Context */
+  context?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** The executor of the workflow */
+  createdBy?: InputMaybe<ActorCreateInput>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Workflow run ended at */
+  endedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Name of the workflow run */
+  name?: InputMaybe<Scalars['String']['input']>;
+  /** Json object to provide output of the workflow run */
+  output?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Workflow run position */
+  position?: InputMaybe<Scalars['Position']['input']>;
+  /** Workflow run started at */
+  startedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Workflow run status */
+  status?: InputMaybe<WorkflowRunStatusEnum>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Workflow linked to the run. */
+  workflow?: InputMaybe<Scalars['ID']['input']>;
+  /** Workflow linked to the run. */
+  workflowId?: InputMaybe<Scalars['ID']['input']>;
+  /** Workflow version linked to the run. */
+  workflowVersion?: InputMaybe<Scalars['ID']['input']>;
+  /** Workflow version linked to the run. */
+  workflowVersionId?: InputMaybe<Scalars['ID']['input']>;
+};
+
+/** A workflow run */
+export type WorkflowRunEdge = {
+  __typename?: 'WorkflowRunEdge';
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  node?: Maybe<WorkflowRun>;
+};
+
+/** A workflow run */
+export type WorkflowRunFilterInput = {
+  and?: InputMaybe<Array<InputMaybe<WorkflowRunFilterInput>>>;
+  /** Context */
+  context?: InputMaybe<RawJsonFilter>;
+  /** Creation date */
+  createdAt?: InputMaybe<DateFilter>;
+  /** The executor of the workflow */
+  createdBy?: InputMaybe<ActorFilterInput>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<DateFilter>;
+  /** Workflow run ended at */
+  endedAt?: InputMaybe<DateFilter>;
+  /** Id */
+  id?: InputMaybe<UuidFilter>;
+  /** Name of the workflow run */
+  name?: InputMaybe<StringFilter>;
+  not?: InputMaybe<WorkflowRunFilterInput>;
+  or?: InputMaybe<Array<InputMaybe<WorkflowRunFilterInput>>>;
+  /** Json object to provide output of the workflow run */
+  output?: InputMaybe<RawJsonFilter>;
+  /** Workflow run position */
+  position?: InputMaybe<FloatFilter>;
+  /** Workflow run started at */
+  startedAt?: InputMaybe<DateFilter>;
+  /** Workflow run status */
+  status?: InputMaybe<WorkflowRunStatusEnumFilter>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<DateFilter>;
+  /** Workflow linked to the run. */
+  workflow?: InputMaybe<UuidFilter>;
+  /** Workflow linked to the run. */
+  workflowId?: InputMaybe<UuidFilter>;
+  /** Workflow version linked to the run. */
+  workflowVersion?: InputMaybe<UuidFilter>;
+  /** Workflow version linked to the run. */
+  workflowVersionId?: InputMaybe<UuidFilter>;
+};
+
+/** A workflow run */
+export type WorkflowRunOrderByInput = {
+  /** Context */
+  context?: InputMaybe<OrderByDirection>;
+  /** Creation date */
+  createdAt?: InputMaybe<OrderByDirection>;
+  /** The executor of the workflow */
+  createdBy?: InputMaybe<ActorOrderByInput>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<OrderByDirection>;
+  /** Workflow run ended at */
+  endedAt?: InputMaybe<OrderByDirection>;
+  /** Id */
+  id?: InputMaybe<OrderByDirection>;
+  /** Name of the workflow run */
+  name?: InputMaybe<OrderByDirection>;
+  /** Json object to provide output of the workflow run */
+  output?: InputMaybe<OrderByDirection>;
+  /** Workflow run position */
+  position?: InputMaybe<OrderByDirection>;
+  /** Workflow run started at */
+  startedAt?: InputMaybe<OrderByDirection>;
+  /** Workflow run status */
+  status?: InputMaybe<OrderByDirection>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<OrderByDirection>;
+  /** Workflow linked to the run. */
+  workflow?: InputMaybe<OrderByDirection>;
+  /** Workflow linked to the run. */
+  workflowId?: InputMaybe<OrderByDirection>;
+  /** Workflow version linked to the run. */
+  workflowVersion?: InputMaybe<OrderByDirection>;
+  /** Workflow version linked to the run. */
+  workflowVersionId?: InputMaybe<OrderByDirection>;
+};
+
+/** Workflow run status */
+export enum WorkflowRunStatusEnum {
+  /** Completed */
+  COMPLETED = 'COMPLETED',
+  /** Failed */
+  FAILED = 'FAILED',
+  /** Not started */
+  NOT_STARTED = 'NOT_STARTED',
+  /** Running */
+  RUNNING = 'RUNNING'
+}
+
+export type WorkflowRunStatusEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<WorkflowRunStatusEnum>>>;
+  eq?: InputMaybe<WorkflowRunStatusEnum>;
+  in?: InputMaybe<Array<InputMaybe<WorkflowRunStatusEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<WorkflowRunStatusEnum>;
+};
+
+/** A workflow run */
+export type WorkflowRunUpdateInput = {
+  /** Context */
+  context?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** The executor of the workflow */
+  createdBy?: InputMaybe<ActorUpdateInput>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Workflow run ended at */
+  endedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Name of the workflow run */
+  name?: InputMaybe<Scalars['String']['input']>;
+  /** Json object to provide output of the workflow run */
+  output?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Workflow run position */
+  position?: InputMaybe<Scalars['Position']['input']>;
+  /** Workflow run started at */
+  startedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Workflow run status */
+  status?: InputMaybe<WorkflowRunStatusEnum>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Workflow linked to the run. */
+  workflow?: InputMaybe<Scalars['ID']['input']>;
+  /** Workflow linked to the run. */
+  workflowId?: InputMaybe<Scalars['ID']['input']>;
+  /** Workflow version linked to the run. */
+  workflowVersion?: InputMaybe<Scalars['ID']['input']>;
+  /** Workflow version linked to the run. */
+  workflowVersionId?: InputMaybe<Scalars['ID']['input']>;
+};
+
+/** The current statuses of the workflow versions */
+export enum WorkflowStatusesEnum {
+  /** Active */
+  ACTIVE = 'ACTIVE',
+  /** Deactivated */
+  DEACTIVATED = 'DEACTIVATED',
+  /** Draft */
+  DRAFT = 'DRAFT'
+}
+
+export type WorkflowStatusesEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<WorkflowStatusesEnum>>>;
+  eq?: InputMaybe<WorkflowStatusesEnum>;
+  in?: InputMaybe<Array<InputMaybe<WorkflowStatusesEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<WorkflowStatusesEnum>;
+};
+
+/** A workflow */
+export type WorkflowUpdateInput = {
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** The creator of the record */
+  createdBy?: InputMaybe<ActorUpdateInput>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** The workflow last published version id */
+  lastPublishedVersionId?: InputMaybe<Scalars['String']['input']>;
+  /** The workflow name */
+  name?: InputMaybe<Scalars['String']['input']>;
+  /** Workflow record position */
+  position?: InputMaybe<Scalars['Position']['input']>;
+  /** The current statuses of the workflow versions */
+  statuses?: InputMaybe<Array<InputMaybe<WorkflowStatusesEnum>>>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+/** A workflow version */
+export type WorkflowVersion = {
+  __typename?: 'WorkflowVersion';
+  /** Creation date */
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Date when the record was deleted */
+  deletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Favorites linked to the workflow version */
+  favorites?: Maybe<FavoriteConnection>;
+  /** Id */
+  id: Scalars['UUID']['output'];
+  /** The workflow version name */
+  name?: Maybe<Scalars['String']['output']>;
+  /** Workflow version position */
+  position?: Maybe<Scalars['Position']['output']>;
+  /** Workflow runs linked to the version. */
+  runs?: Maybe<WorkflowRunConnection>;
+  /** The workflow version status */
+  status?: Maybe<WorkflowVersionStatusEnum>;
+  /** Json object to provide steps */
+  steps?: Maybe<Scalars['RawJSONScalar']['output']>;
+  /** Timeline activities linked to the version */
+  timelineActivities?: Maybe<TimelineActivityConnection>;
+  /** Json object to provide trigger */
+  trigger?: Maybe<Scalars['RawJSONScalar']['output']>;
+  /** Last time the record was changed */
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** WorkflowVersion workflow */
+  workflow?: Maybe<Workflow>;
+  /** WorkflowVersion workflow */
+  workflowId?: Maybe<Scalars['ID']['output']>;
+};
+
+
+/** A workflow version */
+export type WorkflowVersionFavoritesArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<FavoriteFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<FavoriteOrderByInput>>>;
+};
+
+
+/** A workflow version */
+export type WorkflowVersionRunsArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<WorkflowRunFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<WorkflowRunOrderByInput>>>;
+};
+
+
+/** A workflow version */
+export type WorkflowVersionTimelineActivitiesArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<TimelineActivityFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<TimelineActivityOrderByInput>>>;
+};
+
+/** A workflow version */
+export type WorkflowVersionConnection = {
+  __typename?: 'WorkflowVersionConnection';
+  /** Number of empty values for createdAt */
+  countEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for deletedAt */
+  countEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for id */
+  countEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for name */
+  countEmptyName?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for position */
+  countEmptyPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for status */
+  countEmptyStatus?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for steps */
+  countEmptySteps?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for trigger */
+  countEmptyTrigger?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for updatedAt */
+  countEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for createdAt */
+  countNotEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for deletedAt */
+  countNotEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for id */
+  countNotEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for name */
+  countNotEmptyName?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for position */
+  countNotEmptyPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for status */
+  countNotEmptyStatus?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for steps */
+  countNotEmptySteps?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for trigger */
+  countNotEmptyTrigger?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for updatedAt */
+  countNotEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for createdAt */
+  countUniqueValuesCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for deletedAt */
+  countUniqueValuesDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for id */
+  countUniqueValuesId?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for name */
+  countUniqueValuesName?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for position */
+  countUniqueValuesPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for status */
+  countUniqueValuesStatus?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for steps */
+  countUniqueValuesSteps?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for trigger */
+  countUniqueValuesTrigger?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for updatedAt */
+  countUniqueValuesUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  edges?: Maybe<Array<WorkflowVersionEdge>>;
+  /** Latest date contained in the field createdAt */
+  maxCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field deletedAt */
+  maxDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field updatedAt */
+  maxUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field createdAt */
+  minCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field deletedAt */
+  minDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field updatedAt */
+  minUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  pageInfo?: Maybe<PageInfo>;
+  /** Percentage of empty values for createdAt */
+  percentageEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for deletedAt */
+  percentageEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for id */
+  percentageEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for name */
+  percentageEmptyName?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for position */
+  percentageEmptyPosition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for status */
+  percentageEmptyStatus?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for steps */
+  percentageEmptySteps?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for trigger */
+  percentageEmptyTrigger?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for updatedAt */
+  percentageEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for createdAt */
+  percentageNotEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for deletedAt */
+  percentageNotEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for id */
+  percentageNotEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for name */
+  percentageNotEmptyName?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for position */
+  percentageNotEmptyPosition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for status */
+  percentageNotEmptyStatus?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for steps */
+  percentageNotEmptySteps?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for trigger */
+  percentageNotEmptyTrigger?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for updatedAt */
+  percentageNotEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Total number of records in the connection */
+  totalCount?: Maybe<Scalars['Int']['output']>;
+};
+
+/** A workflow version */
+export type WorkflowVersionCreateInput = {
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** The workflow version name */
+  name?: InputMaybe<Scalars['String']['input']>;
+  /** Workflow version position */
+  position?: InputMaybe<Scalars['Position']['input']>;
+  /** The workflow version status */
+  status?: InputMaybe<WorkflowVersionStatusEnum>;
+  /** Json object to provide steps */
+  steps?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Json object to provide trigger */
+  trigger?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** WorkflowVersion workflow */
+  workflow?: InputMaybe<Scalars['ID']['input']>;
+  /** WorkflowVersion workflow */
+  workflowId?: InputMaybe<Scalars['ID']['input']>;
+};
+
+/** A workflow version */
+export type WorkflowVersionEdge = {
+  __typename?: 'WorkflowVersionEdge';
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  node?: Maybe<WorkflowVersion>;
+};
+
+/** A workflow version */
+export type WorkflowVersionFilterInput = {
+  and?: InputMaybe<Array<InputMaybe<WorkflowVersionFilterInput>>>;
+  /** Creation date */
+  createdAt?: InputMaybe<DateFilter>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<DateFilter>;
+  /** Id */
+  id?: InputMaybe<UuidFilter>;
+  /** The workflow version name */
+  name?: InputMaybe<StringFilter>;
+  not?: InputMaybe<WorkflowVersionFilterInput>;
+  or?: InputMaybe<Array<InputMaybe<WorkflowVersionFilterInput>>>;
+  /** Workflow version position */
+  position?: InputMaybe<FloatFilter>;
+  /** The workflow version status */
+  status?: InputMaybe<WorkflowVersionStatusEnumFilter>;
+  /** Json object to provide steps */
+  steps?: InputMaybe<RawJsonFilter>;
+  /** Json object to provide trigger */
+  trigger?: InputMaybe<RawJsonFilter>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<DateFilter>;
+  /** WorkflowVersion workflow */
+  workflow?: InputMaybe<UuidFilter>;
+  /** WorkflowVersion workflow */
+  workflowId?: InputMaybe<UuidFilter>;
+};
+
+/** A workflow version */
+export type WorkflowVersionOrderByInput = {
+  /** Creation date */
+  createdAt?: InputMaybe<OrderByDirection>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<OrderByDirection>;
+  /** Id */
+  id?: InputMaybe<OrderByDirection>;
+  /** The workflow version name */
+  name?: InputMaybe<OrderByDirection>;
+  /** Workflow version position */
+  position?: InputMaybe<OrderByDirection>;
+  /** The workflow version status */
+  status?: InputMaybe<OrderByDirection>;
+  /** Json object to provide steps */
+  steps?: InputMaybe<OrderByDirection>;
+  /** Json object to provide trigger */
+  trigger?: InputMaybe<OrderByDirection>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<OrderByDirection>;
+  /** WorkflowVersion workflow */
+  workflow?: InputMaybe<OrderByDirection>;
+  /** WorkflowVersion workflow */
+  workflowId?: InputMaybe<OrderByDirection>;
+};
+
+/** The workflow version status */
+export enum WorkflowVersionStatusEnum {
+  /** Active */
+  ACTIVE = 'ACTIVE',
+  /** Archived */
+  ARCHIVED = 'ARCHIVED',
+  /** Deactivated */
+  DEACTIVATED = 'DEACTIVATED',
+  /** Draft */
+  DRAFT = 'DRAFT'
+}
+
+export type WorkflowVersionStatusEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<WorkflowVersionStatusEnum>>>;
+  eq?: InputMaybe<WorkflowVersionStatusEnum>;
+  in?: InputMaybe<Array<InputMaybe<WorkflowVersionStatusEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<WorkflowVersionStatusEnum>;
+};
+
+/** A workflow version */
+export type WorkflowVersionUpdateInput = {
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** The workflow version name */
+  name?: InputMaybe<Scalars['String']['input']>;
+  /** Workflow version position */
+  position?: InputMaybe<Scalars['Position']['input']>;
+  /** The workflow version status */
+  status?: InputMaybe<WorkflowVersionStatusEnum>;
+  /** Json object to provide steps */
+  steps?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Json object to provide trigger */
+  trigger?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** WorkflowVersion workflow */
+  workflow?: InputMaybe<Scalars['ID']['input']>;
+  /** WorkflowVersion workflow */
+  workflowId?: InputMaybe<Scalars['ID']['input']>;
+};
+
+export type WorkingHoursInput = {
+  fridayEnd?: InputMaybe<Scalars['String']['input']>;
+  fridayStart?: InputMaybe<Scalars['String']['input']>;
+  mondayEnd?: InputMaybe<Scalars['String']['input']>;
+  mondayStart?: InputMaybe<Scalars['String']['input']>;
+  saturdayEnd?: InputMaybe<Scalars['String']['input']>;
+  saturdayStart?: InputMaybe<Scalars['String']['input']>;
+  sundayEnd?: InputMaybe<Scalars['String']['input']>;
+  sundayStart?: InputMaybe<Scalars['String']['input']>;
+  thursdayEnd?: InputMaybe<Scalars['String']['input']>;
+  thursdayStart?: InputMaybe<Scalars['String']['input']>;
+  timezone?: InputMaybe<Scalars['String']['input']>;
+  tuesdayEnd?: InputMaybe<Scalars['String']['input']>;
+  tuesdayStart?: InputMaybe<Scalars['String']['input']>;
+  wednesdayEnd?: InputMaybe<Scalars['String']['input']>;
+  wednesdayStart?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type Workspace = {
+  __typename?: 'Workspace';
+  activationStatus: WorkspaceActivationStatus;
+  allowImpersonation: Scalars['Boolean']['output'];
+  billingSubscriptions: Array<BillingSubscription>;
+  createdAt: Scalars['DateTime']['output'];
+  currentBillingSubscription?: Maybe<BillingSubscription>;
+  customDomain?: Maybe<Scalars['String']['output']>;
+  databaseSchema: Scalars['String']['output'];
+  databaseUrl: Scalars['String']['output'];
+  defaultRole?: Maybe<Role>;
+  deletedAt?: Maybe<Scalars['DateTime']['output']>;
+  displayName?: Maybe<Scalars['String']['output']>;
+  featureFlags?: Maybe<Array<FeatureFlagDto>>;
+  hasValidEnterpriseKey: Scalars['Boolean']['output'];
+  id: Scalars['UUID']['output'];
+  inviteHash?: Maybe<Scalars['String']['output']>;
+  isCustomDomainEnabled: Scalars['Boolean']['output'];
+  isGoogleAuthEnabled: Scalars['Boolean']['output'];
+  isMicrosoftAuthEnabled: Scalars['Boolean']['output'];
+  isPasswordAuthEnabled: Scalars['Boolean']['output'];
+  isPublicInviteLinkEnabled: Scalars['Boolean']['output'];
+  logo?: Maybe<Scalars['String']['output']>;
+  metadataVersion: Scalars['Float']['output'];
+  subdomain: Scalars['String']['output'];
+  updatedAt: Scalars['DateTime']['output'];
+  version?: Maybe<Scalars['String']['output']>;
+  workspaceMembersCount?: Maybe<Scalars['Float']['output']>;
+  workspaceUrls: WorkspaceUrls;
+};
+
+export enum WorkspaceActivationStatus {
+  ACTIVE = 'ACTIVE',
+  INACTIVE = 'INACTIVE',
+  ONGOING_CREATION = 'ONGOING_CREATION',
+  PENDING_CREATION = 'PENDING_CREATION',
+  SUSPENDED = 'SUSPENDED'
+}
+
+export type WorkspaceEdge = {
+  __typename?: 'WorkspaceEdge';
+  /** Cursor for this node. */
+  cursor: Scalars['ConnectionCursor']['output'];
+  /** The node containing the Workspace */
+  node: Workspace;
+};
+
+export type WorkspaceInfo = {
+  __typename?: 'WorkspaceInfo';
+  allowImpersonation: Scalars['Boolean']['output'];
+  featureFlags: Array<FeatureFlag>;
+  id: Scalars['String']['output'];
+  logo?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  totalUsers: Scalars['Float']['output'];
+  users: Array<UserInfo>;
+};
+
+export type WorkspaceInvitation = {
+  __typename?: 'WorkspaceInvitation';
+  email: Scalars['String']['output'];
+  expiresAt: Scalars['DateTime']['output'];
+  id: Scalars['UUID']['output'];
+};
+
+export type WorkspaceInviteHashValid = {
+  __typename?: 'WorkspaceInviteHashValid';
+  isValid: Scalars['Boolean']['output'];
+};
+
+/** A workspace member */
+export type WorkspaceMember = {
+  __typename?: 'WorkspaceMember';
+  /** Account owner for companies */
+  accountOwnerForCompanies?: Maybe<CompanyConnection>;
+  /** Leads assigned to the workspace member */
+  assignedFormMember?: Maybe<LeadAssignmentHistoryConnection>;
+  /** Leads assigned to the workspace member */
+  assignedLeads?: Maybe<LeadConnection>;
+  /** Tasks assigned to the workspace member */
+  assignedTasks?: Maybe<TaskConnection>;
+  /** Leads assigned to the workspace member */
+  assignedToMembers?: Maybe<LeadAssignmentHistoryConnection>;
+  /** Attachments created by the workspace member */
+  authoredAttachments?: Maybe<AttachmentConnection>;
+  /** Workspace member avatar */
+  avatarUrl?: Maybe<Scalars['String']['output']>;
+  /** Blocklisted handles */
+  blocklist?: Maybe<BlocklistConnection>;
+  /** Calendar Event Participants */
+  calendarEventParticipants?: Maybe<CalendarEventParticipantConnection>;
+  /** Preferred color scheme */
+  colorScheme: Scalars['String']['output'];
+  /** Connected accounts */
+  connectedAccounts?: Maybe<ConnectedAccountConnection>;
+  /** Creation date */
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  /** KPIs created by this employee */
+  createdKpis?: Maybe<KpiConnection>;
+  /** User's preferred date format */
+  dateFormat?: Maybe<WorkspaceMemberDateFormatEnum>;
+  /** Date when the record was deleted */
+  deletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Employee records linked to the workspace member */
+  employees?: Maybe<EmployeeConnection>;
+  /** Favorites linked to the workspace member */
+  favorites?: Maybe<FavoriteConnection>;
+  /** Id */
+  id: Scalars['UUID']['output'];
+  /** Employee records linked to the workspace member */
+  kpiHistories?: Maybe<KpiHistoryConnection>;
+  /** KPIs assigned to this employee as person in charge */
+  kpis?: Maybe<KpiConnection>;
+  /** Preferred language */
+  locale?: Maybe<Scalars['String']['output']>;
+  /** Message Participants */
+  messageParticipants?: Maybe<MessageParticipantConnection>;
+  /** Workspace member name */
+  name: FullName;
+  /** Order records associated with this employee */
+  orders?: Maybe<OrderConnection>;
+  /** Workspace member position */
+  position?: Maybe<Scalars['Position']['output']>;
+  /** Workspace member related to task */
+  relatedTasks?: Maybe<TaskConnection>;
+  roles?: Maybe<Array<Role>>;
+  /** Field used for full-text search */
+  searchVector?: Maybe<Scalars['TSVector']['output']>;
+  /** Tasks supervised by this workspace member */
+  supervisedTasks?: Maybe<TaskConnection>;
+  /** Team assigned to the workspace member */
+  team?: Maybe<Team>;
+  /** Team assigned to the workspace member */
+  teamId?: Maybe<Scalars['ID']['output']>;
+  /** User's preferred time format */
+  timeFormat?: Maybe<WorkspaceMemberTimeFormatEnum>;
+  /** User time zone */
+  timeZone?: Maybe<Scalars['String']['output']>;
+  /** Events linked to the workspace member */
+  timelineActivities?: Maybe<TimelineActivityConnection>;
+  /** Last time the record was changed */
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Related user email address */
+  userEmail: Scalars['String']['output'];
+  /** Associated User Id */
+  userId?: Maybe<Scalars['UUID']['output']>;
+  userWorkspaceId?: Maybe<Scalars['String']['output']>;
+};
+
+
+/** A workspace member */
+export type WorkspaceMemberAccountOwnerForCompaniesArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<CompanyFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<CompanyOrderByInput>>>;
+};
+
+
+/** A workspace member */
+export type WorkspaceMemberAssignedFormMemberArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<LeadAssignmentHistoryFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<LeadAssignmentHistoryOrderByInput>>>;
+};
+
+
+/** A workspace member */
+export type WorkspaceMemberAssignedLeadsArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<LeadFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<LeadOrderByInput>>>;
+};
+
+
+/** A workspace member */
+export type WorkspaceMemberAssignedTasksArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<TaskFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<TaskOrderByInput>>>;
+};
+
+
+/** A workspace member */
+export type WorkspaceMemberAssignedToMembersArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<LeadAssignmentHistoryFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<LeadAssignmentHistoryOrderByInput>>>;
+};
+
+
+/** A workspace member */
+export type WorkspaceMemberAuthoredAttachmentsArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<AttachmentFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<AttachmentOrderByInput>>>;
+};
+
+
+/** A workspace member */
+export type WorkspaceMemberBlocklistArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<BlocklistFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<BlocklistOrderByInput>>>;
+};
+
+
+/** A workspace member */
+export type WorkspaceMemberCalendarEventParticipantsArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<CalendarEventParticipantFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<CalendarEventParticipantOrderByInput>>>;
+};
+
+
+/** A workspace member */
+export type WorkspaceMemberConnectedAccountsArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<ConnectedAccountFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<ConnectedAccountOrderByInput>>>;
+};
+
+
+/** A workspace member */
+export type WorkspaceMemberCreatedKpisArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<KpiFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<KpiOrderByInput>>>;
+};
+
+
+/** A workspace member */
+export type WorkspaceMemberEmployeesArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<EmployeeFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<EmployeeOrderByInput>>>;
+};
+
+
+/** A workspace member */
+export type WorkspaceMemberFavoritesArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<FavoriteFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<FavoriteOrderByInput>>>;
+};
+
+
+/** A workspace member */
+export type WorkspaceMemberKpiHistoriesArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<KpiHistoryFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<KpiHistoryOrderByInput>>>;
+};
+
+
+/** A workspace member */
+export type WorkspaceMemberKpisArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<KpiFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<KpiOrderByInput>>>;
+};
+
+
+/** A workspace member */
+export type WorkspaceMemberMessageParticipantsArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<MessageParticipantFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<MessageParticipantOrderByInput>>>;
+};
+
+
+/** A workspace member */
+export type WorkspaceMemberOrdersArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<OrderFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<OrderOrderByInput>>>;
+};
+
+
+/** A workspace member */
+export type WorkspaceMemberRelatedTasksArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<TaskFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<TaskOrderByInput>>>;
+};
+
+
+/** A workspace member */
+export type WorkspaceMemberSupervisedTasksArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<TaskFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<TaskOrderByInput>>>;
+};
+
+
+/** A workspace member */
+export type WorkspaceMemberTimelineActivitiesArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<TimelineActivityFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<TimelineActivityOrderByInput>>>;
+};
+
+/** A workspace member */
+export type WorkspaceMemberConnection = {
+  __typename?: 'WorkspaceMemberConnection';
+  /** Number of empty values for avatarUrl */
+  countEmptyAvatarUrl?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for colorScheme */
+  countEmptyColorScheme?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for createdAt */
+  countEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for dateFormat */
+  countEmptyDateFormat?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for deletedAt */
+  countEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for id */
+  countEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for locale */
+  countEmptyLocale?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for name */
+  countEmptyName?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for position */
+  countEmptyPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for searchVector */
+  countEmptySearchVector?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for timeFormat */
+  countEmptyTimeFormat?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for timeZone */
+  countEmptyTimeZone?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for updatedAt */
+  countEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for userEmail */
+  countEmptyUserEmail?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for userId */
+  countEmptyUserId?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for avatarUrl */
+  countNotEmptyAvatarUrl?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for colorScheme */
+  countNotEmptyColorScheme?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for createdAt */
+  countNotEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for dateFormat */
+  countNotEmptyDateFormat?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for deletedAt */
+  countNotEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for id */
+  countNotEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for locale */
+  countNotEmptyLocale?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for name */
+  countNotEmptyName?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for position */
+  countNotEmptyPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for searchVector */
+  countNotEmptySearchVector?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for timeFormat */
+  countNotEmptyTimeFormat?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for timeZone */
+  countNotEmptyTimeZone?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for updatedAt */
+  countNotEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for userEmail */
+  countNotEmptyUserEmail?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for userId */
+  countNotEmptyUserId?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for avatarUrl */
+  countUniqueValuesAvatarUrl?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for colorScheme */
+  countUniqueValuesColorScheme?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for createdAt */
+  countUniqueValuesCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for dateFormat */
+  countUniqueValuesDateFormat?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for deletedAt */
+  countUniqueValuesDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for id */
+  countUniqueValuesId?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for locale */
+  countUniqueValuesLocale?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for name */
+  countUniqueValuesName?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for position */
+  countUniqueValuesPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for searchVector */
+  countUniqueValuesSearchVector?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for timeFormat */
+  countUniqueValuesTimeFormat?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for timeZone */
+  countUniqueValuesTimeZone?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for updatedAt */
+  countUniqueValuesUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for userEmail */
+  countUniqueValuesUserEmail?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for userId */
+  countUniqueValuesUserId?: Maybe<Scalars['Int']['output']>;
+  edges?: Maybe<Array<WorkspaceMemberEdge>>;
+  /** Latest date contained in the field createdAt */
+  maxCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field deletedAt */
+  maxDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field updatedAt */
+  maxUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field createdAt */
+  minCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field deletedAt */
+  minDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field updatedAt */
+  minUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  pageInfo?: Maybe<PageInfo>;
+  /** Percentage of empty values for avatarUrl */
+  percentageEmptyAvatarUrl?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for colorScheme */
+  percentageEmptyColorScheme?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for createdAt */
+  percentageEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for dateFormat */
+  percentageEmptyDateFormat?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for deletedAt */
+  percentageEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for id */
+  percentageEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for locale */
+  percentageEmptyLocale?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for name */
+  percentageEmptyName?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for position */
+  percentageEmptyPosition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for searchVector */
+  percentageEmptySearchVector?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for timeFormat */
+  percentageEmptyTimeFormat?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for timeZone */
+  percentageEmptyTimeZone?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for updatedAt */
+  percentageEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for userEmail */
+  percentageEmptyUserEmail?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for userId */
+  percentageEmptyUserId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for avatarUrl */
+  percentageNotEmptyAvatarUrl?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for colorScheme */
+  percentageNotEmptyColorScheme?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for createdAt */
+  percentageNotEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for dateFormat */
+  percentageNotEmptyDateFormat?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for deletedAt */
+  percentageNotEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for id */
+  percentageNotEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for locale */
+  percentageNotEmptyLocale?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for name */
+  percentageNotEmptyName?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for position */
+  percentageNotEmptyPosition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for searchVector */
+  percentageNotEmptySearchVector?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for timeFormat */
+  percentageNotEmptyTimeFormat?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for timeZone */
+  percentageNotEmptyTimeZone?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for updatedAt */
+  percentageNotEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for userEmail */
+  percentageNotEmptyUserEmail?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for userId */
+  percentageNotEmptyUserId?: Maybe<Scalars['Float']['output']>;
+  /** Total number of records in the connection */
+  totalCount?: Maybe<Scalars['Int']['output']>;
+};
+
+/** A workspace member */
+export type WorkspaceMemberCreateInput = {
+  /** Workspace member avatar */
+  avatarUrl?: InputMaybe<Scalars['String']['input']>;
+  /** Preferred color scheme */
+  colorScheme?: InputMaybe<Scalars['String']['input']>;
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** User's preferred date format */
+  dateFormat?: InputMaybe<WorkspaceMemberDateFormatEnum>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Preferred language */
+  locale?: InputMaybe<Scalars['String']['input']>;
+  /** Workspace member name */
+  name?: InputMaybe<FullNameCreateInput>;
+  /** Workspace member position */
+  position?: InputMaybe<Scalars['Position']['input']>;
+  /** Field used for full-text search */
+  searchVector?: InputMaybe<Scalars['TSVector']['input']>;
+  /** Team assigned to the workspace member */
+  team?: InputMaybe<Scalars['ID']['input']>;
+  /** Team assigned to the workspace member */
+  teamId?: InputMaybe<Scalars['ID']['input']>;
+  /** User's preferred time format */
+  timeFormat?: InputMaybe<WorkspaceMemberTimeFormatEnum>;
+  /** User time zone */
+  timeZone?: InputMaybe<Scalars['String']['input']>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Related user email address */
+  userEmail?: InputMaybe<Scalars['String']['input']>;
+  /** Associated User Id */
+  userId: Scalars['UUID']['input'];
+};
+
+export type WorkspaceMemberDto = {
+  __typename?: 'WorkspaceMemberDTO';
+  avatarUrl?: Maybe<Scalars['String']['output']>;
+  colorScheme?: Maybe<Scalars['String']['output']>;
+  id: Scalars['String']['output'];
+  locale?: Maybe<Scalars['String']['output']>;
+  name?: Maybe<Scalars['String']['output']>;
+  userEmail?: Maybe<Scalars['String']['output']>;
+  userId?: Maybe<Scalars['String']['output']>;
+};
+
+/** User's preferred date format */
+export enum WorkspaceMemberDateFormatEnum {
+  /** Day First */
+  DAY_FIRST = 'DAY_FIRST',
+  /** Month First */
+  MONTH_FIRST = 'MONTH_FIRST',
+  /** System */
+  SYSTEM = 'SYSTEM',
+  /** Year First */
+  YEAR_FIRST = 'YEAR_FIRST'
+}
+
+export type WorkspaceMemberDateFormatEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<WorkspaceMemberDateFormatEnum>>>;
+  eq?: InputMaybe<WorkspaceMemberDateFormatEnum>;
+  in?: InputMaybe<Array<InputMaybe<WorkspaceMemberDateFormatEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<WorkspaceMemberDateFormatEnum>;
+};
+
+/** A workspace member */
+export type WorkspaceMemberEdge = {
+  __typename?: 'WorkspaceMemberEdge';
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  node?: Maybe<WorkspaceMember>;
+};
+
+/** A workspace member */
+export type WorkspaceMemberFilterInput = {
+  and?: InputMaybe<Array<InputMaybe<WorkspaceMemberFilterInput>>>;
+  /** Workspace member avatar */
+  avatarUrl?: InputMaybe<StringFilter>;
+  /** Preferred color scheme */
+  colorScheme?: InputMaybe<StringFilter>;
+  /** Creation date */
+  createdAt?: InputMaybe<DateFilter>;
+  /** User's preferred date format */
+  dateFormat?: InputMaybe<WorkspaceMemberDateFormatEnumFilter>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<DateFilter>;
+  /** Id */
+  id?: InputMaybe<UuidFilter>;
+  /** Preferred language */
+  locale?: InputMaybe<StringFilter>;
+  /** Workspace member name */
+  name?: InputMaybe<FullNameFilterInput>;
+  not?: InputMaybe<WorkspaceMemberFilterInput>;
+  or?: InputMaybe<Array<InputMaybe<WorkspaceMemberFilterInput>>>;
+  /** Workspace member position */
+  position?: InputMaybe<FloatFilter>;
+  /** Field used for full-text search */
+  searchVector?: InputMaybe<TsVectorFilter>;
+  /** Team assigned to the workspace member */
+  team?: InputMaybe<UuidFilter>;
+  /** Team assigned to the workspace member */
+  teamId?: InputMaybe<UuidFilter>;
+  /** User's preferred time format */
+  timeFormat?: InputMaybe<WorkspaceMemberTimeFormatEnumFilter>;
+  /** User time zone */
+  timeZone?: InputMaybe<StringFilter>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<DateFilter>;
+  /** Related user email address */
+  userEmail?: InputMaybe<StringFilter>;
+  /** Associated User Id */
+  userId?: InputMaybe<UuidFilter>;
+};
+
+/** A workspace member */
+export type WorkspaceMemberOrderByInput = {
+  /** Workspace member avatar */
+  avatarUrl?: InputMaybe<OrderByDirection>;
+  /** Preferred color scheme */
+  colorScheme?: InputMaybe<OrderByDirection>;
+  /** Creation date */
+  createdAt?: InputMaybe<OrderByDirection>;
+  /** User's preferred date format */
+  dateFormat?: InputMaybe<OrderByDirection>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<OrderByDirection>;
+  /** Id */
+  id?: InputMaybe<OrderByDirection>;
+  /** Preferred language */
+  locale?: InputMaybe<OrderByDirection>;
+  /** Workspace member name */
+  name?: InputMaybe<FullNameOrderByInput>;
+  /** Workspace member position */
+  position?: InputMaybe<OrderByDirection>;
+  /** Field used for full-text search */
+  searchVector?: InputMaybe<OrderByDirection>;
+  /** Team assigned to the workspace member */
+  team?: InputMaybe<OrderByDirection>;
+  /** Team assigned to the workspace member */
+  teamId?: InputMaybe<OrderByDirection>;
+  /** User's preferred time format */
+  timeFormat?: InputMaybe<OrderByDirection>;
+  /** User time zone */
+  timeZone?: InputMaybe<OrderByDirection>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<OrderByDirection>;
+  /** Related user email address */
+  userEmail?: InputMaybe<OrderByDirection>;
+  /** Associated User Id */
+  userId?: InputMaybe<OrderByDirection>;
+};
+
+/** User's preferred time format */
+export enum WorkspaceMemberTimeFormatEnum {
+  /** 12HRS */
+  HOUR_12 = 'HOUR_12',
+  /** 24HRS */
+  HOUR_24 = 'HOUR_24',
+  /** System */
+  SYSTEM = 'SYSTEM'
+}
+
+export type WorkspaceMemberTimeFormatEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<WorkspaceMemberTimeFormatEnum>>>;
+  eq?: InputMaybe<WorkspaceMemberTimeFormatEnum>;
+  in?: InputMaybe<Array<InputMaybe<WorkspaceMemberTimeFormatEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<WorkspaceMemberTimeFormatEnum>;
+};
+
+/** A workspace member */
+export type WorkspaceMemberUpdateInput = {
+  /** Workspace member avatar */
+  avatarUrl?: InputMaybe<Scalars['String']['input']>;
+  /** Preferred color scheme */
+  colorScheme?: InputMaybe<Scalars['String']['input']>;
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** User's preferred date format */
+  dateFormat?: InputMaybe<WorkspaceMemberDateFormatEnum>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Preferred language */
+  locale?: InputMaybe<Scalars['String']['input']>;
+  /** Workspace member name */
+  name?: InputMaybe<FullNameUpdateInput>;
+  /** Workspace member position */
+  position?: InputMaybe<Scalars['Position']['input']>;
+  /** Field used for full-text search */
+  searchVector?: InputMaybe<Scalars['TSVector']['input']>;
+  /** Team assigned to the workspace member */
+  team?: InputMaybe<Scalars['ID']['input']>;
+  /** Team assigned to the workspace member */
+  teamId?: InputMaybe<Scalars['ID']['input']>;
+  /** User's preferred time format */
+  timeFormat?: InputMaybe<WorkspaceMemberTimeFormatEnum>;
+  /** User time zone */
+  timeZone?: InputMaybe<Scalars['String']['input']>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Related user email address */
+  userEmail?: InputMaybe<Scalars['String']['input']>;
+  /** Associated User Id */
+  userId?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+export type WorkspaceNameAndId = {
+  __typename?: 'WorkspaceNameAndId';
+  displayName?: Maybe<Scalars['String']['output']>;
+  id: Scalars['String']['output'];
+};
+
+export type WorkspacePromptConfigResponse = {
+  __typename?: 'WorkspacePromptConfigResponse';
+  autoActivateDefaults: Scalars['Boolean']['output'];
+  defaultLanguage: Scalars['String']['output'];
+  enableFallback: Scalars['Boolean']['output'];
+  promptTypeConfigs: Array<PromptTypeConfigResponse>;
+  workspaceId: Scalars['String']['output'];
+};
+
+export type WorkspaceUrls = {
+  __typename?: 'WorkspaceUrls';
+  customUrl?: Maybe<Scalars['String']['output']>;
+  subdomainUrl: Scalars['String']['output'];
+};
+
+export type WorkspaceUrlsAndId = {
+  __typename?: 'WorkspaceUrlsAndId';
+  id: Scalars['String']['output'];
+  workspaceUrls: WorkspaceUrls;
+};
+
+export type ZaloAuthCodeDto = {
+  code: Scalars['String']['input'];
+  oa_id: Scalars['String']['input'];
+};
+
+export type ZaloAuthUrlDto = {
+  __typename?: 'ZaloAuthUrlDto';
+  url: Scalars['String']['output'];
+};
+
+export type ZaloTokenResponseDto = {
+  __typename?: 'ZaloTokenResponseDto';
+  access_token: Scalars['String']['output'];
+  expires_in: Scalars['String']['output'];
+  oa_id: Scalars['String']['output'];
+  refresh_token: Scalars['String']['output'];
+};
+
+export type OrderFilterReq = {
+  customerId?: InputMaybe<Scalars['String']['input']>;
+  orderNumber?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type UpdateWorkspaceFeatureFlagMutationVariables = Exact<{
+  workspaceId: Scalars['String']['input'];
+  featureFlag: Scalars['String']['input'];
+  value: Scalars['Boolean']['input'];
+}>;
+
+
+export type UpdateWorkspaceFeatureFlagMutation = { __typename?: 'Mutation', updateWorkspaceFeatureFlag: boolean };
+
+export type UserLookupAdminPanelMutationVariables = Exact<{
+  userIdentifier: Scalars['String']['input'];
+}>;
+
+
+export type UserLookupAdminPanelMutation = { __typename?: 'Mutation', userLookupAdminPanel: { __typename?: 'UserLookup', user: { __typename?: 'UserInfo', id: string, email: string, firstName?: string | null, lastName?: string | null }, workspaces: Array<{ __typename?: 'WorkspaceInfo', id: string, name: string, logo?: string | null, totalUsers: number, allowImpersonation: boolean, users: Array<{ __typename?: 'UserInfo', id: string, email: string, firstName?: string | null, lastName?: string | null }>, featureFlags: Array<{ __typename?: 'FeatureFlag', key: FeatureFlagKey, value: boolean }> }> } };
+
+export type GetConfigVariablesGroupedQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetConfigVariablesGroupedQuery = { __typename?: 'Query', getConfigVariablesGrouped: { __typename?: 'ConfigVariablesOutput', groups: Array<{ __typename?: 'ConfigVariablesGroupData', name: ConfigVariablesGroup, description: string, isHiddenOnLoad: boolean, variables: Array<{ __typename?: 'ConfigVariable', name: string, description: string, value?: any | null, isSensitive: boolean }> }> } };
+
+export type GetVersionInfoQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetVersionInfoQuery = { __typename?: 'Query', versionInfo: { __typename?: 'VersionInfo', currentVersion?: string | null, latestVersion: string } };
+
+export type CreateAssignmentRuleMutationVariables = Exact<{
+  input: CreateAssignmentRuleInput;
+}>;
+
+
+export type CreateAssignmentRuleMutation = { __typename?: 'Mutation', createAssignmentRule: { __typename?: 'LeadAssignmentRuleDTO', id: string } };
+
+export type DeleteAssignmentRuleMutationVariables = Exact<{
+  ruleId: Scalars['String']['input'];
+}>;
+
+
+export type DeleteAssignmentRuleMutation = { __typename?: 'Mutation', deleteAssignmentRule: boolean };
+
+export type ExecuteBatchAssignmentMutationVariables = Exact<{
+  input: BatchAssignmentInput;
+}>;
+
+
+export type ExecuteBatchAssignmentMutation = { __typename?: 'Mutation', executeBatchAssignment: { __typename?: 'BatchAssignmentResult', success: boolean } };
+
+export type UpdateAssignmentRuleMutationVariables = Exact<{
+  input: UpdateAssignmentRuleInput;
+}>;
+
+
+export type UpdateAssignmentRuleMutation = { __typename?: 'Mutation', updateAssignmentRule: { __typename?: 'LeadAssignmentRuleDTO', name: string, id: string } };
+
+export type GetAllAssignmentRulesQueryVariables = Exact<{
+  isActive?: InputMaybe<Scalars['Boolean']['input']>;
+}>;
+
+
+export type GetAllAssignmentRulesQuery = { __typename?: 'Query', getAssignmentRules: Array<{ __typename?: 'LeadAssignmentRuleDTO', id: string, name: string, description?: string | null, assignmentType: string, conditions: string, targetMembers: Array<string>, isActive: boolean, priority: number, maxLeadsPerDay?: number | null, maxLeadsPerWeek?: number | null, maxLeadsPerMonth?: number | null, workingHours?: string | null, scoreWeights?: string | null, fallbackRule?: string | null, excludeMembers?: Array<string> | null, requiredSkills?: Array<string> | null, aiSettings?: string | null, rotationIndex?: number | null, executionCount?: number | null, lastExecutedAt?: string | null, sendNotifications?: boolean | null, createFollowUpTasks?: boolean | null, workloadThreshold?: number | null, validFrom?: string | null, validUntil?: string | null, createdAt: string, updatedAt: string, deletedAt?: string | null, targetDepartment?: string | null, targetTeam?: string | null, memberFilter?: string | null }> };
+
+export type AuthTokenFragmentFragment = { __typename?: 'AuthToken', token: string, expiresAt: string };
+
+export type AuthTokensFragmentFragment = { __typename?: 'AuthTokenPair', accessToken: { __typename?: 'AuthToken', token: string, expiresAt: string }, refreshToken: { __typename?: 'AuthToken', token: string, expiresAt: string } };
+
+export type AvailableWorkspaceFragmentFragment = { __typename?: 'AvailableWorkspace', id: string, displayName?: string | null, loginToken?: string | null, inviteHash?: string | null, personalInviteToken?: string | null, logo?: string | null, workspaceUrls: { __typename?: 'WorkspaceUrls', subdomainUrl: string, customUrl?: string | null }, sso: Array<{ __typename?: 'SSOConnection', type: IdentityProviderType, id: string, issuer: string, name: string, status: SsoIdentityProviderStatus }> };
+
+export type AvailableWorkspacesFragmentFragment = { __typename?: 'AvailableWorkspaces', availableWorkspacesForSignIn: Array<{ __typename?: 'AvailableWorkspace', id: string, displayName?: string | null, loginToken?: string | null, inviteHash?: string | null, personalInviteToken?: string | null, logo?: string | null, workspaceUrls: { __typename?: 'WorkspaceUrls', subdomainUrl: string, customUrl?: string | null }, sso: Array<{ __typename?: 'SSOConnection', type: IdentityProviderType, id: string, issuer: string, name: string, status: SsoIdentityProviderStatus }> }>, availableWorkspacesForSignUp: Array<{ __typename?: 'AvailableWorkspace', id: string, displayName?: string | null, loginToken?: string | null, inviteHash?: string | null, personalInviteToken?: string | null, logo?: string | null, workspaceUrls: { __typename?: 'WorkspaceUrls', subdomainUrl: string, customUrl?: string | null }, sso: Array<{ __typename?: 'SSOConnection', type: IdentityProviderType, id: string, issuer: string, name: string, status: SsoIdentityProviderStatus }> }> };
+
+export type AvailableSsoIdentityProvidersFragmentFragment = { __typename?: 'FindAvailableSSOIDPOutput', id: string, issuer: string, name: string, status: SsoIdentityProviderStatus, workspace: { __typename?: 'WorkspaceNameAndId', id: string, displayName?: string | null } };
+
+export type AuthorizeAppMutationVariables = Exact<{
+  clientId: Scalars['String']['input'];
+  codeChallenge: Scalars['String']['input'];
+  redirectUrl: Scalars['String']['input'];
+}>;
+
+
+export type AuthorizeAppMutation = { __typename?: 'Mutation', authorizeApp: { __typename?: 'AuthorizeApp', redirectUrl: string } };
+
+export type EmailPasswordResetLinkMutationVariables = Exact<{
+  email: Scalars['String']['input'];
+  workspaceId: Scalars['String']['input'];
+}>;
+
+
+export type EmailPasswordResetLinkMutation = { __typename?: 'Mutation', emailPasswordResetLink: { __typename?: 'EmailPasswordResetLink', success: boolean } };
+
+export type GenerateApiKeyTokenMutationVariables = Exact<{
+  apiKeyId: Scalars['String']['input'];
+  expiresAt: Scalars['String']['input'];
+}>;
+
+
+export type GenerateApiKeyTokenMutation = { __typename?: 'Mutation', generateApiKeyToken: { __typename?: 'ApiKeyToken', token: string } };
+
+export type GenerateTransientTokenMutationVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GenerateTransientTokenMutation = { __typename?: 'Mutation', generateTransientToken: { __typename?: 'TransientToken', transientToken: { __typename?: 'AuthToken', token: string } } };
+
+export type GetAuthTokensFromLoginTokenMutationVariables = Exact<{
+  loginToken: Scalars['String']['input'];
+  origin: Scalars['String']['input'];
+}>;
+
+
+export type GetAuthTokensFromLoginTokenMutation = { __typename?: 'Mutation', getAuthTokensFromLoginToken: { __typename?: 'AuthTokens', tokens: { __typename?: 'AuthTokenPair', accessToken: { __typename?: 'AuthToken', token: string, expiresAt: string }, refreshToken: { __typename?: 'AuthToken', token: string, expiresAt: string } } } };
+
+export type GetAuthorizationUrlForSsoMutationVariables = Exact<{
+  input: GetAuthorizationUrlForSsoInput;
+}>;
+
+
+export type GetAuthorizationUrlForSsoMutation = { __typename?: 'Mutation', getAuthorizationUrlForSSO: { __typename?: 'GetAuthorizationUrlForSSOOutput', id: string, type: string, authorizationURL: string } };
+
+export type GetLoginTokenFromCredentialsMutationVariables = Exact<{
+  email: Scalars['String']['input'];
+  password: Scalars['String']['input'];
+  captchaToken?: InputMaybe<Scalars['String']['input']>;
+  origin: Scalars['String']['input'];
+}>;
+
+
+export type GetLoginTokenFromCredentialsMutation = { __typename?: 'Mutation', getLoginTokenFromCredentials: { __typename?: 'LoginToken', loginToken: { __typename?: 'AuthToken', token: string, expiresAt: string } } };
+
+export type GetLoginTokenFromEmailVerificationTokenMutationVariables = Exact<{
+  emailVerificationToken: Scalars['String']['input'];
+  email: Scalars['String']['input'];
+  captchaToken?: InputMaybe<Scalars['String']['input']>;
+  origin: Scalars['String']['input'];
+}>;
+
+
+export type GetLoginTokenFromEmailVerificationTokenMutation = { __typename?: 'Mutation', getLoginTokenFromEmailVerificationToken: { __typename?: 'GetLoginTokenFromEmailVerificationTokenOutput', loginToken: { __typename?: 'AuthToken', token: string, expiresAt: string }, workspaceUrls: { __typename?: 'WorkspaceUrls', subdomainUrl: string, customUrl?: string | null } } };
+
+export type ImpersonateMutationVariables = Exact<{
+  userId: Scalars['String']['input'];
+  workspaceId: Scalars['String']['input'];
+}>;
+
+
+export type ImpersonateMutation = { __typename?: 'Mutation', impersonate: { __typename?: 'ImpersonateOutput', workspace: { __typename?: 'WorkspaceUrlsAndId', id: string, workspaceUrls: { __typename?: 'WorkspaceUrls', subdomainUrl: string, customUrl?: string | null } }, loginToken: { __typename?: 'AuthToken', token: string, expiresAt: string } } };
+
+export type RenewTokenMutationVariables = Exact<{
+  appToken: Scalars['String']['input'];
+}>;
+
+
+export type RenewTokenMutation = { __typename?: 'Mutation', renewToken: { __typename?: 'AuthTokens', tokens: { __typename?: 'AuthTokenPair', accessToken: { __typename?: 'AuthToken', token: string, expiresAt: string }, refreshToken: { __typename?: 'AuthToken', token: string, expiresAt: string } } } };
+
+export type ResendEmailVerificationTokenMutationVariables = Exact<{
+  email: Scalars['String']['input'];
+  origin: Scalars['String']['input'];
+}>;
+
+
+export type ResendEmailVerificationTokenMutation = { __typename?: 'Mutation', resendEmailVerificationToken: { __typename?: 'ResendEmailVerificationTokenOutput', success: boolean } };
+
+export type SignUpInNewWorkspaceMutationVariables = Exact<{ [key: string]: never; }>;
+
+
+export type SignUpInNewWorkspaceMutation = { __typename?: 'Mutation', signUpInNewWorkspace: { __typename?: 'SignUpOutput', loginToken: { __typename?: 'AuthToken', token: string, expiresAt: string }, workspace: { __typename?: 'WorkspaceUrlsAndId', id: string, workspaceUrls: { __typename?: 'WorkspaceUrls', subdomainUrl: string, customUrl?: string | null } } } };
+
+export type SignUpMutationVariables = Exact<{
+  email: Scalars['String']['input'];
+  password: Scalars['String']['input'];
+  workspaceInviteHash?: InputMaybe<Scalars['String']['input']>;
+  workspacePersonalInviteToken?: InputMaybe<Scalars['String']['input']>;
+  captchaToken?: InputMaybe<Scalars['String']['input']>;
+  workspaceId?: InputMaybe<Scalars['String']['input']>;
+  locale?: InputMaybe<Scalars['String']['input']>;
+  verifyEmailNextPath?: InputMaybe<Scalars['String']['input']>;
+}>;
+
+
+export type SignUpMutation = { __typename?: 'Mutation', signUpInWorkspace: { __typename?: 'SignUpOutput', loginToken: { __typename?: 'AuthToken', token: string, expiresAt: string }, workspace: { __typename?: 'WorkspaceUrlsAndId', id: string, workspaceUrls: { __typename?: 'WorkspaceUrls', subdomainUrl: string, customUrl?: string | null } } } };
+
+export type UpdatePasswordViaResetTokenMutationVariables = Exact<{
+  token: Scalars['String']['input'];
+  newPassword: Scalars['String']['input'];
+}>;
+
+
+export type UpdatePasswordViaResetTokenMutation = { __typename?: 'Mutation', updatePasswordViaResetToken: { __typename?: 'InvalidatePassword', success: boolean } };
+
+export type CheckUserExistsQueryVariables = Exact<{
+  email: Scalars['String']['input'];
+  captchaToken?: InputMaybe<Scalars['String']['input']>;
+}>;
+
+
+export type CheckUserExistsQuery = { __typename?: 'Query', checkUserExists: { __typename?: 'CheckUserExistOutput', exists: boolean, availableWorkspacesCount: number, isEmailVerified: boolean } };
+
+export type GetPublicWorkspaceDataByDomainQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetPublicWorkspaceDataByDomainQuery = { __typename?: 'Query', getPublicWorkspaceDataByDomain: { __typename?: 'PublicWorkspaceDataOutput', id: string, logo?: string | null, displayName?: string | null, workspaceUrls: { __typename?: 'WorkspaceUrls', subdomainUrl: string, customUrl?: string | null }, authProviders: { __typename?: 'AuthProviders', google: boolean, magicLink: boolean, password: boolean, microsoft: boolean, sso: Array<{ __typename?: 'SSOIdentityProvider', id: string, name: string, type: IdentityProviderType, status: SsoIdentityProviderStatus, issuer: string }> } } };
+
+export type ValidatePasswordResetTokenQueryVariables = Exact<{
+  token: Scalars['String']['input'];
+}>;
+
+
+export type ValidatePasswordResetTokenQuery = { __typename?: 'Query', validatePasswordResetToken: { __typename?: 'ValidatePasswordResetToken', id: string, email: string } };
+
+export type AutoFetchAndSaveModelsMutationVariables = Exact<{
+  providerId: Scalars['String']['input'];
+}>;
+
+
+export type AutoFetchAndSaveModelsMutation = { __typename?: 'Mutation', autoFetchAndSaveModels: { __typename?: 'FetchModelsResponse', success: boolean, error?: string | null, modelsAdded: number, modelsUpdated: number } };
+
+export type ChatWithAgentMutationVariables = Exact<{
+  request: ChatRequestInput;
+}>;
+
+
+export type ChatWithAgentMutation = { __typename?: 'Mutation', chatWithAgent: { __typename?: 'ChatResponseType', sessionId: string, messageId: string, content: string, role: string, reasoning?: string | null, toolCalls?: Array<string> | null, metadata?: string | null, tokenCount?: number | null, processingTime: number } };
+
+export type CreateAgentMutationVariables = Exact<{
+  config: AgentConfigInput;
+}>;
+
+
+export type CreateAgentMutation = { __typename?: 'Mutation', createAgent: { __typename?: 'AgentType', id: string, name: string, description?: string | null, systemPrompt?: string | null, creativity?: number | null, maxTokens?: number | null, enableRAG: boolean, enableInternet: boolean, enableFunctionCalling: boolean, metadata?: string | null, isActive: boolean, isDefault: boolean, createdAt: string, updatedAt: string } };
+
+export type CreateAiModelMutationVariables = Exact<{
+  data?: InputMaybe<AiModelCreateInput>;
+}>;
+
+
+export type CreateAiModelMutation = { __typename?: 'Mutation', createAiModel?: { __typename?: 'AiModel', name?: string | null, id?: any | null, createdAt?: string | null, updatedAt?: string | null, deletedAt?: string | null } | null };
+
+export type CreateAiProviderMutationVariables = Exact<{
+  data?: InputMaybe<AiProviderCreateInput>;
+}>;
+
+
+export type CreateAiProviderMutation = { __typename?: 'Mutation', createAiProvider?: { __typename?: 'AiProvider', id?: any | null, name?: string | null, createdAt?: string | null, updatedAt?: string | null, deletedAt?: string | null } | null };
+
+export type CreateKnowledgeBaseMutationVariables = Exact<{
+  data?: InputMaybe<KnowledgeBaseCreateInput>;
+}>;
+
+
+export type CreateKnowledgeBaseMutation = { __typename?: 'Mutation', createKnowledgeBase?: { __typename?: 'KnowledgeBase', name?: string | null, description?: string | null, type?: KnowledgeBaseTypeEnum | null, configuration?: any | null, isPublic?: boolean | null, tags?: Array<KnowledgeBaseTagsEnum | null> | null, lastTrainedAt?: string | null, position?: any | null, department?: KnowledgeBaseDepartmentEnum | null, accessLevel?: KnowledgeBaseAccessLevelEnum | null, allowedUserIds?: any | null, id?: any | null, createdAt?: string | null, updatedAt?: string | null, deletedAt?: string | null } | null };
+
+export type DeleteAiAgentMutationVariables = Exact<{
+  deleteAiAgentId?: InputMaybe<Scalars['UUID']['input']>;
+}>;
+
+
+export type DeleteAiAgentMutation = { __typename?: 'Mutation', deleteAiAgent?: { __typename?: 'AiAgent', name?: string | null, avatar?: string | null, backgroundColor?: string | null, description?: string | null, tags?: Array<AiAgentTagsEnum | null> | null, systemPrompt?: string | null, openingQuestions?: any | null, creativity?: number | null, openness?: number | null, expressionDivergence?: number | null, vocabularyRichness?: number | null, maxTokens?: number | null, chatWindowStyle?: AiAgentChatWindowStyleEnum | null, conversationMode?: AiAgentConversationModeEnum | null, inputPreprocessing?: string | null, autoGenerateTitle?: boolean | null, messageThreshold?: number | null, historyMessageLimit?: number | null, enableHistorySummary?: boolean | null, isActive?: boolean | null, isDefault?: boolean | null, model?: string | null, enableRAG?: boolean | null, enableInternet?: boolean | null, enableFunctionCalling?: boolean | null, metadata?: any | null, position?: any | null, department?: AiAgentDepartmentEnum | null, id?: any | null, createdAt?: string | null, updatedAt?: string | null, deletedAt?: string | null, aiModelId?: string | null } | null };
+
+export type DeleteAiModelMutationVariables = Exact<{
+  deleteAiModelId?: InputMaybe<Scalars['UUID']['input']>;
+}>;
+
+
+export type DeleteAiModelMutation = { __typename?: 'Mutation', deleteAiModel?: { __typename?: 'AiModel', name?: string | null, id?: any | null, createdAt?: string | null, updatedAt?: string | null, deletedAt?: string | null } | null };
+
+export type DeleteAiProviderMutationVariables = Exact<{
+  deleteAiProviderId?: InputMaybe<Scalars['UUID']['input']>;
+}>;
+
+
+export type DeleteAiProviderMutation = { __typename?: 'Mutation', deleteAiProvider?: { __typename?: 'AiProvider', credentials?: any | null, isEnabled?: boolean | null, id?: any | null, name?: string | null, createdAt?: string | null, updatedAt?: string | null, deletedAt?: string | null } | null };
+
+export type DeleteKnowledgeBaseMutationVariables = Exact<{
+  deleteKnowledgeBaseId?: InputMaybe<Scalars['UUID']['input']>;
+}>;
+
+
+export type DeleteKnowledgeBaseMutation = { __typename?: 'Mutation', deleteKnowledgeBase?: { __typename?: 'KnowledgeBase', name?: string | null, description?: string | null, type?: KnowledgeBaseTypeEnum | null, configuration?: any | null, isPublic?: boolean | null, tags?: Array<KnowledgeBaseTagsEnum | null> | null, lastTrainedAt?: string | null, position?: any | null, department?: KnowledgeBaseDepartmentEnum | null, accessLevel?: KnowledgeBaseAccessLevelEnum | null, allowedUserIds?: any | null, id?: any | null, createdAt?: string | null, updatedAt?: string | null, deletedAt?: string | null } | null };
+
+export type SetWidgetAgentMutationVariables = Exact<{
+  input: SetWidgetAgentInput;
+}>;
+
+
+export type SetWidgetAgentMutation = { __typename?: 'Mutation', setWidgetAgent: { __typename?: 'WidgetAgentSettings', id: string, name: string, avatar?: string | null, backgroundColor?: string | null, description?: string | null, widgetPosition?: string | null, widgetSize?: string | null, widgetTheme?: string | null, widgetAutoOpen?: boolean | null, widgetGreeting?: string | null, openingMessageBlocknote?: any | null, openingMessageMarkdown?: string | null, openingQuestions?: Array<string> | null } };
+
+export type UpdateAgentMutationVariables = Exact<{
+  agentId: Scalars['String']['input'];
+  updates: UpdateRagAgentInput;
+}>;
+
+
+export type UpdateAgentMutation = { __typename?: 'Mutation', updateAgent: { __typename?: 'AgentType', id: string } };
+
+export type UpdateAiModelMutationVariables = Exact<{
+  updateAiModelId?: InputMaybe<Scalars['UUID']['input']>;
+  data?: InputMaybe<AiModelUpdateInput>;
+}>;
+
+
+export type UpdateAiModelMutation = { __typename?: 'Mutation', updateAiModel?: { __typename?: 'AiModel', name?: string | null, id?: any | null, createdAt?: string | null, updatedAt?: string | null, deletedAt?: string | null, provider?: { __typename?: 'AiProvider', id?: any | null } | null } | null };
+
+export type UpdateAiProviderMutationVariables = Exact<{
+  updateAiProviderId?: InputMaybe<Scalars['UUID']['input']>;
+  data?: InputMaybe<AiProviderUpdateInput>;
+}>;
+
+
+export type UpdateAiProviderMutation = { __typename?: 'Mutation', updateAiProvider?: { __typename?: 'AiProvider', credentials?: any | null, isEnabled?: boolean | null, id?: any | null, name?: string | null, createdAt?: string | null, updatedAt?: string | null, deletedAt?: string | null } | null };
+
+export type UpdateKnowledgeBaseMutationVariables = Exact<{
+  updateKnowledgeBaseId?: InputMaybe<Scalars['UUID']['input']>;
+  data?: InputMaybe<KnowledgeBaseUpdateInput>;
+}>;
+
+
+export type UpdateKnowledgeBaseMutation = { __typename?: 'Mutation', updateKnowledgeBase?: { __typename?: 'KnowledgeBase', name?: string | null, description?: string | null, type?: KnowledgeBaseTypeEnum | null, configuration?: any | null, isPublic?: boolean | null, tags?: Array<KnowledgeBaseTagsEnum | null> | null, lastTrainedAt?: string | null, position?: any | null, department?: KnowledgeBaseDepartmentEnum | null, accessLevel?: KnowledgeBaseAccessLevelEnum | null, allowedUserIds?: any | null, id?: any | null, createdAt?: string | null, updatedAt?: string | null, deletedAt?: string | null } | null };
+
+export type UploadMultipleFilesToKnowledgeBaseMutationVariables = Exact<{
+  input: UploadMultipleFilesToKnowledgeBaseInput;
+}>;
+
+
+export type UploadMultipleFilesToKnowledgeBaseMutation = { __typename?: 'Mutation', uploadMultipleFilesToKnowledgeBase: { __typename?: 'MultipleFilesProcessingResult', knowledgeBaseId: string, totalFiles: number, successfulFiles: number, failedFiles: number, duplicateFiles: number, status: string, createdAt: string, results: Array<{ __typename?: 'FileProcessingResult', id: string, name: string, type: string, size: number, status: string, chunkTaskId?: string | null, embeddingTaskId?: string | null, knowledgeBaseId: string, attachmentId: string, createdAt: string, isDuplicate?: boolean | null, duplicateType?: string | null, error?: string | null }> } };
+
+export type UploadFileToKnowledgeBaseMutationVariables = Exact<{
+  file: Scalars['Upload']['input'];
+  fileFolder?: InputMaybe<FileFolder>;
+}>;
+
+
+export type UploadFileToKnowledgeBaseMutation = { __typename?: 'Mutation', uploadFile: { __typename?: 'SignedFileDTO', path: string, token: string } };
+
+export type ListAllAiAgentsQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type ListAllAiAgentsQuery = { __typename?: 'Query', aiAgents?: { __typename?: 'AiAgentConnection', totalCount?: number | null, edges?: Array<{ __typename?: 'AiAgentEdge', node?: { __typename?: 'AiAgent', id?: any | null, name?: string | null, description?: string | null, systemPrompt?: string | null, creativity?: number | null, maxTokens?: number | null, enableRAG?: boolean | null, enableInternet?: boolean | null, enableFunctionCalling?: boolean | null, isActive?: boolean | null, isDefault?: boolean | null, metadata?: any | null, createdAt?: string | null, updatedAt?: string | null, aiModel?: { __typename?: 'AiModel', id?: any | null, name?: string | null } | null } | null }> | null } | null };
+
+export type GetKnowledgeBaseByIdDetailedQueryVariables = Exact<{
+  id: Scalars['UUID']['input'];
+}>;
+
+
+export type GetKnowledgeBaseByIdDetailedQuery = { __typename?: 'Query', knowledgeBase?: { __typename?: 'KnowledgeBase', id?: any | null, name?: string | null, description?: string | null, type?: KnowledgeBaseTypeEnum | null, configuration?: any | null, isPublic?: boolean | null, tags?: Array<KnowledgeBaseTagsEnum | null> | null, lastTrainedAt?: string | null, position?: any | null, department?: KnowledgeBaseDepartmentEnum | null, accessLevel?: KnowledgeBaseAccessLevelEnum | null, allowedUserIds?: any | null, createdAt?: string | null, updatedAt?: string | null, createdBy?: { __typename?: 'Actor', name?: string | null } | null } | null };
+
+export type GetAiInsightsQueryVariables = Exact<{
+  forceRefresh?: InputMaybe<Scalars['Boolean']['input']>;
+}>;
+
+
+export type GetAiInsightsQuery = { __typename?: 'Query', getAIInsights: { __typename?: 'AIInsightsDashboardResponse', cards: Array<{ __typename?: 'AIInsightCard', id: string, title: string, description: string, action: string, actionUrl?: string | null, actionType: string, priority: InsightPriority, icon: string, iconBackgroundColor: string, tagColor: string, priorityBackgroundColor: string, estimatedDuration: string, createdAt: string, expiresAt: string, data: { __typename?: 'AIInsightCardData', primaryValue: string, primaryUnit?: string | null, confidence: number, impact: string, estimatedTime: string, metrics?: string | null, trend?: { __typename?: 'AIInsightTrend', direction: string, percentage: number, period: string } | null }, metadata: { __typename?: 'AIInsightCardMetadata', workspaceId: string, dataSources: Array<string>, aiModel: string, generatedAt: string, dataFreshness: string, tags: Array<string> } }>, smartInsights: { __typename?: 'AISmartInsights', channelInsight: string, teamInsight: string, additionalInsights: Array<string> }, metadata: { __typename?: 'AIInsightsDashboardMetadata', lastUpdated: string, nextUpdate: string, dataFreshness: string, cacheHit: boolean }, analytics?: { __typename?: 'AIInsightsDashboardAnalytics', totalCards: number, highPriorityCards: number, estimatedImpact: number } | null } };
+
+export type GetAiModelsQueryVariables = Exact<{
+  first?: InputMaybe<Scalars['Int']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+}>;
+
+
+export type GetAiModelsQuery = { __typename?: 'Query', aiModels?: { __typename?: 'AiModelConnection', totalCount?: number | null, edges?: Array<{ __typename?: 'AiModelEdge', cursor?: any | null, node?: { __typename?: 'AiModel', id?: any | null, name?: string | null, createdAt?: string | null, provider?: { __typename?: 'AiProvider', id?: any | null, name?: string | null, isEnabled?: boolean | null } | null } | null }> | null, pageInfo?: { __typename?: 'PageInfo', hasNextPage: boolean, hasPreviousPage: boolean, startCursor?: any | null, endCursor?: any | null } | null } | null };
+
+export type GetAiProvidersQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetAiProvidersQuery = { __typename?: 'Query', aiProviders?: { __typename?: 'AiProviderConnection', edges?: Array<{ __typename?: 'AiProviderEdge', node?: { __typename?: 'AiProvider', id?: any | null, name?: string | null, isEnabled?: boolean | null, createdAt?: string | null, credentials?: any | null, providerType?: AiProviderProviderTypeEnum | null } | null }> | null } | null };
+
+export type GetAllAiModelsQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetAllAiModelsQuery = { __typename?: 'Query', getAllAiModels: Array<{ __typename?: 'AiModelType', id: string, name: string, displayName?: string | null, aiModelId?: string | null, isActive?: boolean | null, createdAt: string, updatedAt: string, provider: { __typename?: 'AiProviderType', id: string, name: string, isEnabled: boolean, createdAt: string, updatedAt: string } }> };
+
+export type GetAgentChatHistoryQueryVariables = Exact<{
+  agentId: Scalars['String']['input'];
+  limit?: InputMaybe<Scalars['Float']['input']>;
+  offset?: InputMaybe<Scalars['Float']['input']>;
+}>;
+
+
+export type GetAgentChatHistoryQuery = { __typename?: 'Query', getAgentChatHistory: { __typename?: 'AgentChatHistoryType', agentId: string, agentName: string, totalSessions: number, totalMessages: number, sessions: Array<{ __typename?: 'ChatSessionType', id: string, title: string, status: string, summary?: string | null, metadata?: string | null, messageCount: number, lastMessageAt: string, createdAt: string, updatedAt: string, messages?: Array<{ __typename?: 'ChatMessageType', sessionId: string, role: string, content: string, metadata?: string | null, createdAt: string, updatedAt: string, messageId: string }> | null }> } };
+
+export type GetKnowledgeBasesQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetKnowledgeBasesQuery = { __typename?: 'Query', knowledgeBases?: { __typename?: 'KnowledgeBaseConnection', edges?: Array<{ __typename?: 'KnowledgeBaseEdge', node?: { __typename?: 'KnowledgeBase', id?: any | null, name?: string | null, description?: string | null, createdAt?: string | null, updatedAt?: string | null } | null }> | null } | null };
+
+export type GetChatSessionQueryVariables = Exact<{
+  sessionId: Scalars['String']['input'];
+  includeMessages?: InputMaybe<Scalars['Boolean']['input']>;
+}>;
+
+
+export type GetChatSessionQuery = { __typename?: 'Query', getChatSession?: { __typename?: 'ChatSessionType', id: string, title: string, status: string, messageCount: number, lastMessageAt: string, createdAt: string, messages?: Array<{ __typename?: 'ChatMessageType', id: string, role: string, content: string, createdAt: string }> | null } | null };
+
+export type GetAgentQueryVariables = Exact<{
+  agentId: Scalars['String']['input'];
+}>;
+
+
+export type GetAgentQuery = { __typename?: 'Query', getAgent?: { __typename?: 'AgentType', id: string, name: string, description?: string | null, systemPrompt?: string | null, creativity?: number | null, maxTokens?: number | null, enableRAG: boolean, enableInternet: boolean, enableFunctionCalling: boolean, metadata?: string | null, isActive: boolean, isDefault: boolean, createdAt: string, updatedAt: string, aiModel?: { __typename?: 'AiModelType', id: string, name: string, displayName?: string | null } | null } | null };
+
+export type GetSmartInsightsQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetSmartInsightsQuery = { __typename?: 'Query', getAIInsights: { __typename?: 'AIInsightsDashboardResponse', smartInsights: { __typename?: 'AISmartInsights', channelInsight: string, teamInsight: string, additionalInsights: Array<string> } } };
+
+export type GetWidgetAgentQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetWidgetAgentQuery = { __typename?: 'Query', getWidgetAgent?: { __typename?: 'WidgetAgentSettings', id: string, name: string, avatar?: string | null, backgroundColor?: string | null, description?: string | null, widgetPosition?: string | null, widgetSize?: string | null, widgetTheme?: string | null, widgetAutoOpen?: boolean | null, widgetGreeting?: string | null, openingMessageBlocknote?: any | null, openingMessageMarkdown?: string | null, openingQuestions?: Array<string> | null, isWidgetEnabled?: boolean | null } | null };
+
+export type CreatePeopleMutationVariables = Exact<{
+  data?: InputMaybe<Array<PersonCreateInput> | PersonCreateInput>;
+}>;
+
+
+export type CreatePeopleMutation = { __typename?: 'Mutation', createPeople?: Array<{ __typename?: 'Person', id?: any | null }> | null };
+
+export type GetCustomerAnalyticQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetCustomerAnalyticQuery = { __typename?: 'Query', getCustomerAnalytic: { __typename?: 'CustomerAnalyticDto', overview: { __typename?: 'CustomerOverviewDto', customers: { __typename?: 'CustomerCardDto', total: number, totalsPrev: number, percentageChange: number }, totalOrderValue: { __typename?: 'CustomerCardDto', total: number, totalsPrev: number, percentageChange: number }, averageOrderValue: { __typename?: 'CustomerCardDto', total: number, totalsPrev: number, percentageChange: number } }, statusDistributions: Array<{ __typename?: 'CustomerStatusDistributionDto', status: string, count: number, percentage: number }>, tiersDistributions: Array<{ __typename?: 'CustomerTiersDistributionDto', id: string, name: string, displayName: string, icon: string, color: string, count: number, percentage: number }>, regionAnalytics: Array<{ __typename?: 'RegionAnalyticDto', province: string, totalCustomer: number, averageRevenue: number, percentage: number }>, professionAnalytics: Array<{ __typename?: 'ProfessionAnalyticDto', profession: string, totalCustomer: number, averageRevenue: number, percentage: number }> } };
+
+export type GetCustomerStatsTierQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetCustomerStatsTierQuery = { __typename?: 'Query', getCustomerStatsTier: { __typename?: 'CustomerStatsDto', tiers: Array<{ __typename?: 'CustomerStatsTierDto', id: string, name: string, displayName: string, icon: string, color: string, totalCustomers: number, totalCustomersPrev: number, percentageChange: number }>, behaviors: Array<{ __typename?: 'CustomerStatsBehaviorDto', id: string, name: string, displayName: string, totalCustomers: number, totalCustomersPrev: number, percentageChange: number, icon: string, color: string }> } };
+
+export type GetCustomersWithTiersAndBehaviorsQueryVariables = Exact<{
+  filter?: InputMaybe<CustomerFilterInput>;
+}>;
+
+
+export type GetCustomersWithTiersAndBehaviorsQuery = { __typename?: 'Query', getCustomersWithTiersAndBehaviors: { __typename?: 'CustomerConnection', totalCount: number, pageInfo: { __typename?: 'PageInfoCRMExtend', hasNextPage: boolean, hasPreviousPage: boolean, startCursor?: string | null, endCursor?: string | null }, edges: Array<{ __typename?: 'CustomerEdge', cursor: string, node: { __typename?: 'Customer', id: string, firstName: string, lastName: string, fullName: string, primaryEmail: string, primaryPhoneNumber?: string | null, jobTitle?: string | null, birthday?: string | null, companyName?: string | null, age?: number | null, avatarUrl?: string | null, linkedinUrl?: string | null, address?: string | null, city?: string | null, province?: string | null, zipCode?: string | null, gender?: string | null, profession?: string | null, companySize?: string | null, status: CustomerStatus, favorCommunicationChannel?: string | null, notes?: Array<string> | null, receiveEmailMarketing?: boolean | null, receiveSMSMarketing?: boolean | null, lastInteractionAt?: string | null, interactionScore?: number | null, createdAt: string, updatedAt: string, deletedAt?: string | null, totalOrderValue?: number | null, totalOrders?: number | null, averageOrderValue?: number | null, firstOrderDate?: string | null, lastOrderDate?: string | null, daysSinceLastOrder?: number | null, fullAddress?: string | null, tier?: { __typename?: 'CustomerTierInfo', id: string, displayName: string, icon: string, color?: string | null } | null, behavior?: { __typename?: 'CustomerBehaviorInfo', id: string, displayName: string, icon: string, color: string } | null, products?: Array<{ __typename?: 'ProductForCustomer', id: string, name: string }> | null } }> } };
+
+export type DashboardFunnelQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type DashboardFunnelQuery = { __typename?: 'Query', leadAnalytic: { __typename?: 'LeadAnalyticDto', conversionFunnel: Array<{ __typename?: 'ConversionFunnelStageDto', status: string, label: string, count: number, total: number, percentage: number, dropPercent?: number | null }>, sourceAnalytics: Array<{ __typename?: 'LeadSourceAnalyticDto', source: string, label: string, count: number, total: number, percentage: number }> } };
+
+export type DashboardQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type DashboardQuery = { __typename?: 'Query', overview: { __typename?: 'OverviewDto', revenue: { __typename?: 'OverviewCardDto', thisMonthValue: number, lastMonthValue: number, percentageChange: number, kpiProgress: number }, leads: { __typename?: 'OverviewCardDto', thisMonthValue: number, lastMonthValue: number, percentageChange: number, kpiProgress: number }, conversionRate: { __typename?: 'OverviewCardDto', thisMonthValue: number, lastMonthValue: number, percentageChange: number, kpiProgress: number }, tasks: { __typename?: 'OverviewCardDto', thisMonthValue: number, lastMonthValue: number, percentageChange: number, kpiProgress: number } } };
+
+export type DashboardTaskMeetingQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type DashboardTaskMeetingQuery = { __typename?: 'Query', events: { __typename?: 'EventDto', tasks: Array<{ __typename?: 'TaskDto', id: string, title: string, dueAt: string, status: string, priority: { __typename?: 'PriorityDto', value: string, label: string, color: string } }>, meetings: Array<{ __typename?: 'MeetingDto', id: string, title: string, description: string, startsAt: string, endsAt: string }> } };
+
+export type DashboardChartQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type DashboardChartQuery = { __typename?: 'Query', chartDaily: { __typename?: 'ChartDailyDto', cards: { __typename?: 'ChartDailyCardDto', todayRevenue: number, yesterdayRevenue: number, dayGrowthPct: number, kpiProgress: number, revenueGrowthPct: number, dayKpiTarget: number }, columns: { __typename?: 'ChartDailyColumnDto', revenue: Array<number>, date: Array<string> } } };
+
+export type DashboardTopPerformersQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type DashboardTopPerformersQuery = { __typename?: 'Query', performance: { __typename?: 'PerformanceDto', topEmployees: Array<{ __typename?: 'TopEmployeeInfo', firstName: string, lastName: string, revenue: string, rate: string, deal: string, fullName: string }>, topProducts: Array<{ __typename?: 'TopProductInfo', id: string, name: string, category: string, revenue: string, rate: string, deal: string }> } };
+
+export type AddEmployeeToDepartmentMutationVariables = Exact<{
+  input: ModifyDepartmentMembershipInput;
+}>;
+
+
+export type AddEmployeeToDepartmentMutation = { __typename?: 'Mutation', addEmployeeToDepartment: boolean };
+
+export type _CreateOneDepartmentMutationVariables = Exact<{
+  input: CreateDepartmentInput;
+}>;
+
+
+export type _CreateOneDepartmentMutation = { __typename?: 'Mutation', _createOneDepartment: { __typename?: 'DepartmentOutput', id: string, name: string, status: DepartmentStatusEnum, description?: string | null, managerId?: string | null, budget?: number | null, manager?: { __typename?: 'EmployeeOutput', id: string, employeeCode: string, firstName?: string | null } | null } };
+
+export type _DeleteOneDepartmentMutationVariables = Exact<{
+  deleteOneDepartmentId: Scalars['String']['input'];
+}>;
+
+
+export type _DeleteOneDepartmentMutation = { __typename?: 'Mutation', _deleteOneDepartment: boolean };
+
+export type DeleteEmployeeFromDepartmentMutationVariables = Exact<{
+  input: ModifyDepartmentMembershipInput;
+}>;
+
+
+export type DeleteEmployeeFromDepartmentMutation = { __typename?: 'Mutation', deleteEmployeeFromDepartment: boolean };
+
+export type _UpdateOneDepartmentMutationVariables = Exact<{
+  updateOneDepartmentId: Scalars['String']['input'];
+  input: UpdateDepartmentInput;
+}>;
+
+
+export type _UpdateOneDepartmentMutation = { __typename?: 'Mutation', _updateOneDepartment: { __typename?: 'DepartmentOutput', id: string, name: string, status: DepartmentStatusEnum, description?: string | null, managerId?: string | null, budget?: number | null, manager?: { __typename?: 'EmployeeOutput', id: string, employeeCode: string, email: string, phone?: string | null } | null } };
+
+export type _GetAllDepartmentQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type _GetAllDepartmentQuery = { __typename?: 'Query', _getAllDepartment: Array<{ __typename?: 'DepartmentOutput', id: string, name: string, status: DepartmentStatusEnum, description?: string | null, managerId?: string | null, employeeCount?: number | null, budget?: number | null, manager?: { __typename?: 'EmployeeOutput', id: string, firstName?: string | null, lastName?: string | null } | null, employees?: Array<{ __typename?: 'EmployeeOutput', id: string, employeeCode: string, email: string, phone?: string | null, firstName?: string | null, lastName?: string | null, status: string, employmentType: string, position?: EmployeePositionEnum | null, level?: EmployeeLevelEnum | null }> | null }> };
+
+export type CreateEmployeeRecordMutationVariables = Exact<{
+  input: CreateEmployeeInput;
+}>;
+
+
+export type CreateEmployeeRecordMutation = { __typename?: 'Mutation', createEmployeeRecord: { __typename?: 'EmployeeOutput', id: string } };
+
+export type CreateEmployeeWithAuthMutationVariables = Exact<{
+  input: CreateEmployeeWithAuthInput;
+}>;
+
+
+export type CreateEmployeeWithAuthMutation = { __typename?: 'Mutation', createEmployeeWithAuth: { __typename?: 'EmployeeAuthResult', loginToken?: string | null, workspace?: string | null, employee: string, workspaceMember?: string | null, hasAccess: boolean, message?: string | null, user?: { __typename?: 'User', id: any, firstName: string, lastName: string, email: string, defaultAvatarUrl?: string | null, isEmailVerified: boolean, disabled?: boolean | null, passwordHash?: string | null, canImpersonate: boolean, canAccessFullAdminPanel: boolean, createdAt: string, updatedAt: string, deletedAt?: string | null, locale: string, onboardingStatus?: OnboardingStatus | null, userVars?: any | null, supportUserHash?: string | null } | null } };
+
+export type DeleteEmployeeMutationVariables = Exact<{
+  deleteEmployeeId?: InputMaybe<Scalars['UUID']['input']>;
+}>;
+
+
+export type DeleteEmployeeMutation = { __typename?: 'Mutation', deleteEmployee?: { __typename?: 'Employee', employeeCode?: string | null, email?: string | null, phone?: string | null, firstName?: string | null, lastName?: string | null, jobTitle?: string | null, salary?: number | null, performance?: number | null, hireDate?: string | null, terminationDate?: string | null, status?: EmployeeStatusEnum | null, employmentType?: EmployeeEmploymentTypeEnum | null, roleId?: string | null, notes?: string | null, level?: EmployeeLevelEnum | null, workRole?: EmployeeWorkRoleEnum | null, position?: EmployeePositionEnum | null, id?: any | null, createdAt?: string | null, updatedAt?: string | null, deletedAt?: string | null, workspaceMemberId?: string | null } | null };
+
+export type GrantEmployeeAccessMutationVariables = Exact<{
+  input: GrantAccessToEmployeeInput;
+}>;
+
+
+export type GrantEmployeeAccessMutation = { __typename?: 'Mutation', grantEmployeeAccess: { __typename?: 'EmployeeAuthResult', hasAccess: boolean, loginToken?: string | null } };
+
+export type UpdateEmployeeRecordMutationVariables = Exact<{
+  input: UpdateEmployeeInput;
+  updateEmployeeRecordId: Scalars['String']['input'];
+}>;
+
+
+export type UpdateEmployeeRecordMutation = { __typename?: 'Mutation', updateEmployeeRecord: { __typename?: 'EmployeeOutput', id: string, employeeCode: string, email: string, phone?: string | null, firstName?: string | null, lastName?: string | null, jobTitle?: string | null, salary?: number | null, hireDate?: string | null, terminationDate?: string | null, officialDate?: string | null, status: string, employmentType: string, roleId?: string | null, notes?: string | null, createdAt: string, updatedAt: string, workspaceMemberId?: string | null } };
+
+export type EmployeesListQueryVariables = Exact<{
+  filters?: InputMaybe<EmployeeFilters>;
+  page: Scalars['Int']['input'];
+  limit: Scalars['Int']['input'];
+}>;
+
+
+export type EmployeesListQuery = { __typename?: 'Query', employeesList: { __typename?: 'EmployeesOutput', total: number, employees: Array<{ __typename?: 'EmployeeOutput', id: string, employeeCode: string, email: string, phone?: string | null, firstName?: string | null, lastName?: string | null, jobTitle?: string | null, salary?: number | null, hireDate?: string | null, status: string, employmentType: string, notes?: string | null, createdAt: string, updatedAt: string, level?: EmployeeLevelEnum | null, position?: EmployeePositionEnum | null, performance?: number | null, officialDate?: string | null, department?: { __typename?: 'DepartmentOutput', id: string, name: string, status: DepartmentStatusEnum, description?: string | null } | null }> } };
+
+export type FindManyEmployeeQueryVariables = Exact<{
+  lastCursor?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<EmployeeCursorFilterInput>;
+  orderBy?: InputMaybe<Array<EmployeeCursorOrderByInput> | EmployeeCursorOrderByInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+}>;
+
+
+export type FindManyEmployeeQuery = { __typename?: 'Query', employeesConnection: { __typename: 'EmployeeCursorConnection', totalCount: number, pageInfo: { __typename: 'EmployeeCursorPageInfo', hasNextPage: boolean, hasPreviousPage: boolean, startCursor?: string | null, endCursor?: string | null }, edges: Array<{ __typename?: 'EmployeeCursorEdge', node: { __typename: 'EmployeeOutput', id: string, employeeCode: string, email: string, phone?: string | null, firstName?: string | null, lastName?: string | null, jobTitle?: string | null, salary?: number | null, hireDate?: string | null, terminationDate?: string | null, officialDate?: string | null, status: string, employmentType: string, roleId?: string | null, notes?: string | null, createdAt: string, updatedAt: string, level?: EmployeeLevelEnum | null, position?: EmployeePositionEnum | null, performance?: number | null, workspaceMemberId?: string | null, department?: { __typename: 'DepartmentOutput', id: string, name: string, status: DepartmentStatusEnum, description?: string | null, employeeCount?: number | null } | null } }> } };
+
+export type GetIndicatorHealthStatusQueryVariables = Exact<{
+  indicatorId: HealthIndicatorId;
+}>;
+
+
+export type GetIndicatorHealthStatusQuery = { __typename?: 'Query', getIndicatorHealthStatus: { __typename?: 'AdminPanelHealthServiceData', id: string, label: string, description: string, status: AdminPanelHealthServiceStatus, errorMessage?: string | null, details?: string | null, queues?: Array<{ __typename?: 'AdminPanelWorkerQueueHealth', id: string, queueName: string, status: AdminPanelHealthServiceStatus }> | null } };
+
+export type GetQueueMetricsQueryVariables = Exact<{
+  queueName: Scalars['String']['input'];
+  timeRange?: InputMaybe<QueueMetricsTimeRange>;
+}>;
+
+
+export type GetQueueMetricsQuery = { __typename?: 'Query', getQueueMetrics: { __typename?: 'QueueMetricsData', queueName: string, timeRange: QueueMetricsTimeRange, workers: number, details?: { __typename?: 'WorkerQueueMetrics', failed: number, completed: number, waiting: number, active: number, delayed: number, failureRate: number } | null, data: Array<{ __typename?: 'QueueMetricsSeries', id: string, data: Array<{ __typename?: 'QueueMetricsDataPoint', x: number, y: number }> }> } };
+
+export type GetSystemHealthStatusQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetSystemHealthStatusQuery = { __typename?: 'Query', getSystemHealthStatus: { __typename?: 'SystemHealth', services: Array<{ __typename?: 'SystemHealthService', id: HealthIndicatorId, label: string, status: AdminPanelHealthServiceStatus }> } };
+
+export type UpdateLabPublicFeatureFlagMutationVariables = Exact<{
+  input: UpdateLabPublicFeatureFlagInput;
+}>;
+
+
+export type UpdateLabPublicFeatureFlagMutation = { __typename?: 'Mutation', updateLabPublicFeatureFlag: { __typename?: 'FeatureFlagDTO', key: FeatureFlagKey, value: boolean } };
+
+export type CreateOneLeadMutationVariables = Exact<{
+  createOneLeadArgs: CreateOneLeadReq;
+}>;
+
+
+export type CreateOneLeadMutation = { __typename?: 'Mutation', _createOneLead: { __typename?: 'LeadResDto', id: string } };
+
+export type CreateLeadsMutationVariables = Exact<{
+  data?: InputMaybe<Array<LeadCreateInput> | LeadCreateInput>;
+}>;
+
+
+export type CreateLeadsMutation = { __typename?: 'Mutation', createLeads?: Array<{ __typename?: 'Lead', id?: any | null }> | null };
+
+export type CreateProvinceMutationVariables = Exact<{
+  data?: InputMaybe<ProvinceCreateInput>;
+}>;
+
+
+export type CreateProvinceMutation = { __typename?: 'Mutation', createProvince?: { __typename?: 'Province', name?: string | null, code?: string | null, id?: any | null, createdAt?: string | null, updatedAt?: string | null, deletedAt?: string | null } | null };
+
+export type DeleteLeadMutationVariables = Exact<{
+  deleteLeadId?: InputMaybe<Scalars['UUID']['input']>;
+}>;
+
+
+export type DeleteLeadMutation = { __typename?: 'Mutation', deleteLead?: { __typename?: 'Lead', id?: any | null } | null };
+
+export type DeleteProvinceMutationVariables = Exact<{
+  deleteProvinceId?: InputMaybe<Scalars['UUID']['input']>;
+}>;
+
+
+export type DeleteProvinceMutation = { __typename?: 'Mutation', deleteProvince?: { __typename?: 'Province', name?: string | null, code?: string | null, id?: any | null, createdAt?: string | null, updatedAt?: string | null, deletedAt?: string | null } | null };
+
+export type TransferLeadMutationVariables = Exact<{
+  input: TransferLeadDto;
+}>;
+
+
+export type TransferLeadMutation = { __typename?: 'Mutation', transferLead: { __typename?: 'TransferLeadResDto', orderId: string, customerId: string } };
+
+export type UpdateOneLeadMutationVariables = Exact<{
+  input: UpdateLeadReqDto;
+}>;
+
+
+export type UpdateOneLeadMutation = { __typename?: 'Mutation', updateOneLead: string };
+
+export type UpdateProvinceMutationVariables = Exact<{
+  updateProvinceId?: InputMaybe<Scalars['UUID']['input']>;
+  data?: InputMaybe<ProvinceUpdateInput>;
+}>;
+
+
+export type UpdateProvinceMutation = { __typename?: 'Mutation', updateProvince?: { __typename?: 'Province', name?: string | null, code?: string | null, id?: any | null, createdAt?: string | null, updatedAt?: string | null, deletedAt?: string | null } | null };
+
+export type FindManyLeadQueryVariables = Exact<{
+  lastCursor?: InputMaybe<Scalars['String']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  filter?: InputMaybe<LeadFilterInput>;
+  orderBy?: InputMaybe<Array<InputMaybe<LeadOrderByInput>> | InputMaybe<LeadOrderByInput>>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+}>;
+
+
+export type FindManyLeadQuery = { __typename?: 'Query', leads?: { __typename?: 'LeadConnection', pageInfo?: { __typename?: 'PageInfo', hasNextPage: boolean, hasPreviousPage: boolean, startCursor?: any | null, endCursor?: any | null } | null, edges?: Array<{ __typename?: 'LeadEdge', node?: { __typename?: 'Lead', interactionLevel?: LeadInteractionLevelEnum | null, notes?: string | null, collectedAt?: string | null, lastContactedAt?: string | null, assignedAt?: string | null, leadScore?: number | null, createdAt?: string | null, updatedAt?: string | null, deletedAt?: string | null, tags?: Array<LeadTagsEnum | null> | null, avatarUrl?: string | null, position?: number | null, id?: any | null, name?: string | null, description?: string | null, email?: string | null, jobTitle?: string | null, phone?: string | null, expectedValue?: number | null, contactId?: string | null, source?: LeadSourceEnum | null, productsOfInterest?: string | null, status?: LeadStatusEnum | null, priority?: LeadPriorityEnum | null, region?: LeadRegionEnum | null, content?: string | null, provinceId?: string | null, assigneeId?: string | null, province?: { __typename?: 'Province', name?: string | null, code?: string | null, id?: any | null } | null, assignee?: { __typename?: 'WorkspaceMember', id: any, name: { __typename?: 'FullName', firstName: string, lastName: string } } | null, productLeads?: { __typename?: 'ProductLeadConnection', edges?: Array<{ __typename?: 'ProductLeadEdge', node?: { __typename?: 'ProductLead', id?: any | null, quantity?: number | null, product?: { __typename?: 'Product', id?: any | null, name?: string | null, description?: string | null, price?: number | null, sku?: string | null, category?: string | null, imageUrl?: string | null } | null } | null }> | null } | null, tagLeads?: { __typename?: 'TagLeadConnection', edges?: Array<{ __typename?: 'TagLeadEdge', node?: { __typename?: 'TagLead', tag?: { __typename?: 'Tag', id?: any | null, name?: string | null, color?: string | null } | null } | null }> | null } | null } | null }> | null } | null };
+
+export type FindManyProvincesQueryVariables = Exact<{
+  filter?: InputMaybe<ProvinceFilterInput>;
+}>;
+
+
+export type FindManyProvincesQuery = { __typename?: 'Query', provinces?: { __typename?: 'ProvinceConnection', pageInfo?: { __typename?: 'PageInfo', hasNextPage: boolean, hasPreviousPage: boolean, startCursor?: any | null, endCursor?: any | null } | null, edges?: Array<{ __typename?: 'ProvinceEdge', node?: { __typename?: 'Province', name?: string | null, code?: string | null, id?: any | null, createdAt?: string | null, updatedAt?: string | null, deletedAt?: string | null } | null }> | null } | null };
+
+export type FindManyWorkspaceMembersQueryVariables = Exact<{
+  filter?: InputMaybe<WorkspaceMemberFilterInput>;
+}>;
+
+
+export type FindManyWorkspaceMembersQuery = { __typename?: 'Query', workspaceMembers?: { __typename?: 'WorkspaceMemberConnection', edges?: Array<{ __typename?: 'WorkspaceMemberEdge', node?: { __typename?: 'WorkspaceMember', id: any, name: { __typename?: 'FullName', firstName: string, lastName: string } } | null }> | null, pageInfo?: { __typename?: 'PageInfo', hasNextPage: boolean, hasPreviousPage: boolean, startCursor?: any | null, endCursor?: any | null } | null } | null };
+
+export type AiSuggestionsQueryVariables = Exact<{
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  filter?: InputMaybe<AiSuggestionFilterInput>;
+  orderBy?: InputMaybe<Array<InputMaybe<AiSuggestionOrderByInput>> | InputMaybe<AiSuggestionOrderByInput>>;
+}>;
+
+
+export type AiSuggestionsQuery = { __typename?: 'Query', aiSuggestions?: { __typename?: 'AiSuggestionConnection', edges?: Array<{ __typename?: 'AiSuggestionEdge', cursor?: any | null, node?: { __typename?: 'AiSuggestion', title?: string | null, description?: string | null, suggestionType?: AiSuggestionSuggestionTypeEnum | null, priority?: AiSuggestionPriorityEnum | null, type?: AiSuggestionTypeEnum | null, actionType?: string | null, actionData?: any | null, actionUrl?: string | null, actionParameters?: any | null, estimatedTime?: string | null, expectedImpact?: string | null, confidenceScore?: number | null, aiModel?: string | null, generationPrompt?: string | null, relatedLeadIds?: any | null, relatedCustomerIds?: any | null, relatedDealIds?: any | null, status?: AiSuggestionStatusEnum | null, expiresAt?: string | null, viewedAt?: string | null, actedUponAt?: string | null, dismissedAt?: string | null, dismissalReason?: string | null, userFeedback?: AiSuggestionUserFeedbackEnum | null, feedbackComment?: string | null, feedbackRating?: number | null, position?: any | null, id?: any | null, createdAt?: string | null, updatedAt?: string | null, deletedAt?: string | null, createdBy?: { __typename?: 'Actor', source?: ActorSourceEnum | null, workspaceMemberId?: any | null, name?: string | null } | null } | null }> | null, pageInfo?: { __typename?: 'PageInfo', hasNextPage: boolean, hasPreviousPage: boolean, startCursor?: any | null, endCursor?: any | null } | null } | null };
+
+export type GetComprehensiveInsightsQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetComprehensiveInsightsQuery = { __typename?: 'Query', getComprehensiveInsights: { __typename?: 'ComprehensiveInsightsResponse', highPriorityLeads: Array<{ __typename?: 'HighPriorityLeadType', id: string, name: string, company?: string | null, label: string, status: string, lastContactTime: string, priority: LeadPriorityEnum, leadScore: number, source: string, urgencyReason: string }>, optimalActions: Array<{ __typename?: 'OptimalActionType', icon: string, title: string, description: string, relatedLeadsCount: number, actionType: ActionTypeEnum, estimatedImpact: string, timeframe: string }>, performanceInsights: Array<{ __typename?: 'PerformanceInsightType', icon: string, title: string, description: string, metric: string, category: InsightCategoryEnum, recommendation: string }>, metadata: { __typename?: 'InsightsMetadataType', generatedAt: string, dataFreshness: string, totalLeadsAnalyzed: number, workspaceId: string } } };
+
+export type GetConversionBySourceQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetConversionBySourceQuery = { __typename?: 'Query', getConversionBySource: { __typename?: 'ConversionBySourceResponse', recommendations: Array<string>, bestPerformingSource: string, worstPerformingSource: string, sources: Array<{ __typename?: 'ConversionSourceAnalysis', source: string, totalLeads: number, convertedLeads: number, conversionRate: number, averageConversionTime: number, revenue: number, insights: Array<string> }>, conversionByTime: { __typename?: 'ConversionByTimeData', within24h: { __typename?: 'ConversionTimeBreakdown', count: number, rate: number }, within3days: { __typename?: 'ConversionTimeBreakdown', count: number, rate: number }, within1week: { __typename?: 'ConversionTimeBreakdown', count: number, rate: number }, after1week: { __typename?: 'ConversionTimeBreakdown', count: number, rate: number } } } };
+
+export type GetHotLeadsQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetHotLeadsQuery = { __typename?: 'Query', getHotLeads: Array<{ __typename?: 'HotLead', id: string, firstName: string, lastName: string, priority: string, status: string, leadScore: number, createdAt: string, expectedValue?: number | null, assignedAt?: string | null, source?: string | null, phone?: string | null, email?: string | null }> };
+
+export type GetLeadOverviewStatsQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetLeadOverviewStatsQuery = { __typename?: 'Query', getLeadOverviewStats: { __typename?: 'LeadOverview', totalLead: { __typename?: 'LeadOverviewMetric', cuurentValue: number, prevValue: number, percentChange: number }, conversionRate: { __typename?: 'LeadOverviewMetric', cuurentValue: number, prevValue: number, percentChange: number }, expectedValue: { __typename?: 'LeadOverviewMetric', cuurentValue: number, prevValue: number, percentChange: number }, ai: { __typename?: 'LeadOverviewMetric', cuurentValue: number, prevValue: number, percentChange: number } } };
+
+export type GetLeadPinelineQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetLeadPinelineQuery = { __typename?: 'Query', getLeadPineline: Array<{ __typename?: 'LeadPinlineDto', status: string, currentCount: number, prevCount: number, changePercent?: number | null }> };
+
+export type _CreateOneOrderMutationVariables = Exact<{
+  data: CreateOneOrderDto;
+}>;
+
+
+export type _CreateOneOrderMutation = { __typename?: 'Mutation', _createOneOrder: { __typename?: 'OrderResDto', id: string } };
+
+export type UpdateOrderMutationVariables = Exact<{
+  updateOrderId?: InputMaybe<Scalars['UUID']['input']>;
+  data?: InputMaybe<OrderUpdateInput>;
+}>;
+
+
+export type UpdateOrderMutation = { __typename?: 'Mutation', updateOrder?: { __typename?: 'Order', id?: any | null } | null };
+
+export type FetchOrderOverviewQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type FetchOrderOverviewQuery = { __typename?: 'Query', fetchOrderOverview: { __typename?: 'OrderReportDto', totalOrders: number, totalRevenue: number, unpaidOrders: number, vipCustomers: number } };
+
+export type FindHistoryQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type FindHistoryQuery = { __typename?: 'Query', orderHistories?: { __typename?: 'OrderHistoryConnection', edges?: Array<{ __typename?: 'OrderHistoryEdge', node?: { __typename?: 'OrderHistory', note?: string | null, id?: any | null, type?: string | null, createdAt?: string | null, order?: { __typename?: 'Order', orderNumber?: string | null } | null } | null }> | null } | null };
+
+export type FindManyOrderQueryVariables = Exact<{
+  filter?: InputMaybe<OrderFilterInput>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<OrderOrderByInput>> | InputMaybe<OrderOrderByInput>>;
+}>;
+
+
+export type FindManyOrderQuery = { __typename?: 'Query', orders?: { __typename?: 'OrderConnection', pageInfo?: { __typename?: 'PageInfo', hasNextPage: boolean, hasPreviousPage: boolean, startCursor?: any | null, endCursor?: any | null } | null, edges?: Array<{ __typename?: 'OrderEdge', node?: { __typename?: 'Order', orderNumber?: string | null, orderDate?: string | null, totalAmount?: number | null, note?: string | null, id?: any | null, dueDate?: string | null, state?: OrderStateEnum | null, paymentMethod?: OrderPaymentMethodEnum | null, createdAt?: string | null, updatedAt?: string | null, deletedAt?: string | null, personId?: string | null, histories?: { __typename?: 'OrderHistoryConnection', edges?: Array<{ __typename?: 'OrderHistoryEdge', node?: { __typename?: 'OrderHistory', type?: string | null, note?: string | null, id?: any | null } | null }> | null } | null, person?: { __typename?: 'Person', avatarUrl?: string | null, id?: any | null, name?: { __typename?: 'FullName', firstName: string, lastName: string } | null, emails?: { __typename?: 'Emails', primaryEmail?: string | null, additionalEmails?: any | null } | null, phones?: { __typename?: 'Phones', primaryPhoneNumber?: string | null, primaryPhoneCountryCode?: string | null, primaryPhoneCallingCode?: string | null, additionalPhones?: any | null } | null } | null, productOrders?: { __typename?: 'ProductOrderConnection', edges?: Array<{ __typename?: 'ProductOrderEdge', node?: { __typename?: 'ProductOrder', name?: string | null, quantity?: number | null, unitPrice?: number | null, id?: any | null, productId?: string | null, product?: { __typename?: 'Product', name?: string | null, price?: number | null, sku?: string | null, id?: any | null, imageUrl?: string | null, variants?: { __typename?: 'VariantConnection', edges?: Array<{ __typename?: 'VariantEdge', node?: { __typename?: 'Variant', name?: string | null, price?: number | null, id?: any | null, createdAt?: string | null, updatedAt?: string | null, deletedAt?: string | null } | null }> | null } | null } | null } | null }> | null } | null } | null }> | null } | null };
+
+export type GetOrderRemindersStatsQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetOrderRemindersStatsQuery = { __typename?: 'Query', getOrderRemindersStats: { __typename?: 'OrderReminderStatsDto', overdueCount: number, upcomingCount: number, manyRemindersCount: number, totalReminders: number } };
+
+export type FetchOverdueOrdersQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type FetchOverdueOrdersQuery = { __typename?: 'Query', fetchOverdueOrders: Array<{ __typename?: 'OverdueOrderDTO', orderNumber: string, totalAmount: number, firstName: string, lastName: string, phone: string, dueDate: string }> };
+
+export type GetProductDashboardStatsQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetProductDashboardStatsQuery = { __typename?: 'Query', getProductDashboardStats: { __typename?: 'ProductDashboardStatsDto', totalProduct: number, totalRevenue: number, averageConversionRate: number, bestSellingProduct?: { __typename?: 'BestSellingProductDto', productId: string, productName: string } | null } };
+
+export type GetProductsPerformanceQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetProductsPerformanceQuery = { __typename?: 'Query', getProductsPerformance: Array<{ __typename?: 'ProductPerformanceDto', productId: string, productName: string, sku: string, category: string, sold: number, ordersCount: number, totalRevenue: number }> };
+
+export type GetProductVersionPerformanceQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetProductVersionPerformanceQuery = { __typename?: 'Query', getProductVersionPerformance: Array<{ __typename?: 'ProductWithVariantsDto', productId: string, productName: string, productSku: string, variants?: Array<{ __typename?: 'VariantDto', variantId?: string | null, variantName?: string | null, variantPrice?: number | null, productOrderCount?: number | null }> | null }> };
+
+export type FetchUpcomingDueOrdersQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type FetchUpcomingDueOrdersQuery = { __typename?: 'Query', fetchUpcomingDueOrders: Array<{ __typename?: 'OverdueOrderDTO', orderNumber: string, totalAmount: number, firstName: string, lastName: string, phone: string, dueDate: string }> };
+
+export type CreateOnePackageMutationVariables = Exact<{
+  input: CreateOnePackageDto;
+}>;
+
+
+export type CreateOnePackageMutation = { __typename?: 'Mutation', createOnePackage: string };
+
+export type CreateOneProductMutationVariables = Exact<{
+  createOneProductArgs: CreateProductReq;
+}>;
+
+
+export type CreateOneProductMutation = { __typename?: 'Mutation', _createOneProduct: { __typename?: 'ProductResDto', name: string, description?: string | null, price?: number | null, sku?: string | null, category?: string | null, imageUrl?: string | null } };
+
+export type DeleteProductMutationVariables = Exact<{
+  deleteProductId?: InputMaybe<Scalars['UUID']['input']>;
+}>;
+
+
+export type DeleteProductMutation = { __typename?: 'Mutation', deleteProduct?: { __typename?: 'Product', name?: string | null, description?: string | null, price?: number | null, sku?: string | null, category?: string | null, imageUrl?: string | null, id?: any | null, createdAt?: string | null, updatedAt?: string | null, deletedAt?: string | null } | null };
+
+export type UpdateProductMutationVariables = Exact<{
+  updateProductId?: InputMaybe<Scalars['UUID']['input']>;
+  data?: InputMaybe<ProductUpdateInput>;
+}>;
+
+
+export type UpdateProductMutation = { __typename?: 'Mutation', updateProduct?: { __typename?: 'Product', name?: string | null, description?: string | null, price?: number | null, sku?: string | null, category?: string | null, imageUrl?: string | null, id?: any | null, createdAt?: string | null, updatedAt?: string | null, deletedAt?: string | null } | null };
+
+export type FindManyProductQueryVariables = Exact<{
+  productFilterInput: ProductFilterInput;
+}>;
+
+
+export type FindManyProductQuery = { __typename?: 'Query', _findManyProduct: Array<{ __typename?: 'ProductResDto', id: string, name: string, description?: string | null, price?: number | null, sku?: string | null, category?: string | null, imageUrl?: string | null }> };
+
+export type _CreateKpiMutationVariables = Exact<{
+  input: CreateKpiInput;
+}>;
+
+
+export type _CreateKpiMutation = { __typename?: 'Mutation', _createKpi: string };
+
+export type DeleteKpiMutationVariables = Exact<{
+  deleteKpiId?: InputMaybe<Scalars['UUID']['input']>;
+}>;
+
+
+export type DeleteKpiMutation = { __typename?: 'Mutation', deleteKpi?: { __typename?: 'Kpi', id?: any | null } | null };
+
+export type _UpdateKpiMutationVariables = Exact<{
+  updateKpiId: Scalars['String']['input'];
+  input: UpdateKpiInput;
+}>;
+
+
+export type _UpdateKpiMutation = { __typename?: 'Mutation', _updateKpi: boolean };
+
+export type FetchOrderCancelReportQueryVariables = Exact<{
+  range: DateRangeDto;
+}>;
+
+
+export type FetchOrderCancelReportQuery = { __typename?: 'Query', fetchOrderCancelReport: { __typename?: 'OrderCancelReportDto', totalCancelled: number, cancelRate: number, totalCancelledValue: number } };
+
+export type FetchOverviewReportQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type FetchOverviewReportQuery = { __typename?: 'Query', fetchOverviewReport: { __typename?: 'OverviewReportDto', totalRevenue: number, percentageTotalRevenueChange: number, orders: number, percentageOrdersChange: number, currentConversionStats: number, percentageConversionStats: number, averageConversionRateChange: number, percentageAverageConversionRateChange: number } };
+
+export type FetchPerformanceReportQueryVariables = Exact<{
+  range: DateRangeDto;
+}>;
+
+
+export type FetchPerformanceReportQuery = { __typename?: 'Query', fetchPerformanceReport: { __typename?: 'PerformanceReportDto', leadAssigned: number, orderCount: number, revenue: number, currentConversionStatsPercentage: number, salePerformance: Array<{ __typename?: 'SalePerformance', firstName: string, lastName: string, id: string, teamName?: string | null, teamId?: string | null, leadCount: string, orderCount: string, completedOrderCount: string, totalRevenue: number }> } };
+
+export type FetchLeadSourceReportQueryVariables = Exact<{
+  range: DateRangeDto;
+}>;
+
+
+export type FetchLeadSourceReportQuery = { __typename?: 'Query', fetchLeadSourceReport: Array<{ __typename?: 'LeadSourceReportDto', source: string, count: number, revenue?: number | null }> };
+
+export type FetchRevenueReportQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type FetchRevenueReportQuery = { __typename?: 'Query', fetchRevenueReport: { __typename?: 'RevenueReportDto', totalRevenue: number, percentageTotalRevenueChange: number, orders: number, percentageOrdersChange: number, paymentRate: number, percentagePaymentRateChange: number, averageConversionRateChange: number, percentageAverageConversionRateChange: number, orderState: Array<{ __typename?: 'OrderStateDto', state: string, count: number, percentage: number }>, revenueByDateDto: Array<{ __typename?: 'RevenueByDateDto', date: string, revenue: number, orders: number, averageTotal: number, averageConversionRate: number }> } };
+
+export type GetListKpisQueryVariables = Exact<{
+  filter?: InputMaybe<KpiFilterInput>;
+}>;
+
+
+export type GetListKpisQuery = { __typename?: 'Query', kpis?: { __typename?: 'KpiConnection', edges?: Array<{ __typename?: 'KpiEdge', node?: { __typename?: 'Kpi', name?: string | null, description?: string | null, deletedAt?: string | null, type?: string | null, targetValue?: number | null, currentValue?: number | null, unit?: string | null, subjectType?: KpiSubjectTypeEnum | null, startDate?: string | null, category?: string | null, endDate?: string | null, status?: KpiStatusEnum | null, completionPercentage?: number | null, autoUpdate?: boolean | null, lastUpdatedAt?: string | null, notes?: string | null, parentKpiId?: string | null, priority?: KpiPriorityEnum | null, position?: number | null, id?: any | null, createdAt?: string | null, updatedAt?: string | null, personInChargeId?: string | null, createdById?: string | null, personInCharge?: { __typename?: 'WorkspaceMember', id: any, name: { __typename?: 'FullName', lastName: string, firstName: string } } | null, createdBy?: { __typename?: 'WorkspaceMember', id: any, name: { __typename?: 'FullName', lastName: string, firstName: string } } | null, histories?: { __typename?: 'KpiHistoryConnection', edges?: Array<{ __typename?: 'KpiHistoryEdge', node?: { __typename?: 'KpiHistory', action?: KpiHistoryActionEnum | null, oldValue?: any | null, newValue?: any | null, changeReason?: string | null, autoGenerated?: boolean | null, id?: any | null, createdAt?: string | null, updatedAt?: string | null, deletedAt?: string | null, kpiId?: string | null, changedBy?: { __typename?: 'WorkspaceMember', id: any, name: { __typename?: 'FullName', firstName: string, lastName: string } } | null } | null }> | null } | null } | null }> | null } | null };
+
+export type FetchKpiReportQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type FetchKpiReportQuery = { __typename?: 'Query', fetchKpiReport: { __typename?: 'KpiReportDto', totalActiveKpi: number, totalAchievedKpi: number, totalWarningKpi: number, totalUnachievedKpi: number } };
+
+export type ObjectPermissionFragmentFragment = { __typename?: 'ObjectPermission', objectMetadataId: string, canReadObjectRecords?: boolean | null, canUpdateObjectRecords?: boolean | null, canSoftDeleteObjectRecords?: boolean | null, canDestroyObjectRecords?: boolean | null };
+
+export type RoleFragmentFragment = { __typename?: 'Role', id: string, label: string, description?: string | null, icon?: string | null, isEditable: boolean, canUpdateAllSettings: boolean, canReadAllObjectRecords: boolean, canUpdateAllObjectRecords: boolean, canSoftDeleteAllObjectRecords: boolean, canDestroyAllObjectRecords: boolean };
+
+export type SettingPermissionFragmentFragment = { __typename?: 'SettingPermission', id: string, setting: SettingPermissionType, roleId: string };
+
+export type CreateOneRoleMutationVariables = Exact<{
+  createRoleInput: CreateRoleInput;
+}>;
+
+
+export type CreateOneRoleMutation = { __typename?: 'Mutation', createOneRole: { __typename?: 'Role', id: string, label: string, description?: string | null, icon?: string | null, isEditable: boolean, canUpdateAllSettings: boolean, canReadAllObjectRecords: boolean, canUpdateAllObjectRecords: boolean, canSoftDeleteAllObjectRecords: boolean, canDestroyAllObjectRecords: boolean } };
+
+export type DeleteOneRoleMutationVariables = Exact<{
+  roleId: Scalars['String']['input'];
+}>;
+
+
+export type DeleteOneRoleMutation = { __typename?: 'Mutation', deleteOneRole: string };
+
+export type UpdateOneRoleMutationVariables = Exact<{
+  updateRoleInput: UpdateRoleInput;
+}>;
+
+
+export type UpdateOneRoleMutation = { __typename?: 'Mutation', updateOneRole: { __typename?: 'Role', id: string, label: string, description?: string | null, icon?: string | null, isEditable: boolean, canUpdateAllSettings: boolean, canReadAllObjectRecords: boolean, canUpdateAllObjectRecords: boolean, canSoftDeleteAllObjectRecords: boolean, canDestroyAllObjectRecords: boolean } };
+
+export type UpdateWorkspaceMemberRoleMutationVariables = Exact<{
+  workspaceMemberId: Scalars['String']['input'];
+  roleId: Scalars['String']['input'];
+}>;
+
+
+export type UpdateWorkspaceMemberRoleMutation = { __typename?: 'Mutation', updateWorkspaceMemberRole: { __typename?: 'WorkspaceMember', id: any, colorScheme: string, avatarUrl?: string | null, locale?: string | null, userEmail: string, timeZone?: string | null, dateFormat?: WorkspaceMemberDateFormatEnum | null, timeFormat?: WorkspaceMemberTimeFormatEnum | null, roles?: Array<{ __typename?: 'Role', id: string, label: string, description?: string | null, icon?: string | null, isEditable: boolean, canUpdateAllSettings: boolean, canReadAllObjectRecords: boolean, canUpdateAllObjectRecords: boolean, canSoftDeleteAllObjectRecords: boolean, canDestroyAllObjectRecords: boolean }> | null, name: { __typename?: 'FullName', firstName: string, lastName: string } } };
+
+export type UpsertObjectPermissionsMutationVariables = Exact<{
+  upsertObjectPermissionsInput: UpsertObjectPermissionsInput;
+}>;
+
+
+export type UpsertObjectPermissionsMutation = { __typename?: 'Mutation', upsertObjectPermissions: Array<{ __typename?: 'ObjectPermission', objectMetadataId: string }> };
+
+export type GetRolesQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetRolesQuery = { __typename?: 'Query', getRoles: Array<{ __typename?: 'Role', id: string, label: string, description?: string | null, icon?: string | null, isEditable: boolean, canUpdateAllSettings: boolean, canReadAllObjectRecords: boolean, canUpdateAllObjectRecords: boolean, canSoftDeleteAllObjectRecords: boolean, canDestroyAllObjectRecords: boolean, workspaceMembers: Array<{ __typename?: 'WorkspaceMember', id: any, team?: { __typename?: 'Team', id?: any | null, name?: string | null, department?: { __typename?: 'Department', name?: string | null, id?: any | null } | null } | null, name: { __typename?: 'FullName', firstName: string, lastName: string } }>, settingPermissions?: Array<{ __typename?: 'SettingPermission', id: string, setting: SettingPermissionType, roleId: string }> | null, objectPermissions?: Array<{ __typename?: 'ObjectPermission', objectMetadataId: string, canReadObjectRecords?: boolean | null, canUpdateObjectRecords?: boolean | null, canSoftDeleteObjectRecords?: boolean | null, canDestroyObjectRecords?: boolean | null }> | null }> };
+
+export type CreateApprovedAccessDomainMutationVariables = Exact<{
+  input: CreateApprovedAccessDomainInput;
+}>;
+
+
+export type CreateApprovedAccessDomainMutation = { __typename?: 'Mutation', createApprovedAccessDomain: { __typename?: 'ApprovedAccessDomain', id: any, domain: string, isValidated: boolean, createdAt: string } };
+
+export type DeleteApprovedAccessDomainMutationVariables = Exact<{
+  input: DeleteApprovedAccessDomainInput;
+}>;
+
+
+export type DeleteApprovedAccessDomainMutation = { __typename?: 'Mutation', deleteApprovedAccessDomain: boolean };
+
+export type GetApprovedAccessDomainsQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetApprovedAccessDomainsQuery = { __typename?: 'Query', getApprovedAccessDomains: Array<{ __typename?: 'ApprovedAccessDomain', id: any, createdAt: string, domain: string, isValidated: boolean }> };
+
+export type CreateTagMutationVariables = Exact<{
+  data?: InputMaybe<TagCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+}>;
+
+
+export type CreateTagMutation = { __typename?: 'Mutation', createTag?: { __typename?: 'Tag', name?: string | null, color?: string | null, isDefault?: boolean | null, autoAssign?: boolean | null, id?: any | null, createdAt?: string | null, updatedAt?: string | null, deletedAt?: string | null } | null };
+
+export type DeleteTagMutationVariables = Exact<{
+  deleteTagId?: InputMaybe<Scalars['UUID']['input']>;
+}>;
+
+
+export type DeleteTagMutation = { __typename?: 'Mutation', deleteTag?: { __typename?: 'Tag', id?: any | null } | null };
+
+export type FindManyTagsQueryVariables = Exact<{
+  filter?: InputMaybe<TagFilterInput>;
+}>;
+
+
+export type FindManyTagsQuery = { __typename?: 'Query', tags?: { __typename?: 'TagConnection', pageInfo?: { __typename?: 'PageInfo', hasNextPage: boolean, hasPreviousPage: boolean, startCursor?: any | null, endCursor?: any | null } | null, edges?: Array<{ __typename?: 'TagEdge', node?: { __typename?: 'Tag', name?: string | null, color?: string | null, isDefault?: boolean | null, autoAssign?: boolean | null, id?: any | null, createdAt?: string | null, updatedAt?: string | null, deletedAt?: string | null } | null }> | null } | null };
+
+export type CreateTaskMutationVariables = Exact<{
+  input: CreateTaskInput;
+}>;
+
+
+export type CreateTaskMutation = { __typename?: 'Mutation', _createTask: boolean };
+
+export type DeleteTaskMutationVariables = Exact<{
+  deleteTaskId?: InputMaybe<Scalars['UUID']['input']>;
+}>;
+
+
+export type DeleteTaskMutation = { __typename?: 'Mutation', deleteTask?: { __typename?: 'Task', id?: any | null } | null };
+
+export type FindManyTasksQueryVariables = Exact<{
+  filter?: InputMaybe<TaskFilterInput>;
+  orderBy?: InputMaybe<Array<InputMaybe<TaskOrderByInput>> | InputMaybe<TaskOrderByInput>>;
+  lastCursor?: InputMaybe<Scalars['String']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+}>;
+
+
+export type FindManyTasksQuery = { __typename?: 'Query', tasks?: { __typename?: 'TaskConnection', totalCount?: number | null, pageInfo?: { __typename?: 'PageInfo', hasNextPage: boolean, hasPreviousPage: boolean, startCursor?: any | null, endCursor?: any | null } | null, edges?: Array<{ __typename?: 'TaskEdge', node?: { __typename?: 'Task', checklist?: any | null, relatedIds?: any | null, position?: any | null, title?: string | null, body?: string | null, dueAt?: string | null, status?: TaskStatusEnum | null, searchVector?: any | null, note?: string | null, priority?: TaskPriorityEnum | null, state?: TaskStateEnum | null, id?: any | null, createdAt?: string | null, updatedAt?: string | null, deletedAt?: string | null, assigneeId?: string | null, progress?: number | null, employeeId?: string | null, bodyV2?: { __typename?: 'RichTextV2', blocknote?: string | null, markdown?: string | null } | null, createdBy?: { __typename?: 'Actor', source?: ActorSourceEnum | null, workspaceMemberId?: any | null, name?: string | null, context?: any | null } | null, assignee?: { __typename?: 'WorkspaceMember', id: any, name: { __typename?: 'FullName', firstName: string, lastName: string } } | null, employee?: { __typename?: 'Employee', id?: any | null, employeeCode?: string | null, email?: string | null, phone?: string | null, firstName?: string | null, lastName?: string | null } | null } | null }> | null } | null };
+
+export type GetDashboardTasksQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetDashboardTasksQuery = { __typename?: 'Query', getDashboardTasks: { __typename?: 'DashboardTasksAnalysisDto', priorityTaskAnalysis: { __typename?: 'DashboardPriorityTaskAnalysisDto', dueToday: number, dueTomorrow: number, overdue: { __typename?: 'DashboardTasksOverdueDto', total: number } }, customerTaskSummary: { __typename?: 'DashboardCustomerTasksDto', total: number, done: number, inProgress: number, vipCustomer: number, followUp: number }, leadTaskSummary: { __typename?: 'DashboardLeadTasksDto', total: number, done: number, inProgress: number, hot: number, demo: number } } };
+
+export type GetTaskClassificationDtoQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetTaskClassificationDtoQuery = { __typename?: 'Query', getTaskClassificationDto: { __typename?: 'TaskClassificationDto', task: Array<{ __typename?: 'TaskCount', type: string, count: number }>, priorities: Array<{ __typename?: 'TaskCount', type: string, count: number }>, status: Array<{ __typename?: 'TaskCount', type: string, count: number }> } };
+
+export type GetTaskOverviewQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetTaskOverviewQuery = { __typename?: 'Query', getTaskOverview: Array<{ __typename?: 'TaskOverviewDto', status: string, count: number, changeCount: number }> };
+
+export type CreateOneTeamMutationVariables = Exact<{
+  input: CreateTeamInput;
+}>;
+
+
+export type CreateOneTeamMutation = { __typename?: 'Mutation', _createOneTeam: string };
+
+export type DeleteTeamMutationVariables = Exact<{
+  deleteTeamId?: InputMaybe<Scalars['UUID']['input']>;
+}>;
+
+
+export type DeleteTeamMutation = { __typename?: 'Mutation', deleteTeam?: { __typename?: 'Team', name?: string | null, description?: string | null, status?: TeamStatusEnum | null, region?: string | null, memberCount?: number | null, location?: string | null, id?: any | null, createdAt?: string | null, updatedAt?: string | null, deletedAt?: 

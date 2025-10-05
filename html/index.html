@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo upload</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.9.0/axios.min.js"></script>
+  </head>
+  <body>
+    <h1>Upload Large file</h1>
+    <input id="fileInput" type="file" multiple />
+    <script>
+      const inputFile = document.querySelector('#fileInput');
+
+      //Set chunkSize
+
+      const chunkSize = 5 * 1024 * 1024; //140kb
+
+      inputFile.onchange = async function () {
+        //file[0]
+        const file = inputFile.files[0],
+          chunks = [];
+        let startPos = 0;
+
+        while (startPos < file.size) {
+          chunks.push(file.slice(startPos, startPos + chunkSize));
+          startPos += chunkSize;
+        }
+        if (!chunks.length) {
+          return;
+        }
+
+        const fileNameRandom = Math.random().toString().slice(2, 7);
+        const totalChunks = chunks.length; // ← Tính tổng chunks thực tế
+
+        chunks.map((ck, index) => {
+          const data = new FormData();
+          const nameFileFinal = fileNameRandom + '-' + file.name + '-' + index;
+          data.set('name', nameFileFinal);
+          data.set('totalChunks', totalChunks.toString()); // ← Gửi tổng chunks
+          data.set('chunkIndex', index.toString()); // ← Gửi index hiện tại
+          data.append('files', ck);
+
+          axios
+            .post('http://localhost:3004/upload/large-file', data)
+            .then((response) => {
+              console.log(`Chunk ${index + 1}/${totalChunks} uploaded`);
+
+              // Nếu là chunk cuối cùng, gọi merge
+              if (index === totalChunks - 1) {
+                setTimeout(() => {
+                  const originalFileName = fileNameRandom + '-' + file.name;
+                  axios
+                    .get(
+                      `http://localhost:3004/upload/merge/${originalFileName}`,
+                    )
+                    .then(() => console.log('File merged successfully!'))
+                    .catch((err) => console.error('Merge failed:', err));
+                }, 1000); // Đợi 1s để các chunks kết thúc
+              }
+            })
+            .catch((error) => console.error(`Chunk ${index} failed:`, error));
+        });
+      };
+    </script>
+  </body>
+</html>

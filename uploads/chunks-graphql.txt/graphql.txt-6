@@ -1,0 +1,3346 @@
+ByDirection>;
+  /** Working hours configuration for time-based assignment */
+  workingHours?: InputMaybe<OrderByDirection>;
+  /** Maximum workload percentage before excluding member from assignment */
+  workloadThreshold?: InputMaybe<OrderByDirection>;
+};
+
+/** Rules for automatic lead assignment */
+export type LeadAssignmentRuleUpdateInput = {
+  /** AI/ML settings for intelligent assignment */
+  aiSettings?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** How to assign leads */
+  assignmentType?: InputMaybe<LeadAssignmentRuleAssignmentTypeEnum>;
+  /** JSON conditions for rule matching */
+  conditions?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Whether to create follow-up tasks when leads are assigned */
+  createFollowUpTasks?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Description of the assignment rule */
+  description?: InputMaybe<Scalars['String']['input']>;
+  /** Members to exclude from assignment */
+  excludeMembers?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Number of times this rule has been executed */
+  executionCount?: InputMaybe<Scalars['Float']['input']>;
+  /** Rule ID to use if this rule fails */
+  fallbackRule?: InputMaybe<Scalars['String']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Whether rule is active */
+  isActive?: InputMaybe<Scalars['Boolean']['input']>;
+  /** When this rule was last executed */
+  lastExecutedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Maximum leads per day per sales member */
+  maxLeadsPerDay?: InputMaybe<Scalars['Float']['input']>;
+  /** Maximum leads per month per sales member */
+  maxLeadsPerMonth?: InputMaybe<Scalars['Float']['input']>;
+  /** Maximum leads per week per sales member */
+  maxLeadsPerWeek?: InputMaybe<Scalars['Float']['input']>;
+  /** Filter criteria for member selection */
+  memberFilter?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Name of the assignment rule */
+  name?: InputMaybe<Scalars['String']['input']>;
+  /** Rule execution priority (lower number = higher priority) */
+  priority?: InputMaybe<Scalars['Float']['input']>;
+  /** Required skills for members to receive leads */
+  requiredSkills?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Current rotation index for round-robin assignment */
+  rotationIndex?: InputMaybe<Scalars['Float']['input']>;
+  /** Scoring weights for member selection */
+  scoreWeights?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Whether to send notifications when leads are assigned */
+  sendNotifications?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Department ID for assignment */
+  targetDepartment?: InputMaybe<Scalars['String']['input']>;
+  /** Sales members for assignment */
+  targetMembers?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Team ID for assignment */
+  targetTeam?: InputMaybe<Scalars['String']['input']>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** When this rule becomes active */
+  validFrom?: InputMaybe<Scalars['DateTime']['input']>;
+  /** When this rule expires */
+  validUntil?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Working hours configuration for time-based assignment */
+  workingHours?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Maximum workload percentage before excluding member from assignment */
+  workloadThreshold?: InputMaybe<Scalars['Float']['input']>;
+};
+
+/** Khoảng thời gian mà lead muốn được liên hệ */
+export enum LeadBestContactTimeEnum {
+  /** Buổi chiều (13-17h) */
+  afternoon = 'afternoon',
+  /** Bất cứ lúc nào */
+  anytime = 'anytime',
+  /** Buổi tối (18-20h) */
+  evening = 'evening',
+  /** Buổi sáng (8-12h) */
+  morning = 'morning'
+}
+
+export type LeadBestContactTimeEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<LeadBestContactTimeEnum>>>;
+  eq?: InputMaybe<LeadBestContactTimeEnum>;
+  in?: InputMaybe<Array<InputMaybe<LeadBestContactTimeEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<LeadBestContactTimeEnum>;
+};
+
+/** Lead's company size */
+export enum LeadCompanySizeEnum {
+  /** 11-50 nhân viên */
+  ELEVEN_TO_FIFTY = 'ELEVEN_TO_FIFTY',
+  /** 51-200 nhân viên */
+  FIFTY_ONE_TO_TWO_HUNDRED = 'FIFTY_ONE_TO_TWO_HUNDRED',
+  /** 501-1000 nhân viên */
+  FIVE_HUNDRED_ONE_TO_ONE_THOUSAND = 'FIVE_HUNDRED_ONE_TO_ONE_THOUSAND',
+  /** 1000+ nhân viên */
+  ONE_THOUSAND_PLUS = 'ONE_THOUSAND_PLUS',
+  /** 1-10 nhân viên */
+  ONE_TO_TEN = 'ONE_TO_TEN',
+  /** 201-500 nhân viên */
+  TWO_HUNDRED_ONE_TO_FIVE_HUNDRED = 'TWO_HUNDRED_ONE_TO_FIVE_HUNDRED'
+}
+
+export type LeadCompanySizeEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<LeadCompanySizeEnum>>>;
+  eq?: InputMaybe<LeadCompanySizeEnum>;
+  in?: InputMaybe<Array<InputMaybe<LeadCompanySizeEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<LeadCompanySizeEnum>;
+};
+
+/** A Vitech lead */
+export type LeadConnection = {
+  __typename?: 'LeadConnection';
+  /** Average amount contained in the field expectedValue */
+  avgExpectedValue?: Maybe<Scalars['Float']['output']>;
+  /** Average amount contained in the field leadScore */
+  avgLeadScore?: Maybe<Scalars['Float']['output']>;
+  /** Average amount contained in the field position */
+  avgPosition?: Maybe<Scalars['Float']['output']>;
+  /** Number of empty values for address */
+  countEmptyAddress?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for assignedAt */
+  countEmptyAssignedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for avatarUrl */
+  countEmptyAvatarUrl?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for bestContactTime */
+  countEmptyBestContactTime?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for collectedAt */
+  countEmptyCollectedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for company */
+  countEmptyCompany?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for companySize */
+  countEmptyCompanySize?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for contactId */
+  countEmptyContactId?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for content */
+  countEmptyContent?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for createdAt */
+  countEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for deletedAt */
+  countEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for description */
+  countEmptyDescription?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for email */
+  countEmptyEmail?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for expectedTimeline */
+  countEmptyExpectedTimeline?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for expectedValue */
+  countEmptyExpectedValue?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for facebook */
+  countEmptyFacebook?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for id */
+  countEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for industry */
+  countEmptyIndustry?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for interactionLevel */
+  countEmptyInteractionLevel?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for jobTitle */
+  countEmptyJobTitle?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for lastContactedAt */
+  countEmptyLastContactedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for leadScore */
+  countEmptyLeadScore?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for linkedin */
+  countEmptyLinkedin?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for name */
+  countEmptyName?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for notes */
+  countEmptyNotes?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for phone */
+  countEmptyPhone?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for position */
+  countEmptyPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for preferredContactMethod */
+  countEmptyPreferredContactMethod?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for priority */
+  countEmptyPriority?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for productsOfInterest */
+  countEmptyProductsOfInterest?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for region */
+  countEmptyRegion?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for source */
+  countEmptySource?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for sourceDetail */
+  countEmptySourceDetail?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for status */
+  countEmptyStatus?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for tags */
+  countEmptyTags?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for updatedAt */
+  countEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for website */
+  countEmptyWebsite?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for address */
+  countNotEmptyAddress?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for assignedAt */
+  countNotEmptyAssignedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for avatarUrl */
+  countNotEmptyAvatarUrl?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for bestContactTime */
+  countNotEmptyBestContactTime?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for collectedAt */
+  countNotEmptyCollectedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for company */
+  countNotEmptyCompany?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for companySize */
+  countNotEmptyCompanySize?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for contactId */
+  countNotEmptyContactId?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for content */
+  countNotEmptyContent?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for createdAt */
+  countNotEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for deletedAt */
+  countNotEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for description */
+  countNotEmptyDescription?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for email */
+  countNotEmptyEmail?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for expectedTimeline */
+  countNotEmptyExpectedTimeline?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for expectedValue */
+  countNotEmptyExpectedValue?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for facebook */
+  countNotEmptyFacebook?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for id */
+  countNotEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for industry */
+  countNotEmptyIndustry?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for interactionLevel */
+  countNotEmptyInteractionLevel?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for jobTitle */
+  countNotEmptyJobTitle?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for lastContactedAt */
+  countNotEmptyLastContactedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for leadScore */
+  countNotEmptyLeadScore?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for linkedin */
+  countNotEmptyLinkedin?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for name */
+  countNotEmptyName?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for notes */
+  countNotEmptyNotes?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for phone */
+  countNotEmptyPhone?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for position */
+  countNotEmptyPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for preferredContactMethod */
+  countNotEmptyPreferredContactMethod?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for priority */
+  countNotEmptyPriority?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for productsOfInterest */
+  countNotEmptyProductsOfInterest?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for region */
+  countNotEmptyRegion?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for source */
+  countNotEmptySource?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for sourceDetail */
+  countNotEmptySourceDetail?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for status */
+  countNotEmptyStatus?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for tags */
+  countNotEmptyTags?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for updatedAt */
+  countNotEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for website */
+  countNotEmptyWebsite?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for address */
+  countUniqueValuesAddress?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for assignedAt */
+  countUniqueValuesAssignedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for avatarUrl */
+  countUniqueValuesAvatarUrl?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for bestContactTime */
+  countUniqueValuesBestContactTime?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for collectedAt */
+  countUniqueValuesCollectedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for company */
+  countUniqueValuesCompany?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for companySize */
+  countUniqueValuesCompanySize?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for contactId */
+  countUniqueValuesContactId?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for content */
+  countUniqueValuesContent?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for createdAt */
+  countUniqueValuesCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for deletedAt */
+  countUniqueValuesDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for description */
+  countUniqueValuesDescription?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for email */
+  countUniqueValuesEmail?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for expectedTimeline */
+  countUniqueValuesExpectedTimeline?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for expectedValue */
+  countUniqueValuesExpectedValue?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for facebook */
+  countUniqueValuesFacebook?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for id */
+  countUniqueValuesId?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for industry */
+  countUniqueValuesIndustry?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for interactionLevel */
+  countUniqueValuesInteractionLevel?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for jobTitle */
+  countUniqueValuesJobTitle?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for lastContactedAt */
+  countUniqueValuesLastContactedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for leadScore */
+  countUniqueValuesLeadScore?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for linkedin */
+  countUniqueValuesLinkedin?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for name */
+  countUniqueValuesName?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for notes */
+  countUniqueValuesNotes?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for phone */
+  countUniqueValuesPhone?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for position */
+  countUniqueValuesPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for preferredContactMethod */
+  countUniqueValuesPreferredContactMethod?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for priority */
+  countUniqueValuesPriority?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for productsOfInterest */
+  countUniqueValuesProductsOfInterest?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for region */
+  countUniqueValuesRegion?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for source */
+  countUniqueValuesSource?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for sourceDetail */
+  countUniqueValuesSourceDetail?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for status */
+  countUniqueValuesStatus?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for tags */
+  countUniqueValuesTags?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for updatedAt */
+  countUniqueValuesUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for website */
+  countUniqueValuesWebsite?: Maybe<Scalars['Int']['output']>;
+  edges?: Maybe<Array<LeadEdge>>;
+  /** Latest date contained in the field assignedAt */
+  maxAssignedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field collectedAt */
+  maxCollectedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field createdAt */
+  maxCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field deletedAt */
+  maxDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Maximum amount contained in the field expectedValue */
+  maxExpectedValue?: Maybe<Scalars['Float']['output']>;
+  /** Latest date contained in the field lastContactedAt */
+  maxLastContactedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Maximum amount contained in the field leadScore */
+  maxLeadScore?: Maybe<Scalars['Float']['output']>;
+  /** Maximum amount contained in the field position */
+  maxPosition?: Maybe<Scalars['Float']['output']>;
+  /** Latest date contained in the field updatedAt */
+  maxUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field assignedAt */
+  minAssignedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field collectedAt */
+  minCollectedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field createdAt */
+  minCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field deletedAt */
+  minDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Minimum amount contained in the field expectedValue */
+  minExpectedValue?: Maybe<Scalars['Float']['output']>;
+  /** Earliest date contained in the field lastContactedAt */
+  minLastContactedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Minimum amount contained in the field leadScore */
+  minLeadScore?: Maybe<Scalars['Float']['output']>;
+  /** Minimum amount contained in the field position */
+  minPosition?: Maybe<Scalars['Float']['output']>;
+  /** Earliest date contained in the field updatedAt */
+  minUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  pageInfo?: Maybe<PageInfo>;
+  /** Percentage of empty values for address */
+  percentageEmptyAddress?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for assignedAt */
+  percentageEmptyAssignedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for avatarUrl */
+  percentageEmptyAvatarUrl?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for bestContactTime */
+  percentageEmptyBestContactTime?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for collectedAt */
+  percentageEmptyCollectedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for company */
+  percentageEmptyCompany?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for companySize */
+  percentageEmptyCompanySize?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for contactId */
+  percentageEmptyContactId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for content */
+  percentageEmptyContent?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for createdAt */
+  percentageEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for deletedAt */
+  percentageEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for description */
+  percentageEmptyDescription?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for email */
+  percentageEmptyEmail?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for expectedTimeline */
+  percentageEmptyExpectedTimeline?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for expectedValue */
+  percentageEmptyExpectedValue?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for facebook */
+  percentageEmptyFacebook?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for id */
+  percentageEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for industry */
+  percentageEmptyIndustry?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for interactionLevel */
+  percentageEmptyInteractionLevel?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for jobTitle */
+  percentageEmptyJobTitle?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for lastContactedAt */
+  percentageEmptyLastContactedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for leadScore */
+  percentageEmptyLeadScore?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for linkedin */
+  percentageEmptyLinkedin?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for name */
+  percentageEmptyName?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for notes */
+  percentageEmptyNotes?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for phone */
+  percentageEmptyPhone?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for position */
+  percentageEmptyPosition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for preferredContactMethod */
+  percentageEmptyPreferredContactMethod?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for priority */
+  percentageEmptyPriority?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for productsOfInterest */
+  percentageEmptyProductsOfInterest?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for region */
+  percentageEmptyRegion?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for source */
+  percentageEmptySource?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for sourceDetail */
+  percentageEmptySourceDetail?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for status */
+  percentageEmptyStatus?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for tags */
+  percentageEmptyTags?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for updatedAt */
+  percentageEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for website */
+  percentageEmptyWebsite?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for address */
+  percentageNotEmptyAddress?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for assignedAt */
+  percentageNotEmptyAssignedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for avatarUrl */
+  percentageNotEmptyAvatarUrl?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for bestContactTime */
+  percentageNotEmptyBestContactTime?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for collectedAt */
+  percentageNotEmptyCollectedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for company */
+  percentageNotEmptyCompany?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for companySize */
+  percentageNotEmptyCompanySize?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for contactId */
+  percentageNotEmptyContactId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for content */
+  percentageNotEmptyContent?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for createdAt */
+  percentageNotEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for deletedAt */
+  percentageNotEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for description */
+  percentageNotEmptyDescription?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for email */
+  percentageNotEmptyEmail?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for expectedTimeline */
+  percentageNotEmptyExpectedTimeline?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for expectedValue */
+  percentageNotEmptyExpectedValue?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for facebook */
+  percentageNotEmptyFacebook?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for id */
+  percentageNotEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for industry */
+  percentageNotEmptyIndustry?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for interactionLevel */
+  percentageNotEmptyInteractionLevel?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for jobTitle */
+  percentageNotEmptyJobTitle?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for lastContactedAt */
+  percentageNotEmptyLastContactedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for leadScore */
+  percentageNotEmptyLeadScore?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for linkedin */
+  percentageNotEmptyLinkedin?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for name */
+  percentageNotEmptyName?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for notes */
+  percentageNotEmptyNotes?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for phone */
+  percentageNotEmptyPhone?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for position */
+  percentageNotEmptyPosition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for preferredContactMethod */
+  percentageNotEmptyPreferredContactMethod?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for priority */
+  percentageNotEmptyPriority?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for productsOfInterest */
+  percentageNotEmptyProductsOfInterest?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for region */
+  percentageNotEmptyRegion?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for source */
+  percentageNotEmptySource?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for sourceDetail */
+  percentageNotEmptySourceDetail?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for status */
+  percentageNotEmptyStatus?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for tags */
+  percentageNotEmptyTags?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for updatedAt */
+  percentageNotEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for website */
+  percentageNotEmptyWebsite?: Maybe<Scalars['Float']['output']>;
+  /** Sum of amounts contained in the field expectedValue */
+  sumExpectedValue?: Maybe<Scalars['Float']['output']>;
+  /** Sum of amounts contained in the field leadScore */
+  sumLeadScore?: Maybe<Scalars['Float']['output']>;
+  /** Sum of amounts contained in the field position */
+  sumPosition?: Maybe<Scalars['Float']['output']>;
+  /** Total number of records in the connection */
+  totalCount?: Maybe<Scalars['Int']['output']>;
+};
+
+/** A Vitech lead */
+export type LeadCreateInput = {
+  /** Lead's address */
+  address?: InputMaybe<Scalars['String']['input']>;
+  /** When the lead was assigned to sales */
+  assignedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Task assignee */
+  assignee?: InputMaybe<Scalars['ID']['input']>;
+  /** Task assignee */
+  assigneeId?: InputMaybe<Scalars['ID']['input']>;
+  /** Lead's avatar */
+  avatarUrl?: InputMaybe<Scalars['String']['input']>;
+  /** Khoảng thời gian mà lead muốn được liên hệ */
+  bestContactTime?: InputMaybe<LeadBestContactTimeEnum>;
+  /** When the lead was collected */
+  collectedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Lead's company */
+  company?: InputMaybe<Scalars['String']['input']>;
+  /** Lead's company size */
+  companySize?: InputMaybe<LeadCompanySizeEnum>;
+  /** External contact identifier (Facebook, Zalo, etc.) */
+  contactId?: InputMaybe<Scalars['String']['input']>;
+  /** Original message or form content */
+  content?: InputMaybe<Scalars['String']['input']>;
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Lead description */
+  description?: InputMaybe<Scalars['String']['input']>;
+  /** Lead's email address */
+  email?: InputMaybe<Scalars['String']['input']>;
+  /** Thời gian dự kiến cho lead */
+  expectedTimeline?: InputMaybe<LeadExpectedTimelineEnum>;
+  /** Giá trị dự kiến của lead */
+  expectedValue?: InputMaybe<Scalars['Float']['input']>;
+  /** Lead's Facebook profile URL */
+  facebook?: InputMaybe<Scalars['String']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Lead's industry */
+  industry?: InputMaybe<LeadIndustryEnum>;
+  /** Level of interaction with lead */
+  interactionLevel?: InputMaybe<LeadInteractionLevelEnum>;
+  /** Lead's job title */
+  jobTitle?: InputMaybe<Scalars['String']['input']>;
+  /** When the lead was last contacted */
+  lastContactedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Calculated lead score */
+  leadScore?: InputMaybe<Scalars['Float']['input']>;
+  /** Lead's LinkedIn profile URL */
+  linkedin?: InputMaybe<Scalars['String']['input']>;
+  /** Lead's name */
+  name?: InputMaybe<Scalars['String']['input']>;
+  /** Additional notes about the lead */
+  notes?: InputMaybe<Scalars['String']['input']>;
+  /** Lead's phone number */
+  phone?: InputMaybe<Scalars['String']['input']>;
+  /** Lead's position */
+  position?: InputMaybe<Scalars['Float']['input']>;
+  /** Phương thức liên hệ mà lead ưu tiên sử dụng */
+  preferredContactMethod?: InputMaybe<LeadPreferredContactMethodEnum>;
+  /** Lead priority level */
+  priority?: InputMaybe<LeadPriorityEnum>;
+  /** Product leads associated with this lead */
+  process?: InputMaybe<Scalars['ID']['input']>;
+  /** Product leads associated with this lead */
+  processId?: InputMaybe<Scalars['ID']['input']>;
+  /** Products the lead is interested in */
+  productsOfInterest?: InputMaybe<Scalars['String']['input']>;
+  /** Province of the lead */
+  province?: InputMaybe<Scalars['ID']['input']>;
+  /** Province of the lead */
+  provinceId?: InputMaybe<Scalars['ID']['input']>;
+  /** Geographic region */
+  region?: InputMaybe<LeadRegionEnum>;
+  /** Lead source */
+  source?: InputMaybe<LeadSourceEnum>;
+  /** Chi tiết nguồn của lead */
+  sourceDetail?: InputMaybe<Scalars['String']['input']>;
+  /** Lead processing status */
+  status?: InputMaybe<LeadStatusEnum>;
+  /** Custom tags for lead classification */
+  tags?: InputMaybe<Array<InputMaybe<LeadTagsEnum>>>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Lead's website */
+  website?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type LeadDateRangeInput = {
+  from?: InputMaybe<Scalars['DateTime']['input']>;
+  to?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+/** A Vitech lead */
+export type LeadEdge = {
+  __typename?: 'LeadEdge';
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  node?: Maybe<Lead>;
+};
+
+/** Thời gian dự kiến cho lead */
+export enum LeadExpectedTimelineEnum {
+  /** 1-3 tháng */
+  _1_3_months = '_1_3_months',
+  /** 3-6 tháng */
+  _3_6_months = '_3_6_months',
+  /** 6-12 tháng */
+  _6_12_months = '_6_12_months',
+  /** Ngay lập tức */
+  immediate = 'immediate',
+  /** Trên 1 năm */
+  over_1_year = 'over_1_year',
+  /** Chưa xác định */
+  unknown = 'unknown',
+  /** Trong 1 tháng */
+  within_1_month = 'within_1_month'
+}
+
+export type LeadExpectedTimelineEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<LeadExpectedTimelineEnum>>>;
+  eq?: InputMaybe<LeadExpectedTimelineEnum>;
+  in?: InputMaybe<Array<InputMaybe<LeadExpectedTimelineEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<LeadExpectedTimelineEnum>;
+};
+
+/** A Vitech lead */
+export type LeadFilterInput = {
+  /** Lead's address */
+  address?: InputMaybe<StringFilter>;
+  and?: InputMaybe<Array<InputMaybe<LeadFilterInput>>>;
+  /** When the lead was assigned to sales */
+  assignedAt?: InputMaybe<DateFilter>;
+  /** Task assignee */
+  assignee?: InputMaybe<UuidFilter>;
+  /** Task assignee */
+  assigneeId?: InputMaybe<UuidFilter>;
+  /** Lead's avatar */
+  avatarUrl?: InputMaybe<StringFilter>;
+  /** Khoảng thời gian mà lead muốn được liên hệ */
+  bestContactTime?: InputMaybe<LeadBestContactTimeEnumFilter>;
+  /** When the lead was collected */
+  collectedAt?: InputMaybe<DateFilter>;
+  /** Lead's company */
+  company?: InputMaybe<StringFilter>;
+  /** Lead's company size */
+  companySize?: InputMaybe<LeadCompanySizeEnumFilter>;
+  /** External contact identifier (Facebook, Zalo, etc.) */
+  contactId?: InputMaybe<StringFilter>;
+  /** Original message or form content */
+  content?: InputMaybe<StringFilter>;
+  /** Creation date */
+  createdAt?: InputMaybe<DateFilter>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<DateFilter>;
+  /** Lead description */
+  description?: InputMaybe<StringFilter>;
+  /** Lead's email address */
+  email?: InputMaybe<StringFilter>;
+  /** Thời gian dự kiến cho lead */
+  expectedTimeline?: InputMaybe<LeadExpectedTimelineEnumFilter>;
+  /** Giá trị dự kiến của lead */
+  expectedValue?: InputMaybe<FloatFilter>;
+  /** Lead's Facebook profile URL */
+  facebook?: InputMaybe<StringFilter>;
+  /** Id */
+  id?: InputMaybe<UuidFilter>;
+  /** Lead's industry */
+  industry?: InputMaybe<LeadIndustryEnumFilter>;
+  /** Level of interaction with lead */
+  interactionLevel?: InputMaybe<LeadInteractionLevelEnumFilter>;
+  /** Lead's job title */
+  jobTitle?: InputMaybe<StringFilter>;
+  keyword?: InputMaybe<Scalars['String']['input']>;
+  /** When the lead was last contacted */
+  lastContactedAt?: InputMaybe<DateFilter>;
+  leadName?: InputMaybe<Scalars['String']['input']>;
+  leadPriority?: InputMaybe<LeadPriorityEnum>;
+  /** Calculated lead score */
+  leadScore?: InputMaybe<FloatFilter>;
+  /** Lead's LinkedIn profile URL */
+  linkedin?: InputMaybe<StringFilter>;
+  messageContent?: InputMaybe<Scalars['String']['input']>;
+  /** Lead's name */
+  name?: InputMaybe<StringFilter>;
+  not?: InputMaybe<LeadFilterInput>;
+  /** Additional notes about the lead */
+  notes?: InputMaybe<StringFilter>;
+  or?: InputMaybe<Array<InputMaybe<LeadFilterInput>>>;
+  /** Lead's phone number */
+  phone?: InputMaybe<StringFilter>;
+  phoneNumber?: InputMaybe<Scalars['String']['input']>;
+  /** Lead's position */
+  position?: InputMaybe<FloatFilter>;
+  /** Phương thức liên hệ mà lead ưu tiên sử dụng */
+  preferredContactMethod?: InputMaybe<LeadPreferredContactMethodEnumFilter>;
+  /** Lead priority level */
+  priority?: InputMaybe<LeadPriorityEnumFilter>;
+  /** Product leads associated with this lead */
+  process?: InputMaybe<UuidFilter>;
+  /** Product leads associated with this lead */
+  processId?: InputMaybe<UuidFilter>;
+  /** Products the lead is interested in */
+  productsOfInterest?: InputMaybe<StringFilter>;
+  /** Province of the lead */
+  province?: InputMaybe<UuidFilter>;
+  /** Province of the lead */
+  provinceId?: InputMaybe<UuidFilter>;
+  /** Geographic region */
+  region?: InputMaybe<LeadRegionEnumFilter>;
+  /** Lead source */
+  source?: InputMaybe<LeadSourceEnumFilter>;
+  /** Chi tiết nguồn của lead */
+  sourceDetail?: InputMaybe<StringFilter>;
+  /** Lead processing status */
+  status?: InputMaybe<LeadStatusEnumFilter>;
+  tagIds?: InputMaybe<Array<Scalars['ID']['input']>>;
+  /** Custom tags for lead classification */
+  tags?: InputMaybe<LeadTagsEnumFilter>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<DateFilter>;
+  /** Lead's website */
+  website?: InputMaybe<StringFilter>;
+};
+
+export type LeadHotAdvice = {
+  __typename?: 'LeadHotAdvice';
+  id: Scalars['String']['output'];
+  reason: Scalars['String']['output'];
+};
+
+export type LeadHotResult = {
+  __typename?: 'LeadHotResult';
+  changePercent: Scalars['Float']['output'];
+  configUsed: HotLeadRuleConfig;
+  contactedWarnings: Array<LeadHotAdvice>;
+  leads: Array<HotLead>;
+  potentialRevenue: Scalars['Float']['output'];
+  previousTotal: Scalars['Float']['output'];
+  statusBreakdown: Scalars['String']['output'];
+  topLeads: Array<HotLead>;
+  total: Scalars['Float']['output'];
+};
+
+/** Lead's industry */
+export enum LeadIndustryEnum {
+  /** Tư vấn */
+  CONSULTING = 'CONSULTING',
+  /** Giáo dục */
+  EDUCATION = 'EDUCATION',
+  /** Tài chính - Ngân hàng */
+  FINANCE_BANKING = 'FINANCE_BANKING',
+  /** Y tế - Sức khỏe */
+  HEALTHCARE = 'HEALTHCARE',
+  /** Công nghệ thông tin */
+  IT = 'IT',
+  /** Vận chuyển - Logistics */
+  LOGISTICS = 'LOGISTICS',
+  /** Sản xuất */
+  MANUFACTURING = 'MANUFACTURING',
+  /** Marketing */
+  MARKETING = 'MARKETING',
+  /** Khác */
+  OTHER = 'OTHER',
+  /** Bất động sản */
+  REAL_ESTATE = 'REAL_ESTATE',
+  /** Bán lẻ */
+  RETAIL = 'RETAIL'
+}
+
+export type LeadIndustryEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<LeadIndustryEnum>>>;
+  eq?: InputMaybe<LeadIndustryEnum>;
+  in?: InputMaybe<Array<InputMaybe<LeadIndustryEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<LeadIndustryEnum>;
+};
+
+/** Level of interaction with lead */
+export enum LeadInteractionLevelEnum {
+  /** Cao */
+  HIGH = 'HIGH',
+  /** Thấp */
+  LOW = 'LOW',
+  /** Trung bình */
+  MEDIUM = 'MEDIUM'
+}
+
+export type LeadInteractionLevelEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<LeadInteractionLevelEnum>>>;
+  eq?: InputMaybe<LeadInteractionLevelEnum>;
+  in?: InputMaybe<Array<InputMaybe<LeadInteractionLevelEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<LeadInteractionLevelEnum>;
+};
+
+/** A Vitech lead */
+export type LeadOrderByInput = {
+  /** Lead's address */
+  address?: InputMaybe<OrderByDirection>;
+  /** When the lead was assigned to sales */
+  assignedAt?: InputMaybe<OrderByDirection>;
+  /** Task assignee */
+  assignee?: InputMaybe<OrderByDirection>;
+  /** Task assignee */
+  assigneeId?: InputMaybe<OrderByDirection>;
+  /** Lead's avatar */
+  avatarUrl?: InputMaybe<OrderByDirection>;
+  /** Khoảng thời gian mà lead muốn được liên hệ */
+  bestContactTime?: InputMaybe<OrderByDirection>;
+  /** When the lead was collected */
+  collectedAt?: InputMaybe<OrderByDirection>;
+  /** Lead's company */
+  company?: InputMaybe<OrderByDirection>;
+  /** Lead's company size */
+  companySize?: InputMaybe<OrderByDirection>;
+  /** External contact identifier (Facebook, Zalo, etc.) */
+  contactId?: InputMaybe<OrderByDirection>;
+  /** Original message or form content */
+  content?: InputMaybe<OrderByDirection>;
+  /** Creation date */
+  createdAt?: InputMaybe<OrderByDirection>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<OrderByDirection>;
+  /** Lead description */
+  description?: InputMaybe<OrderByDirection>;
+  /** Lead's email address */
+  email?: InputMaybe<OrderByDirection>;
+  /** Thời gian dự kiến cho lead */
+  expectedTimeline?: InputMaybe<OrderByDirection>;
+  /** Giá trị dự kiến của lead */
+  expectedValue?: InputMaybe<OrderByDirection>;
+  /** Lead's Facebook profile URL */
+  facebook?: InputMaybe<OrderByDirection>;
+  /** Id */
+  id?: InputMaybe<OrderByDirection>;
+  /** Lead's industry */
+  industry?: InputMaybe<OrderByDirection>;
+  /** Level of interaction with lead */
+  interactionLevel?: InputMaybe<OrderByDirection>;
+  /** Lead's job title */
+  jobTitle?: InputMaybe<OrderByDirection>;
+  /** When the lead was last contacted */
+  lastContactedAt?: InputMaybe<OrderByDirection>;
+  /** Calculated lead score */
+  leadScore?: InputMaybe<OrderByDirection>;
+  /** Lead's LinkedIn profile URL */
+  linkedin?: InputMaybe<OrderByDirection>;
+  /** Lead's name */
+  name?: InputMaybe<OrderByDirection>;
+  /** Additional notes about the lead */
+  notes?: InputMaybe<OrderByDirection>;
+  /** Lead's phone number */
+  phone?: InputMaybe<OrderByDirection>;
+  /** Lead's position */
+  position?: InputMaybe<OrderByDirection>;
+  /** Phương thức liên hệ mà lead ưu tiên sử dụng */
+  preferredContactMethod?: InputMaybe<OrderByDirection>;
+  /** Lead priority level */
+  priority?: InputMaybe<OrderByDirection>;
+  /** Product leads associated with this lead */
+  process?: InputMaybe<OrderByDirection>;
+  /** Product leads associated with this lead */
+  processId?: InputMaybe<OrderByDirection>;
+  /** Products the lead is interested in */
+  productsOfInterest?: InputMaybe<OrderByDirection>;
+  /** Province of the lead */
+  province?: InputMaybe<OrderByDirection>;
+  /** Province of the lead */
+  provinceId?: InputMaybe<OrderByDirection>;
+  /** Geographic region */
+  region?: InputMaybe<OrderByDirection>;
+  /** Lead source */
+  source?: InputMaybe<OrderByDirection>;
+  /** Chi tiết nguồn của lead */
+  sourceDetail?: InputMaybe<OrderByDirection>;
+  /** Lead processing status */
+  status?: InputMaybe<OrderByDirection>;
+  /** Custom tags for lead classification */
+  tags?: InputMaybe<Array<InputMaybe<OrderByDirection>>>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<OrderByDirection>;
+  /** Lead's website */
+  website?: InputMaybe<OrderByDirection>;
+};
+
+export type LeadOverview = {
+  __typename?: 'LeadOverview';
+  ai: LeadOverviewMetric;
+  conversionRate: LeadOverviewMetric;
+  expectedValue: LeadOverviewMetric;
+  totalLead: LeadOverviewMetric;
+};
+
+export type LeadOverviewMetric = {
+  __typename?: 'LeadOverviewMetric';
+  cuurentValue: Scalars['Float']['output'];
+  percentChange: Scalars['Float']['output'];
+  prevValue: Scalars['Float']['output'];
+};
+
+export type LeadPinlineDto = {
+  __typename?: 'LeadPinlineDto';
+  changePercent?: Maybe<Scalars['Float']['output']>;
+  currentCount: Scalars['Int']['output'];
+  prevCount: Scalars['Int']['output'];
+  status: Scalars['String']['output'];
+};
+
+/** Phương thức liên hệ mà lead ưu tiên sử dụng */
+export enum LeadPreferredContactMethodEnum {
+  /** Email */
+  email = 'email',
+  /** Gặp trực tiếp */
+  in_person = 'in_person',
+  /** Điện thoại */
+  phone = 'phone',
+  /** WhatsApp */
+  whatsapp = 'whatsapp'
+}
+
+export type LeadPreferredContactMethodEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<LeadPreferredContactMethodEnum>>>;
+  eq?: InputMaybe<LeadPreferredContactMethodEnum>;
+  in?: InputMaybe<Array<InputMaybe<LeadPreferredContactMethodEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<LeadPreferredContactMethodEnum>;
+};
+
+/** Lead priority level */
+export enum LeadPriorityEnum {
+  /** High */
+  HIGH = 'HIGH',
+  /** Low */
+  LOW = 'LOW',
+  /** Medium */
+  MEDIUM = 'MEDIUM',
+  /** Urgent */
+  URGENT = 'URGENT'
+}
+
+export type LeadPriorityEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<LeadPriorityEnum>>>;
+  eq?: InputMaybe<LeadPriorityEnum>;
+  in?: InputMaybe<Array<InputMaybe<LeadPriorityEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<LeadPriorityEnum>;
+};
+
+/** Geographic region */
+export enum LeadRegionEnum {
+  /** Miền Trung */
+  CENTRAL = 'CENTRAL',
+  /** Hà Nội */
+  HANOI = 'HANOI',
+  /** TP.HCM */
+  HCMC = 'HCMC',
+  /** Miền Bắc */
+  NORTH = 'NORTH',
+  /** Miền Nam */
+  SOUTH = 'SOUTH'
+}
+
+export type LeadRegionEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<LeadRegionEnum>>>;
+  eq?: InputMaybe<LeadRegionEnum>;
+  in?: InputMaybe<Array<InputMaybe<LeadRegionEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<LeadRegionEnum>;
+};
+
+export type LeadResDto = {
+  __typename?: 'LeadResDto';
+  avatarUrl?: Maybe<Scalars['String']['output']>;
+  city?: Maybe<Scalars['String']['output']>;
+  email?: Maybe<Scalars['String']['output']>;
+  id: Scalars['String']['output'];
+  jobTitle?: Maybe<Scalars['String']['output']>;
+  name: Scalars['String']['output'];
+  phones?: Maybe<Scalars['String']['output']>;
+  position?: Maybe<Scalars['Float']['output']>;
+};
+
+/** The source from which the lead originated */
+export enum LeadSource {
+  API = 'API',
+  CSV_IMPORT = 'CSV_IMPORT',
+  FACEBOOK = 'FACEBOOK',
+  MANUAL = 'MANUAL',
+  WEBSITE = 'WEBSITE',
+  ZALO = 'ZALO'
+}
+
+export type LeadSourceAnalyticDto = {
+  __typename?: 'LeadSourceAnalyticDto';
+  count: Scalars['Float']['output'];
+  label: Scalars['String']['output'];
+  percentage: Scalars['Float']['output'];
+  source: Scalars['String']['output'];
+  total: Scalars['Float']['output'];
+};
+
+/** Lead source */
+export enum LeadSourceEnum {
+  /** API */
+  API = 'API',
+  /** Facebook */
+  FACEBOOK = 'FACEBOOK',
+  /** Manual */
+  MANUAL = 'MANUAL',
+  /** WEBSITE */
+  WEBSITE = 'WEBSITE',
+  /** Zalo */
+  ZALO = 'ZALO'
+}
+
+export type LeadSourceEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<LeadSourceEnum>>>;
+  eq?: InputMaybe<LeadSourceEnum>;
+  in?: InputMaybe<Array<InputMaybe<LeadSourceEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<LeadSourceEnum>;
+};
+
+export type LeadSourceReportDto = {
+  __typename?: 'LeadSourceReportDto';
+  count: Scalars['Float']['output'];
+  revenue?: Maybe<Scalars['Float']['output']>;
+  source: Scalars['String']['output'];
+};
+
+/** Lead status options */
+export enum LeadStatus {
+  CONTACTED = 'CONTACTED',
+  CONVERTED = 'CONVERTED',
+  NEW = 'NEW',
+  NOT_INTERESTED = 'NOT_INTERESTED',
+  POTENTIAL = 'POTENTIAL',
+  QUALIFIED = 'QUALIFIED'
+}
+
+/** Lead processing status */
+export enum LeadStatusEnum {
+  /** Đã liên hệ */
+  CONTACTED = 'CONTACTED',
+  /** Đã chuyển đổi */
+  CONVERTED = 'CONVERTED',
+  /** Đàm phán */
+  NEGOTIATING = 'NEGOTIATING',
+  /** Mới */
+  NEW = 'NEW',
+  /** Không quan tâm */
+  NOT_INTERESTED = 'NOT_INTERESTED',
+  /** Tiềm năng */
+  POTENTIAL = 'POTENTIAL',
+  /** Đã xác thực */
+  QUALIFIED = 'QUALIFIED'
+}
+
+export type LeadStatusEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<LeadStatusEnum>>>;
+  eq?: InputMaybe<LeadStatusEnum>;
+  in?: InputMaybe<Array<InputMaybe<LeadStatusEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<LeadStatusEnum>;
+};
+
+/** Custom tags for lead classification */
+export enum LeadTagsEnum {
+  /** Theo dõi */
+  FOLLOW_UP = 'FOLLOW_UP',
+  /** Nóng */
+  HOT = 'HOT',
+  /** Đã xác thực */
+  QUALIFIED = 'QUALIFIED',
+  /** Gấp */
+  URGENT = 'URGENT',
+  /** VIP */
+  VIP = 'VIP'
+}
+
+export type LeadTagsEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<LeadTagsEnum>>>;
+  eq?: InputMaybe<LeadTagsEnum>;
+  in?: InputMaybe<Array<InputMaybe<LeadTagsEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<LeadTagsEnum>;
+};
+
+/** A Vitech lead */
+export type LeadUpdateInput = {
+  /** Lead's address */
+  address?: InputMaybe<Scalars['String']['input']>;
+  /** When the lead was assigned to sales */
+  assignedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Task assignee */
+  assignee?: InputMaybe<Scalars['ID']['input']>;
+  /** Task assignee */
+  assigneeId?: InputMaybe<Scalars['ID']['input']>;
+  /** Lead's avatar */
+  avatarUrl?: InputMaybe<Scalars['String']['input']>;
+  /** Khoảng thời gian mà lead muốn được liên hệ */
+  bestContactTime?: InputMaybe<LeadBestContactTimeEnum>;
+  /** When the lead was collected */
+  collectedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Lead's company */
+  company?: InputMaybe<Scalars['String']['input']>;
+  /** Lead's company size */
+  companySize?: InputMaybe<LeadCompanySizeEnum>;
+  /** External contact identifier (Facebook, Zalo, etc.) */
+  contactId?: InputMaybe<Scalars['String']['input']>;
+  /** Original message or form content */
+  content?: InputMaybe<Scalars['String']['input']>;
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Lead description */
+  description?: InputMaybe<Scalars['String']['input']>;
+  /** Lead's email address */
+  email?: InputMaybe<Scalars['String']['input']>;
+  /** Thời gian dự kiến cho lead */
+  expectedTimeline?: InputMaybe<LeadExpectedTimelineEnum>;
+  /** Giá trị dự kiến của lead */
+  expectedValue?: InputMaybe<Scalars['Float']['input']>;
+  /** Lead's Facebook profile URL */
+  facebook?: InputMaybe<Scalars['String']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Lead's industry */
+  industry?: InputMaybe<LeadIndustryEnum>;
+  /** Level of interaction with lead */
+  interactionLevel?: InputMaybe<LeadInteractionLevelEnum>;
+  /** Lead's job title */
+  jobTitle?: InputMaybe<Scalars['String']['input']>;
+  /** When the lead was last contacted */
+  lastContactedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Calculated lead score */
+  leadScore?: InputMaybe<Scalars['Float']['input']>;
+  /** Lead's LinkedIn profile URL */
+  linkedin?: InputMaybe<Scalars['String']['input']>;
+  /** Lead's name */
+  name?: InputMaybe<Scalars['String']['input']>;
+  /** Additional notes about the lead */
+  notes?: InputMaybe<Scalars['String']['input']>;
+  /** Lead's phone number */
+  phone?: InputMaybe<Scalars['String']['input']>;
+  /** Lead's position */
+  position?: InputMaybe<Scalars['Float']['input']>;
+  /** Phương thức liên hệ mà lead ưu tiên sử dụng */
+  preferredContactMethod?: InputMaybe<LeadPreferredContactMethodEnum>;
+  /** Lead priority level */
+  priority?: InputMaybe<LeadPriorityEnum>;
+  /** Product leads associated with this lead */
+  process?: InputMaybe<Scalars['ID']['input']>;
+  /** Product leads associated with this lead */
+  processId?: InputMaybe<Scalars['ID']['input']>;
+  /** Products the lead is interested in */
+  productsOfInterest?: InputMaybe<Scalars['String']['input']>;
+  /** Province of the lead */
+  province?: InputMaybe<Scalars['ID']['input']>;
+  /** Province of the lead */
+  provinceId?: InputMaybe<Scalars['ID']['input']>;
+  /** Geographic region */
+  region?: InputMaybe<LeadRegionEnum>;
+  /** Lead source */
+  source?: InputMaybe<LeadSourceEnum>;
+  /** Chi tiết nguồn của lead */
+  sourceDetail?: InputMaybe<Scalars['String']['input']>;
+  /** Lead processing status */
+  status?: InputMaybe<LeadStatusEnum>;
+  /** Custom tags for lead classification */
+  tags?: InputMaybe<Array<InputMaybe<LeadTagsEnum>>>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Lead's website */
+  website?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type LeaveTeamInput = {
+  employeeId: Scalars['String']['input'];
+  teamId: Scalars['String']['input'];
+};
+
+export type LinkMetadata = {
+  __typename?: 'LinkMetadata';
+  label: Scalars['String']['output'];
+  url: Scalars['String']['output'];
+};
+
+export type Links = {
+  __typename?: 'Links';
+  primaryLinkLabel?: Maybe<Scalars['String']['output']>;
+  primaryLinkUrl?: Maybe<Scalars['String']['output']>;
+  secondaryLinks?: Maybe<Scalars['RawJSONScalar']['output']>;
+};
+
+export type LinksCreateInput = {
+  primaryLinkLabel?: InputMaybe<Scalars['String']['input']>;
+  primaryLinkUrl?: InputMaybe<Scalars['String']['input']>;
+  secondaryLinks?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+};
+
+export type LinksFilterInput = {
+  primaryLinkLabel?: InputMaybe<StringFilter>;
+  primaryLinkUrl?: InputMaybe<StringFilter>;
+  secondaryLinks?: InputMaybe<RawJsonFilter>;
+};
+
+export type LinksMetadata = {
+  __typename?: 'LinksMetadata';
+  primaryLinkLabel: Scalars['String']['output'];
+  primaryLinkUrl: Scalars['String']['output'];
+  secondaryLinks?: Maybe<Array<LinkMetadata>>;
+};
+
+export type LinksOrderByInput = {
+  primaryLinkLabel?: InputMaybe<OrderByDirection>;
+  primaryLinkUrl?: InputMaybe<OrderByDirection>;
+  secondaryLinks?: InputMaybe<OrderByDirection>;
+};
+
+export type LinksUpdateInput = {
+  primaryLinkLabel?: InputMaybe<Scalars['String']['input']>;
+  primaryLinkUrl?: InputMaybe<Scalars['String']['input']>;
+  secondaryLinks?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+};
+
+export type LoginToken = {
+  __typename?: 'LoginToken';
+  loginToken: AuthToken;
+};
+
+export type MeetingDto = {
+  __typename?: 'MeetingDto';
+  description: Scalars['String']['output'];
+  endsAt: Scalars['String']['output'];
+  id: Scalars['String']['output'];
+  startsAt: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+};
+
+/** Status of meetings */
+export enum MeetingStatus {
+  CANCELLED = 'CANCELLED',
+  COMPLETED = 'COMPLETED',
+  IN_PROGRESS = 'IN_PROGRESS',
+  SCHEDULED = 'SCHEDULED'
+}
+
+/** Type of meetings */
+export enum MeetingType {
+  CALL = 'CALL',
+  CONFERENCE = 'CONFERENCE',
+  INTERVIEW = 'INTERVIEW',
+  MEETING = 'MEETING',
+  OTHER = 'OTHER',
+  PRESENTATION = 'PRESENTATION'
+}
+
+export type MemberFilterInput = {
+  departments?: InputMaybe<Array<Scalars['String']['input']>>;
+  isActive?: InputMaybe<Scalars['Boolean']['input']>;
+  levels?: InputMaybe<Array<Scalars['String']['input']>>;
+  maxWorkload?: InputMaybe<Scalars['Float']['input']>;
+  region?: InputMaybe<Scalars['String']['input']>;
+  roles?: InputMaybe<Array<Scalars['String']['input']>>;
+  teams?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+/** A message sent or received through a messaging channel (email, chat, etc.) */
+export type Message = {
+  __typename?: 'Message';
+  /** Creation date */
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Date when the record was deleted */
+  deletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Message id from the message header */
+  headerMessageId?: Maybe<Scalars['String']['output']>;
+  /** Id */
+  id?: Maybe<Scalars['UUID']['output']>;
+  /** Messages from the channel. */
+  messageChannelMessageAssociations?: Maybe<MessageChannelMessageAssociationConnection>;
+  /** Message Participants */
+  messageParticipants?: Maybe<MessageParticipantConnection>;
+  /** Message Thread Id */
+  messageThread?: Maybe<MessageThread>;
+  /** Message Thread Id */
+  messageThreadId?: Maybe<Scalars['ID']['output']>;
+  /** The date the message was received */
+  receivedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Subject */
+  subject?: Maybe<Scalars['String']['output']>;
+  /** Text */
+  text?: Maybe<Scalars['String']['output']>;
+  /** Last time the record was changed */
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+
+/** A message sent or received through a messaging channel (email, chat, etc.) */
+export type MessageMessageChannelMessageAssociationsArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<MessageChannelMessageAssociationFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<MessageChannelMessageAssociationOrderByInput>>>;
+};
+
+
+/** A message sent or received through a messaging channel (email, chat, etc.) */
+export type MessageMessageParticipantsArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<MessageParticipantFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<MessageParticipantOrderByInput>>>;
+};
+
+/** Message Channels */
+export type MessageChannel = {
+  __typename?: 'MessageChannel';
+  /** Connected Account */
+  connectedAccount?: Maybe<ConnectedAccount>;
+  /** Connected Account */
+  connectedAccountId?: Maybe<Scalars['ID']['output']>;
+  /** Automatically create People records when receiving or sending emails */
+  contactAutoCreationPolicy?: Maybe<MessageChannelContactAutoCreationPolicyEnum>;
+  /** Creation date */
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Date when the record was deleted */
+  deletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Exclude group emails */
+  excludeGroupEmails?: Maybe<Scalars['Boolean']['output']>;
+  /** Exclude non professional emails */
+  excludeNonProfessionalEmails?: Maybe<Scalars['Boolean']['output']>;
+  /** Handle */
+  handle?: Maybe<Scalars['String']['output']>;
+  /** Id */
+  id?: Maybe<Scalars['UUID']['output']>;
+  /** Is Contact Auto Creation Enabled */
+  isContactAutoCreationEnabled?: Maybe<Scalars['Boolean']['output']>;
+  /** Is Sync Enabled */
+  isSyncEnabled?: Maybe<Scalars['Boolean']['output']>;
+  /** Messages from the channel. */
+  messageChannelMessageAssociations?: Maybe<MessageChannelMessageAssociationConnection>;
+  /** Message Folders */
+  messageFolders?: Maybe<MessageFolderConnection>;
+  /** Last sync cursor */
+  syncCursor?: Maybe<Scalars['String']['output']>;
+  /** Sync stage */
+  syncStage?: Maybe<MessageChannelSyncStageEnum>;
+  /** Sync stage started at */
+  syncStageStartedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Sync status */
+  syncStatus?: Maybe<MessageChannelSyncStatusEnum>;
+  /** Last sync date */
+  syncedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Throttle Failure Count */
+  throttleFailureCount?: Maybe<Scalars['Float']['output']>;
+  /** Channel Type */
+  type?: Maybe<MessageChannelTypeEnum>;
+  /** Last time the record was changed */
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Visibility */
+  visibility?: Maybe<MessageChannelVisibilityEnum>;
+};
+
+
+/** Message Channels */
+export type MessageChannelMessageChannelMessageAssociationsArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<MessageChannelMessageAssociationFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<MessageChannelMessageAssociationOrderByInput>>>;
+};
+
+
+/** Message Channels */
+export type MessageChannelMessageFoldersArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<MessageFolderFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<MessageFolderOrderByInput>>>;
+};
+
+/** Message Channels */
+export type MessageChannelConnection = {
+  __typename?: 'MessageChannelConnection';
+  /** Average amount contained in the field throttleFailureCount */
+  avgThrottleFailureCount?: Maybe<Scalars['Float']['output']>;
+  /** Number of empty values for contactAutoCreationPolicy */
+  countEmptyContactAutoCreationPolicy?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for createdAt */
+  countEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for deletedAt */
+  countEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for excludeGroupEmails */
+  countEmptyExcludeGroupEmails?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for excludeNonProfessionalEmails */
+  countEmptyExcludeNonProfessionalEmails?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for handle */
+  countEmptyHandle?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for id */
+  countEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for isContactAutoCreationEnabled */
+  countEmptyIsContactAutoCreationEnabled?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for isSyncEnabled */
+  countEmptyIsSyncEnabled?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for syncCursor */
+  countEmptySyncCursor?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for syncStage */
+  countEmptySyncStage?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for syncStageStartedAt */
+  countEmptySyncStageStartedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for syncStatus */
+  countEmptySyncStatus?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for syncedAt */
+  countEmptySyncedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for throttleFailureCount */
+  countEmptyThrottleFailureCount?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for type */
+  countEmptyType?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for updatedAt */
+  countEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for visibility */
+  countEmptyVisibility?: Maybe<Scalars['Int']['output']>;
+  /** Count of false values in the field excludeGroupEmails */
+  countFalseExcludeGroupEmails?: Maybe<Scalars['Int']['output']>;
+  /** Count of false values in the field excludeNonProfessionalEmails */
+  countFalseExcludeNonProfessionalEmails?: Maybe<Scalars['Int']['output']>;
+  /** Count of false values in the field isContactAutoCreationEnabled */
+  countFalseIsContactAutoCreationEnabled?: Maybe<Scalars['Int']['output']>;
+  /** Count of false values in the field isSyncEnabled */
+  countFalseIsSyncEnabled?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for contactAutoCreationPolicy */
+  countNotEmptyContactAutoCreationPolicy?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for createdAt */
+  countNotEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for deletedAt */
+  countNotEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for excludeGroupEmails */
+  countNotEmptyExcludeGroupEmails?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for excludeNonProfessionalEmails */
+  countNotEmptyExcludeNonProfessionalEmails?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for handle */
+  countNotEmptyHandle?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for id */
+  countNotEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for isContactAutoCreationEnabled */
+  countNotEmptyIsContactAutoCreationEnabled?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for isSyncEnabled */
+  countNotEmptyIsSyncEnabled?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for syncCursor */
+  countNotEmptySyncCursor?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for syncStage */
+  countNotEmptySyncStage?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for syncStageStartedAt */
+  countNotEmptySyncStageStartedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for syncStatus */
+  countNotEmptySyncStatus?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for syncedAt */
+  countNotEmptySyncedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for throttleFailureCount */
+  countNotEmptyThrottleFailureCount?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for type */
+  countNotEmptyType?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for updatedAt */
+  countNotEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for visibility */
+  countNotEmptyVisibility?: Maybe<Scalars['Int']['output']>;
+  /** Count of true values in the field excludeGroupEmails */
+  countTrueExcludeGroupEmails?: Maybe<Scalars['Int']['output']>;
+  /** Count of true values in the field excludeNonProfessionalEmails */
+  countTrueExcludeNonProfessionalEmails?: Maybe<Scalars['Int']['output']>;
+  /** Count of true values in the field isContactAutoCreationEnabled */
+  countTrueIsContactAutoCreationEnabled?: Maybe<Scalars['Int']['output']>;
+  /** Count of true values in the field isSyncEnabled */
+  countTrueIsSyncEnabled?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for contactAutoCreationPolicy */
+  countUniqueValuesContactAutoCreationPolicy?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for createdAt */
+  countUniqueValuesCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for deletedAt */
+  countUniqueValuesDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for excludeGroupEmails */
+  countUniqueValuesExcludeGroupEmails?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for excludeNonProfessionalEmails */
+  countUniqueValuesExcludeNonProfessionalEmails?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for handle */
+  countUniqueValuesHandle?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for id */
+  countUniqueValuesId?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for isContactAutoCreationEnabled */
+  countUniqueValuesIsContactAutoCreationEnabled?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for isSyncEnabled */
+  countUniqueValuesIsSyncEnabled?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for syncCursor */
+  countUniqueValuesSyncCursor?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for syncStage */
+  countUniqueValuesSyncStage?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for syncStageStartedAt */
+  countUniqueValuesSyncStageStartedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for syncStatus */
+  countUniqueValuesSyncStatus?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for syncedAt */
+  countUniqueValuesSyncedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for throttleFailureCount */
+  countUniqueValuesThrottleFailureCount?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for type */
+  countUniqueValuesType?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for updatedAt */
+  countUniqueValuesUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for visibility */
+  countUniqueValuesVisibility?: Maybe<Scalars['Int']['output']>;
+  edges?: Maybe<Array<MessageChannelEdge>>;
+  /** Latest date contained in the field createdAt */
+  maxCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field deletedAt */
+  maxDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field syncStageStartedAt */
+  maxSyncStageStartedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field syncedAt */
+  maxSyncedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Maximum amount contained in the field throttleFailureCount */
+  maxThrottleFailureCount?: Maybe<Scalars['Float']['output']>;
+  /** Latest date contained in the field updatedAt */
+  maxUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field createdAt */
+  minCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field deletedAt */
+  minDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field syncStageStartedAt */
+  minSyncStageStartedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field syncedAt */
+  minSyncedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Minimum amount contained in the field throttleFailureCount */
+  minThrottleFailureCount?: Maybe<Scalars['Float']['output']>;
+  /** Earliest date contained in the field updatedAt */
+  minUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  pageInfo?: Maybe<PageInfo>;
+  /** Percentage of empty values for contactAutoCreationPolicy */
+  percentageEmptyContactAutoCreationPolicy?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for createdAt */
+  percentageEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for deletedAt */
+  percentageEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for excludeGroupEmails */
+  percentageEmptyExcludeGroupEmails?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for excludeNonProfessionalEmails */
+  percentageEmptyExcludeNonProfessionalEmails?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for handle */
+  percentageEmptyHandle?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for id */
+  percentageEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for isContactAutoCreationEnabled */
+  percentageEmptyIsContactAutoCreationEnabled?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for isSyncEnabled */
+  percentageEmptyIsSyncEnabled?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for syncCursor */
+  percentageEmptySyncCursor?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for syncStage */
+  percentageEmptySyncStage?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for syncStageStartedAt */
+  percentageEmptySyncStageStartedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for syncStatus */
+  percentageEmptySyncStatus?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for syncedAt */
+  percentageEmptySyncedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for throttleFailureCount */
+  percentageEmptyThrottleFailureCount?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for type */
+  percentageEmptyType?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for updatedAt */
+  percentageEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for visibility */
+  percentageEmptyVisibility?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for contactAutoCreationPolicy */
+  percentageNotEmptyContactAutoCreationPolicy?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for createdAt */
+  percentageNotEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for deletedAt */
+  percentageNotEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for excludeGroupEmails */
+  percentageNotEmptyExcludeGroupEmails?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for excludeNonProfessionalEmails */
+  percentageNotEmptyExcludeNonProfessionalEmails?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for handle */
+  percentageNotEmptyHandle?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for id */
+  percentageNotEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for isContactAutoCreationEnabled */
+  percentageNotEmptyIsContactAutoCreationEnabled?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for isSyncEnabled */
+  percentageNotEmptyIsSyncEnabled?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for syncCursor */
+  percentageNotEmptySyncCursor?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for syncStage */
+  percentageNotEmptySyncStage?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for syncStageStartedAt */
+  percentageNotEmptySyncStageStartedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for syncStatus */
+  percentageNotEmptySyncStatus?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for syncedAt */
+  percentageNotEmptySyncedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for throttleFailureCount */
+  percentageNotEmptyThrottleFailureCount?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for type */
+  percentageNotEmptyType?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for updatedAt */
+  percentageNotEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for visibility */
+  percentageNotEmptyVisibility?: Maybe<Scalars['Float']['output']>;
+  /** Sum of amounts contained in the field throttleFailureCount */
+  sumThrottleFailureCount?: Maybe<Scalars['Float']['output']>;
+  /** Total number of records in the connection */
+  totalCount?: Maybe<Scalars['Int']['output']>;
+};
+
+/** Automatically create People records when receiving or sending emails */
+export enum MessageChannelContactAutoCreationPolicyEnum {
+  /** None */
+  NONE = 'NONE',
+  /** Sent */
+  SENT = 'SENT',
+  /** Sent and Received */
+  SENT_AND_RECEIVED = 'SENT_AND_RECEIVED'
+}
+
+export type MessageChannelContactAutoCreationPolicyEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<MessageChannelContactAutoCreationPolicyEnum>>>;
+  eq?: InputMaybe<MessageChannelContactAutoCreationPolicyEnum>;
+  in?: InputMaybe<Array<InputMaybe<MessageChannelContactAutoCreationPolicyEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<MessageChannelContactAutoCreationPolicyEnum>;
+};
+
+/** Message Channels */
+export type MessageChannelCreateInput = {
+  /** Connected Account */
+  connectedAccount?: InputMaybe<Scalars['ID']['input']>;
+  /** Connected Account */
+  connectedAccountId?: InputMaybe<Scalars['ID']['input']>;
+  /** Automatically create People records when receiving or sending emails */
+  contactAutoCreationPolicy?: InputMaybe<MessageChannelContactAutoCreationPolicyEnum>;
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Exclude group emails */
+  excludeGroupEmails?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Exclude non professional emails */
+  excludeNonProfessionalEmails?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Handle */
+  handle?: InputMaybe<Scalars['String']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Is Contact Auto Creation Enabled */
+  isContactAutoCreationEnabled?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Is Sync Enabled */
+  isSyncEnabled?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Last sync cursor */
+  syncCursor?: InputMaybe<Scalars['String']['input']>;
+  /** Sync stage */
+  syncStage?: InputMaybe<MessageChannelSyncStageEnum>;
+  /** Sync stage started at */
+  syncStageStartedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Sync status */
+  syncStatus?: InputMaybe<MessageChannelSyncStatusEnum>;
+  /** Last sync date */
+  syncedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Throttle Failure Count */
+  throttleFailureCount?: InputMaybe<Scalars['Float']['input']>;
+  /** Channel Type */
+  type?: InputMaybe<MessageChannelTypeEnum>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Visibility */
+  visibility?: InputMaybe<MessageChannelVisibilityEnum>;
+};
+
+/** Message Channels */
+export type MessageChannelEdge = {
+  __typename?: 'MessageChannelEdge';
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  node?: Maybe<MessageChannel>;
+};
+
+/** Message Channels */
+export type MessageChannelFilterInput = {
+  and?: InputMaybe<Array<InputMaybe<MessageChannelFilterInput>>>;
+  /** Connected Account */
+  connectedAccount?: InputMaybe<UuidFilter>;
+  /** Connected Account */
+  connectedAccountId?: InputMaybe<UuidFilter>;
+  /** Automatically create People records when receiving or sending emails */
+  contactAutoCreationPolicy?: InputMaybe<MessageChannelContactAutoCreationPolicyEnumFilter>;
+  /** Creation date */
+  createdAt?: InputMaybe<DateFilter>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<DateFilter>;
+  /** Exclude group emails */
+  excludeGroupEmails?: InputMaybe<BooleanFilter>;
+  /** Exclude non professional emails */
+  excludeNonProfessionalEmails?: InputMaybe<BooleanFilter>;
+  /** Handle */
+  handle?: InputMaybe<StringFilter>;
+  /** Id */
+  id?: InputMaybe<UuidFilter>;
+  /** Is Contact Auto Creation Enabled */
+  isContactAutoCreationEnabled?: InputMaybe<BooleanFilter>;
+  /** Is Sync Enabled */
+  isSyncEnabled?: InputMaybe<BooleanFilter>;
+  not?: InputMaybe<MessageChannelFilterInput>;
+  or?: InputMaybe<Array<InputMaybe<MessageChannelFilterInput>>>;
+  /** Last sync cursor */
+  syncCursor?: InputMaybe<StringFilter>;
+  /** Sync stage */
+  syncStage?: InputMaybe<MessageChannelSyncStageEnumFilter>;
+  /** Sync stage started at */
+  syncStageStartedAt?: InputMaybe<DateFilter>;
+  /** Sync status */
+  syncStatus?: InputMaybe<MessageChannelSyncStatusEnumFilter>;
+  /** Last sync date */
+  syncedAt?: InputMaybe<DateFilter>;
+  /** Throttle Failure Count */
+  throttleFailureCount?: InputMaybe<FloatFilter>;
+  /** Channel Type */
+  type?: InputMaybe<MessageChannelTypeEnumFilter>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<DateFilter>;
+  /** Visibility */
+  visibility?: InputMaybe<MessageChannelVisibilityEnumFilter>;
+};
+
+/** Message Synced with a Message Channel */
+export type MessageChannelMessageAssociation = {
+  __typename?: 'MessageChannelMessageAssociation';
+  /** Creation date */
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Date when the record was deleted */
+  deletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Message Direction */
+  direction?: Maybe<MessageChannelMessageAssociationDirectionEnum>;
+  /** Id */
+  id?: Maybe<Scalars['UUID']['output']>;
+  /** Message Id */
+  message?: Maybe<Message>;
+  /** Message Channel Id */
+  messageChannel?: Maybe<MessageChannel>;
+  /** Message Channel Id */
+  messageChannelId?: Maybe<Scalars['ID']['output']>;
+  /** Message id from the messaging provider */
+  messageExternalId?: Maybe<Scalars['String']['output']>;
+  /** Message Id */
+  messageId?: Maybe<Scalars['ID']['output']>;
+  /** Thread id from the messaging provider */
+  messageThreadExternalId?: Maybe<Scalars['String']['output']>;
+  /** Last time the record was changed */
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+/** Message Synced with a Message Channel */
+export type MessageChannelMessageAssociationConnection = {
+  __typename?: 'MessageChannelMessageAssociationConnection';
+  /** Number of empty values for createdAt */
+  countEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for deletedAt */
+  countEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for direction */
+  countEmptyDirection?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for id */
+  countEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for messageExternalId */
+  countEmptyMessageExternalId?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for messageThreadExternalId */
+  countEmptyMessageThreadExternalId?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for updatedAt */
+  countEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for createdAt */
+  countNotEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for deletedAt */
+  countNotEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for direction */
+  countNotEmptyDirection?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for id */
+  countNotEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for messageExternalId */
+  countNotEmptyMessageExternalId?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for messageThreadExternalId */
+  countNotEmptyMessageThreadExternalId?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for updatedAt */
+  countNotEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for createdAt */
+  countUniqueValuesCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for deletedAt */
+  countUniqueValuesDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for direction */
+  countUniqueValuesDirection?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for id */
+  countUniqueValuesId?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for messageExternalId */
+  countUniqueValuesMessageExternalId?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for messageThreadExternalId */
+  countUniqueValuesMessageThreadExternalId?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for updatedAt */
+  countUniqueValuesUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  edges?: Maybe<Array<MessageChannelMessageAssociationEdge>>;
+  /** Latest date contained in the field createdAt */
+  maxCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field deletedAt */
+  maxDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field updatedAt */
+  maxUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field createdAt */
+  minCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field deletedAt */
+  minDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field updatedAt */
+  minUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  pageInfo?: Maybe<PageInfo>;
+  /** Percentage of empty values for createdAt */
+  percentageEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for deletedAt */
+  percentageEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for direction */
+  percentageEmptyDirection?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for id */
+  percentageEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for messageExternalId */
+  percentageEmptyMessageExternalId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for messageThreadExternalId */
+  percentageEmptyMessageThreadExternalId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for updatedAt */
+  percentageEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for createdAt */
+  percentageNotEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for deletedAt */
+  percentageNotEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for direction */
+  percentageNotEmptyDirection?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for id */
+  percentageNotEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for messageExternalId */
+  percentageNotEmptyMessageExternalId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for messageThreadExternalId */
+  percentageNotEmptyMessageThreadExternalId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for updatedAt */
+  percentageNotEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Total number of records in the connection */
+  totalCount?: Maybe<Scalars['Int']['output']>;
+};
+
+/** Message Synced with a Message Channel */
+export type MessageChannelMessageAssociationCreateInput = {
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Message Direction */
+  direction?: InputMaybe<MessageChannelMessageAssociationDirectionEnum>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Message Id */
+  message?: InputMaybe<Scalars['ID']['input']>;
+  /** Message Channel Id */
+  messageChannel?: InputMaybe<Scalars['ID']['input']>;
+  /** Message Channel Id */
+  messageChannelId?: InputMaybe<Scalars['ID']['input']>;
+  /** Message id from the messaging provider */
+  messageExternalId?: InputMaybe<Scalars['String']['input']>;
+  /** Message Id */
+  messageId?: InputMaybe<Scalars['ID']['input']>;
+  /** Thread id from the messaging provider */
+  messageThreadExternalId?: InputMaybe<Scalars['String']['input']>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+/** Message Direction */
+export enum MessageChannelMessageAssociationDirectionEnum {
+  /** Incoming */
+  INCOMING = 'INCOMING',
+  /** Outgoing */
+  OUTGOING = 'OUTGOING'
+}
+
+export type MessageChannelMessageAssociationDirectionEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<MessageChannelMessageAssociationDirectionEnum>>>;
+  eq?: InputMaybe<MessageChannelMessageAssociationDirectionEnum>;
+  in?: InputMaybe<Array<InputMaybe<MessageChannelMessageAssociationDirectionEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<MessageChannelMessageAssociationDirectionEnum>;
+};
+
+/** Message Synced with a Message Channel */
+export type MessageChannelMessageAssociationEdge = {
+  __typename?: 'MessageChannelMessageAssociationEdge';
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  node?: Maybe<MessageChannelMessageAssociation>;
+};
+
+/** Message Synced with a Message Channel */
+export type MessageChannelMessageAssociationFilterInput = {
+  and?: InputMaybe<Array<InputMaybe<MessageChannelMessageAssociationFilterInput>>>;
+  /** Creation date */
+  createdAt?: InputMaybe<DateFilter>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<DateFilter>;
+  /** Message Direction */
+  direction?: InputMaybe<MessageChannelMessageAssociationDirectionEnumFilter>;
+  /** Id */
+  id?: InputMaybe<UuidFilter>;
+  /** Message Id */
+  message?: InputMaybe<UuidFilter>;
+  /** Message Channel Id */
+  messageChannel?: InputMaybe<UuidFilter>;
+  /** Message Channel Id */
+  messageChannelId?: InputMaybe<UuidFilter>;
+  /** Message id from the messaging provider */
+  messageExternalId?: InputMaybe<StringFilter>;
+  /** Message Id */
+  messageId?: InputMaybe<UuidFilter>;
+  /** Thread id from the messaging provider */
+  messageThreadExternalId?: InputMaybe<StringFilter>;
+  not?: InputMaybe<MessageChannelMessageAssociationFilterInput>;
+  or?: InputMaybe<Array<InputMaybe<MessageChannelMessageAssociationFilterInput>>>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<DateFilter>;
+};
+
+/** Message Synced with a Message Channel */
+export type MessageChannelMessageAssociationOrderByInput = {
+  /** Creation date */
+  createdAt?: InputMaybe<OrderByDirection>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<OrderByDirection>;
+  /** Message Direction */
+  direction?: InputMaybe<OrderByDirection>;
+  /** Id */
+  id?: InputMaybe<OrderByDirection>;
+  /** Message Id */
+  message?: InputMaybe<OrderByDirection>;
+  /** Message Channel Id */
+  messageChannel?: InputMaybe<OrderByDirection>;
+  /** Message Channel Id */
+  messageChannelId?: InputMaybe<OrderByDirection>;
+  /** Message id from the messaging provider */
+  messageExternalId?: InputMaybe<OrderByDirection>;
+  /** Message Id */
+  messageId?: InputMaybe<OrderByDirection>;
+  /** Thread id from the messaging provider */
+  messageThreadExternalId?: InputMaybe<OrderByDirection>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<OrderByDirection>;
+};
+
+/** Message Synced with a Message Channel */
+export type MessageChannelMessageAssociationUpdateInput = {
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Message Direction */
+  direction?: InputMaybe<MessageChannelMessageAssociationDirectionEnum>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Message Id */
+  message?: InputMaybe<Scalars['ID']['input']>;
+  /** Message Channel Id */
+  messageChannel?: InputMaybe<Scalars['ID']['input']>;
+  /** Message Channel Id */
+  messageChannelId?: InputMaybe<Scalars['ID']['input']>;
+  /** Message id from the messaging provider */
+  messageExternalId?: InputMaybe<Scalars['String']['input']>;
+  /** Message Id */
+  messageId?: InputMaybe<Scalars['ID']['input']>;
+  /** Thread id from the messaging provider */
+  messageThreadExternalId?: InputMaybe<Scalars['String']['input']>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+/** Message Channels */
+export type MessageChannelOrderByInput = {
+  /** Connected Account */
+  connectedAccount?: InputMaybe<OrderByDirection>;
+  /** Connected Account */
+  connectedAccountId?: InputMaybe<OrderByDirection>;
+  /** Automatically create People records when receiving or sending emails */
+  contactAutoCreationPolicy?: InputMaybe<OrderByDirection>;
+  /** Creation date */
+  createdAt?: InputMaybe<OrderByDirection>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<OrderByDirection>;
+  /** Exclude group emails */
+  excludeGroupEmails?: InputMaybe<OrderByDirection>;
+  /** Exclude non professional emails */
+  excludeNonProfessionalEmails?: InputMaybe<OrderByDirection>;
+  /** Handle */
+  handle?: InputMaybe<OrderByDirection>;
+  /** Id */
+  id?: InputMaybe<OrderByDirection>;
+  /** Is Contact Auto Creation Enabled */
+  isContactAutoCreationEnabled?: InputMaybe<OrderByDirection>;
+  /** Is Sync Enabled */
+  isSyncEnabled?: InputMaybe<OrderByDirection>;
+  /** Last sync cursor */
+  syncCursor?: InputMaybe<OrderByDirection>;
+  /** Sync stage */
+  syncStage?: InputMaybe<OrderByDirection>;
+  /** Sync stage started at */
+  syncStageStartedAt?: InputMaybe<OrderByDirection>;
+  /** Sync status */
+  syncStatus?: InputMaybe<OrderByDirection>;
+  /** Last sync date */
+  syncedAt?: InputMaybe<OrderByDirection>;
+  /** Throttle Failure Count */
+  throttleFailureCount?: InputMaybe<OrderByDirection>;
+  /** Channel Type */
+  type?: InputMaybe<OrderByDirection>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<OrderByDirection>;
+  /** Visibility */
+  visibility?: InputMaybe<OrderByDirection>;
+};
+
+/** Sync stage */
+export enum MessageChannelSyncStageEnum {
+  /** Failed */
+  FAILED = 'FAILED',
+  /** Full messages list fetch pending */
+  FULL_MESSAGE_LIST_FETCH_PENDING = 'FULL_MESSAGE_LIST_FETCH_PENDING',
+  /** Messages import ongoing */
+  MESSAGES_IMPORT_ONGOING = 'MESSAGES_IMPORT_ONGOING',
+  /** Messages import pending */
+  MESSAGES_IMPORT_PENDING = 'MESSAGES_IMPORT_PENDING',
+  /** Messages list fetch ongoing */
+  MESSAGE_LIST_FETCH_ONGOING = 'MESSAGE_LIST_FETCH_ONGOING',
+  /** Partial messages list fetch pending */
+  PARTIAL_MESSAGE_LIST_FETCH_PENDING = 'PARTIAL_MESSAGE_LIST_FETCH_PENDING'
+}
+
+export type MessageChannelSyncStageEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<MessageChannelSyncStageEnum>>>;
+  eq?: InputMaybe<MessageChannelSyncStageEnum>;
+  in?: InputMaybe<Array<InputMaybe<MessageChannelSyncStageEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<MessageChannelSyncStageEnum>;
+};
+
+/** Sync status */
+export enum MessageChannelSyncStatusEnum {
+  /** Active */
+  ACTIVE = 'ACTIVE',
+  /** Failed Insufficient Permissions */
+  FAILED_INSUFFICIENT_PERMISSIONS = 'FAILED_INSUFFICIENT_PERMISSIONS',
+  /** Failed Unknown */
+  FAILED_UNKNOWN = 'FAILED_UNKNOWN',
+  /** Not Synced */
+  NOT_SYNCED = 'NOT_SYNCED',
+  /** Ongoing */
+  ONGOING = 'ONGOING'
+}
+
+export type MessageChannelSyncStatusEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<MessageChannelSyncStatusEnum>>>;
+  eq?: InputMaybe<MessageChannelSyncStatusEnum>;
+  in?: InputMaybe<Array<InputMaybe<MessageChannelSyncStatusEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<MessageChannelSyncStatusEnum>;
+};
+
+/** Channel Type */
+export enum MessageChannelTypeEnum {
+  /** Email */
+  email = 'email',
+  /** SMS */
+  sms = 'sms'
+}
+
+export type MessageChannelTypeEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<MessageChannelTypeEnum>>>;
+  eq?: InputMaybe<MessageChannelTypeEnum>;
+  in?: InputMaybe<Array<InputMaybe<MessageChannelTypeEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<MessageChannelTypeEnum>;
+};
+
+/** Message Channels */
+export type MessageChannelUpdateInput = {
+  /** Connected Account */
+  connectedAccount?: InputMaybe<Scalars['ID']['input']>;
+  /** Connected Account */
+  connectedAccountId?: InputMaybe<Scalars['ID']['input']>;
+  /** Automatically create People records when receiving or sending emails */
+  contactAutoCreationPolicy?: InputMaybe<MessageChannelContactAutoCreationPolicyEnum>;
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Exclude group emails */
+  excludeGroupEmails?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Exclude non professional emails */
+  excludeNonProfessionalEmails?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Handle */
+  handle?: InputMaybe<Scalars['String']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Is Contact Auto Creation Enabled */
+  isContactAutoCreationEnabled?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Is Sync Enabled */
+  isSyncEnabled?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Last sync cursor */
+  syncCursor?: InputMaybe<Scalars['String']['input']>;
+  /** Sync stage */
+  syncStage?: InputMaybe<MessageChannelSyncStageEnum>;
+  /** Sync stage started at */
+  syncStageStartedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Sync status */
+  syncStatus?: InputMaybe<MessageChannelSyncStatusEnum>;
+  /** Last sync date */
+  syncedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Throttle Failure Count */
+  throttleFailureCount?: InputMaybe<Scalars['Float']['input']>;
+  /** Channel Type */
+  type?: InputMaybe<MessageChannelTypeEnum>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Visibility */
+  visibility?: InputMaybe<MessageChannelVisibilityEnum>;
+};
+
+export enum MessageChannelVisibility {
+  METADATA = 'METADATA',
+  SHARE_EVERYTHING = 'SHARE_EVERYTHING',
+  SUBJECT = 'SUBJECT'
+}
+
+/** Visibility */
+export enum MessageChannelVisibilityEnum {
+  /** Metadata */
+  METADATA = 'METADATA',
+  /** Share Everything */
+  SHARE_EVERYTHING = 'SHARE_EVERYTHING',
+  /** Subject */
+  SUBJECT = 'SUBJECT'
+}
+
+export type MessageChannelVisibilityEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<MessageChannelVisibilityEnum>>>;
+  eq?: InputMaybe<MessageChannelVisibilityEnum>;
+  in?: InputMaybe<Array<InputMaybe<MessageChannelVisibilityEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<MessageChannelVisibilityEnum>;
+};
+
+/** A message sent or received through a messaging channel (email, chat, etc.) */
+export type MessageConnection = {
+  __typename?: 'MessageConnection';
+  /** Number of empty values for createdAt */
+  countEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for deletedAt */
+  countEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for headerMessageId */
+  countEmptyHeaderMessageId?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for id */
+  countEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for receivedAt */
+  countEmptyReceivedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for subject */
+  countEmptySubject?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for text */
+  countEmptyText?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for updatedAt */
+  countEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for createdAt */
+  countNotEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for deletedAt */
+  countNotEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for headerMessageId */
+  countNotEmptyHeaderMessageId?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for id */
+  countNotEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for receivedAt */
+  countNotEmptyReceivedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for subject */
+  countNotEmptySubject?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for text */
+  countNotEmptyText?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for updatedAt */
+  countNotEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for createdAt */
+  countUniqueValuesCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for deletedAt */
+  countUniqueValuesDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for headerMessageId */
+  countUniqueValuesHeaderMessageId?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for id */
+  countUniqueValuesId?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for receivedAt */
+  countUniqueValuesReceivedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for subject */
+  countUniqueValuesSubject?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for text */
+  countUniqueValuesText?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for updatedAt */
+  countUniqueValuesUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  edges?: Maybe<Array<MessageEdge>>;
+  /** Latest date contained in the field createdAt */
+  maxCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field deletedAt */
+  maxDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field receivedAt */
+  maxReceivedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field updatedAt */
+  maxUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field createdAt */
+  minCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field deletedAt */
+  minDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field receivedAt */
+  minReceivedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field updatedAt */
+  minUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  pageInfo?: Maybe<PageInfo>;
+  /** Percentage of empty values for createdAt */
+  percentageEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for deletedAt */
+  percentageEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for headerMessageId */
+  percentageEmptyHeaderMessageId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for id */
+  percentageEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for receivedAt */
+  percentageEmptyReceivedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for subject */
+  percentageEmptySubject?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for text */
+  percentageEmptyText?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for updatedAt */
+  percentageEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for createdAt */
+  percentageNotEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for deletedAt */
+  percentageNotEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for headerMessageId */
+  percentageNotEmptyHeaderMessageId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for id */
+  percentageNotEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for receivedAt */
+  percentageNotEmptyReceivedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for subject */
+  percentageNotEmptySubject?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for text */
+  percentageNotEmptyText?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for updatedAt */
+  percentageNotEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Total number of records in the connection */
+  totalCount?: Maybe<Scalars['Int']['output']>;
+};
+
+/** A message sent or received through a messaging channel (email, chat, etc.) */
+export type MessageCreateInput = {
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Message id from the message header */
+  headerMessageId?: InputMaybe<Scalars['String']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Message Thread Id */
+  messageThread?: InputMaybe<Scalars['ID']['input']>;
+  /** Message Thread Id */
+  messageThreadId?: InputMaybe<Scalars['ID']['input']>;
+  /** The date the message was received */
+  receivedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Subject */
+  subject?: InputMaybe<Scalars['String']['input']>;
+  /** Text */
+  text?: InputMaybe<Scalars['String']['input']>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+/** A message sent or received through a messaging channel (email, chat, etc.) */
+export type MessageEdge = {
+  __typename?: 'MessageEdge';
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  node?: Maybe<Message>;
+};
+
+/** A message sent or received through a messaging channel (email, chat, etc.) */
+export type MessageFilterInput = {
+  and?: InputMaybe<Array<InputMaybe<MessageFilterInput>>>;
+  /** Creation date */
+  createdAt?: InputMaybe<DateFilter>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<DateFilter>;
+  /** Message id from the message header */
+  headerMessageId?: InputMaybe<StringFilter>;
+  /** Id */
+  id?: InputMaybe<UuidFilter>;
+  /** Message Thread Id */
+  messageThread?: InputMaybe<UuidFilter>;
+  /** Message Thread Id */
+  messageThreadId?: InputMaybe<UuidFilter>;
+  not?: InputMaybe<MessageFilterInput>;
+  or?: InputMaybe<Array<InputMaybe<MessageFilterInput>>>;
+  /** The date the message was received */
+  receivedAt?: InputMaybe<DateFilter>;
+  /** Subject */
+  subject?: InputMaybe<StringFilter>;
+  /** Text */
+  text?: InputMaybe<StringFilter>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<DateFilter>;
+};
+
+/** Folder for Message Channel */
+export type MessageFolder = {
+  __typename?: 'MessageFolder';
+  /** Creation date */
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Date when the record was deleted */
+  deletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Id */
+  id?: Maybe<Scalars['UUID']['output']>;
+  /** Message Channel */
+  messageChannel?: Maybe<MessageChannel>;
+  /** Message Channel */
+  messageChannelId?: Maybe<Scalars['ID']['output']>;
+  /** Folder name */
+  name?: Maybe<Scalars['String']['output']>;
+  /** Sync Cursor */
+  syncCursor?: Maybe<Scalars['String']['output']>;
+  /** Last time the record was changed */
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+/** Folder for Message Channel */
+export type MessageFolderConnection = {
+  __typename?: 'MessageFolderConnection';
+  /** Number of empty values for createdAt */
+  countEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for deletedAt */
+  countEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for id */
+  countEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for name */
+  countEmptyName?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for syncCursor */
+  countEmptySyncCursor?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for updatedAt */
+  countEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for createdAt */
+  countNotEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for deletedAt */
+  countNotEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for id */
+  countNotEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for name */
+  countNotEmptyName?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for syncCursor */
+  countNotEmptySyncCursor?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for updatedAt */
+  countNotEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for createdAt */
+  countUniqueValuesCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for deletedAt */
+  countUniqueValuesDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for id */
+  countUniqueValuesId?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for name */
+  countUniqueValuesName?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for syncCursor */
+  countUniqueValuesSyncCursor?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for updatedAt */
+  countUniqueValuesUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  edges?: Maybe<Array<MessageFolderEdge>>;
+  /** Latest date contained in the field createdAt */
+  maxCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field deletedAt */
+  maxDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field updatedAt */
+  maxUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field createdAt */
+  minCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field deletedAt */
+  minDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field updatedAt */
+  minUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  pageInfo?: Maybe<PageInfo>;
+  /** Percentage of empty values for createdAt */
+  percentageEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for deletedAt */
+  percentageEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for id */
+  percentageEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for name */
+  percentageEmptyName?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for syncCursor */
+  percentageEmptySyncCursor?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for updatedAt */
+  percentageEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for createdAt */
+  percentageNotEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for deletedAt */
+  percentageNotEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for id */
+  percentageNotEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for name */
+  percentageNotEmptyName?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for syncCursor */
+  percentageNotEmptySyncCursor?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for updatedAt */
+  percentageNotEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Total number of records in the connection */
+  totalCount?: Maybe<Scalars['Int']['output']>;
+};
+
+/** Folder for Message Channel */
+export type MessageFolderCreateInput = {
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Message Channel */
+  messageChannel?: InputMaybe<Scalars['ID']['input']>;
+  /** Message Channel */
+  messageChannelId?: InputMaybe<Scalars['ID']['input']>;
+  /** Folder name */
+  name?: InputMaybe<Scalars['String']['input']>;
+  /** Sync Cursor */
+  syncCursor?: InputMaybe<Scalars['String']['input']>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+/** Folder for Message Channel */
+export type MessageFolderEdge = {
+  __typename?: 'MessageFolderEdge';
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  node?: Maybe<MessageFolder>;
+};
+
+/** Folder for Message Channel */
+export type MessageFolderFilterInput = {
+  and?: InputMaybe<Array<InputMaybe<MessageFolderFilterInput>>>;
+  /** Creation date */
+  createdAt?: InputMaybe<DateFilter>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<DateFilter>;
+  /** Id */
+  id?: InputMaybe<UuidFilter>;
+  /** Message Channel */
+  messageChannel?: InputMaybe<UuidFilter>;
+  /** Message Channel */
+  messageChannelId?: InputMaybe<UuidFilter>;
+  /** Folder name */
+  name?: InputMaybe<StringFilter>;
+  not?: InputMaybe<MessageFolderFilterInput>;
+  or?: InputMaybe<Array<InputMaybe<MessageFolderFilterInput>>>;
+  /** Sync Cursor */
+  syncCursor?: InputMaybe<StringFilter>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<DateFilter>;
+};
+
+/** Folder for Message Channel */
+export type MessageFolderOrderByInput = {
+  /** Creation date */
+  createdAt?: InputMaybe<OrderByDirection>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<OrderByDirection>;
+  /** Id */
+  id?: InputMaybe<OrderByDirection>;
+  /** Message Channel */
+  messageChannel?: InputMaybe<OrderByDirection>;
+  /** Message Channel */
+  messageChannelId?: InputMaybe<OrderByDirection>;
+  /** Folder name */
+  name?: InputMaybe<OrderByDirection>;
+  /** Sync Cursor */
+  syncCursor?: InputMaybe<OrderByDirection>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<OrderByDirection>;
+};
+
+/** Folder for Message Channel */
+export type MessageFolderUpdateInput = {
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Message Channel */
+  messageChannel?: InputMaybe<Scalars['ID']['input']>;
+  /** Message Channel */
+  messageChannelId?: InputMaybe<Scalars['ID']['input']>;
+  /** Folder name */
+  name?: InputMaybe<Scalars['String']['input']>;
+  /** Sync Cursor */
+  syncCursor?: InputMaybe<Scalars['String']['input']>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+/** A message sent or received through a messaging channel (email, chat, etc.) */
+export type MessageOrderByInput = {
+  /** Creation date */
+  createdAt?: InputMaybe<OrderByDirection>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<OrderByDirection>;
+  /** Message id from the message header */
+  headerMessageId?: InputMaybe<OrderByDirection>;
+  /** Id */
+  id?: InputMaybe<OrderByDirection>;
+  /** Message Thread Id */
+  messageThread?: InputMaybe<OrderByDirection>;
+  /** Message Thread Id */
+  messageThreadId?: InputMaybe<OrderByDirection>;
+  /** The date the message was received */
+  receivedAt?: InputMaybe<OrderByDirection>;
+  /** Subject */
+  subject?: InputMaybe<OrderByDirection>;
+  /** Text */
+  text?: InputMaybe<OrderByDirection>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<OrderByDirection>;
+};
+
+/** Message Participants */
+export type MessageParticipant = {
+  __typename?: 'MessageParticipant';
+  /** Creation date */
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Date when the record was deleted */
+  deletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Display Name */
+  displayName?: Maybe<Scalars['String']['output']>;
+  /** Handle */
+  handle?: Maybe<Scalars['String']['output']>;
+  /** Id */
+  id?: Maybe<Scalars['UUID']['output']>;
+  /** Message */
+  message?: Maybe<Message>;
+  /** Message */
+  messageId?: Maybe<Scalars['ID']['output']>;
+  /** Person */
+  person?: Maybe<Person>;
+  /** Person */
+  personId?: Maybe<Scalars['ID']['output']>;
+  /** Role */
+  role?: Maybe<MessageParticipantRoleEnum>;
+  /** Last time the record was changed */
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Workspace member */
+  workspaceMember?: Maybe<WorkspaceMember>;
+  /** Workspace member */
+  workspaceMemberId?: Maybe<Scalars['ID']['output']>;
+};
+
+/** Message Participants */
+export type MessageParticipantConnection = {
+  __typename?: 'MessageParticipantConnection';
+  /** Number of empty values for createdAt */
+  countEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for deletedAt */
+  countEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for displayName */
+  countEmptyDisplayName?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for handle */
+  countEmptyHandle?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for id */
+  countEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for role */
+  countEmptyRole?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for updatedAt */
+  countEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for createdAt */
+  countNotEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for deletedAt */
+  countNotEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for displayName */
+  countNotEmptyDisplayName?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for handle */
+  countNotEmptyHandle?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for id */
+  countNotEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for role */
+  countNotEmptyRole?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for updatedAt */
+  countNotEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for createdAt */
+  countUniqueValuesCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for deletedAt */
+  countUniqueValuesDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for displayName */
+  countUniqueValuesDisplayName?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for handle */
+  countUniqueValuesHandle?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for id */
+  countUniqueValuesId?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for role */
+  countUniqueValuesRole?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for updatedAt */
+  countUniqueValuesUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  edges?: Maybe<Array<MessageParticipantEdge>>;
+  /** Latest date contained in the field createdAt */
+  maxCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field deletedAt */
+  maxDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field updatedAt */
+  maxUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field createdAt */
+  minCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field deletedAt */
+  minDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field updatedAt */
+  minUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  pageInfo?: Maybe<PageInfo>;
+  /** Percentage of empty values for createdAt */
+  percentageEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for deletedAt */
+  percentageEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for displayName */
+  percentageEmptyDisplayName?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for handle */
+  percentageEmptyHandle?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for id */
+  percentageEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for role */
+  percentageEmptyRole?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for updatedAt */
+  percentageEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for createdAt */
+  percentageNotEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for deletedAt */
+  percentageNotEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for displayName */
+  percentageNotEmptyDisplayName?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for handle */
+  percentageNotEmptyHandle?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for id */
+  percentageNotEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for role */
+  percentageNotEmptyRole?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for updatedAt */
+  percentageNotEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Total number of records in the connection */
+  totalCount?: Maybe<Scalars['Int']['output']>;
+};
+
+/** Message Participants */
+export type MessageParticipantCreateInput = {
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Display Name */
+  displayName?: InputMaybe<Scalars['String']['input']>;
+  /** Handle */
+  handle?: InputMaybe<Scalars['String']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Message */
+  message?: InputMaybe<Scalars['ID']['input']>;
+  /** Message */
+  messageId?: InputMaybe<Scalars['ID']['input']>;
+  /** Person */
+  person?: InputMaybe<Scalars['ID']['input']>;
+  /** Person */
+  personId?: InputMaybe<Scalars['ID']['input']>;
+  /** Role */
+  role?: InputMaybe<MessageParticipantRoleEnum>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Workspace member */
+  workspaceMember?: InputMaybe<Scalars['ID']['input']>;
+  /** Workspace member */
+  workspaceMemberId?: InputMaybe<Scalars['ID']['input']>;
+};
+
+/** Message Participants */
+export type MessageParticipantEdge = {
+  __typename?: 'MessageParticipantEdge';
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  node?: Maybe<MessageParticipant>;
+};
+
+/** Message Participants */
+export type MessageParticipantFilterInput = {
+  and?: InputMaybe<Array<InputMaybe<MessageParticipantFilterInput>>>;
+  /** Creation date */
+  createdAt?: InputMaybe<DateFilter>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<DateFilter>;
+  /** Display Name */
+  displayName?: InputMaybe<StringFilter>;
+  /** Handle */
+  handle?: InputMaybe<StringFilter>;
+  /** Id */
+  id?: InputMaybe<UuidFilter>;
+  /** Message */
+  message?: InputMaybe<UuidFilter>;
+  /** Message */
+  messageId?: InputMaybe<UuidFilter>;
+  not?: InputMaybe<MessageParticipantFilterInput>;
+  or?: InputMaybe<Array<InputMaybe<MessageParticipantFilterInput>>>;
+  /** Person */
+  person?: InputMaybe<UuidFilter>;
+  /** Person */
+  personId?: InputMaybe<UuidFilter>;
+  /** Role */
+  role?: InputMaybe<MessageParticipantRoleEnumFilter>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<DateFilter>;
+  /** Workspace member */
+  workspaceMember?: InputMaybe<UuidFilter>;
+  /** Workspace member */
+  workspaceMemberId?: InputMaybe<UuidFilter>;
+};
+
+/** Message Participants */
+export type MessageParticipantOrderByInput = {
+  /** Creation date */
+  createdAt?: InputMaybe<OrderByDirection>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<OrderByDirection>;
+  /** Display Name */
+  displayName?: InputMaybe<OrderByDirection>;
+  /** Handle */
+  handle?: InputMaybe<OrderByDirection>;
+  /** Id */
+  id?: InputMaybe<OrderByDirection>;
+  /** Message */
+  message?: InputMaybe<OrderByDirection>;
+  /** Message */
+  messageId?: InputMaybe<OrderByDirection>;
+  /** Person */
+  person?: InputMaybe<OrderByDirection>;
+  /** Person */
+  personId?: InputMaybe<OrderByDirection>;
+  /** Role */
+  role?: InputMaybe<OrderByDirection>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<OrderByDirection>;
+  /** Workspace member */
+  workspaceMember?: InputMaybe<OrderByDirection>;
+  /** Workspace member */
+  workspaceMemberId?: InputMaybe<OrderByDirection>;
+};
+
+/** Role */
+export enum MessageParticipantRoleEnum {
+  /** Bcc */
+  bcc = 'bcc',
+  /** Cc */
+  cc = 'cc',
+  /** From */
+  from = 'from',
+  /** To */
+  to = 'to'
+}
+
+export type MessageParticipantRoleEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<MessageParticipantRoleEnum>>>;
+  eq?: InputMaybe<MessageParticipantRoleEnum>;
+  in?: InputMaybe<Array<InputMaybe<MessageParticipantRoleEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<MessageParticipantRoleEnum>;
+};
+
+/** Message Participants */
+export type MessageParticipantUpdateInput = {
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Display Name */
+  displayName?: InputMaybe<Scalars['String']['input']>;
+  /** Handle */
+  handle?: InputMaybe<Scalars['String']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Message */
+  message?: InputMaybe<Scalars['ID']['input']>;
+  /** Message */
+  messageId?: InputMaybe<Scalars['ID']['input']>;
+  /** Person */
+  person?: InputMaybe<Scalars['ID']['input']>;
+  /** Person */
+  personId?: InputMaybe<Scalars['ID']['input']>;
+  /** Role */
+  role?: InputMaybe<MessageParticipantRoleEnum>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Workspace member */
+  workspaceMember?: InputMaybe<Scalars['ID']['input']>;
+  /** Workspace member */
+  workspaceMemberId?: InputMaybe<Scalars['ID']['input']>;
+};
+
+/** A group of related messages (e.g. email thread, chat thread) */
+export type MessageThread = {
+  __typename?: 'MessageThread';
+  /** Creation date */
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Date when the record was deleted */
+  deletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Id */
+  id?: Maybe<Scalars['UUID']['output']>;
+  /** Messages from the thread. */
+  messages?: Maybe<MessageConnection>;
+  /** Last time the record was changed */
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+
+/** A group of related messages (e.g. email thread, chat thread) */
+export type MessageThreadMessagesArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<MessageFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<MessageOrderByInput>>>;
+};
+
+/** A group of related messages (e.g. email thread, chat thread) */
+export type MessageThreadConnection = {
+  __typename?: 'MessageThreadConnection';
+  /** Number of empty values for createdAt */
+  countEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for deletedAt */
+  countEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for id */
+  countEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for updatedAt */
+  countEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for createdAt */
+  countNotEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for deletedAt */
+  countNotEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for id */
+  countNotEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for updatedAt */
+  countNotEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for createdAt */
+  countUniqueValuesCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for deletedAt */
+  countUniqueValuesDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for id */
+  countUniqueValuesId?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for updatedAt */
+  countUniqueValuesUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  edges?: Maybe<Array<MessageThreadEdge>>;
+  /** Latest date contained in the field createdAt */
+  maxCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field deletedAt */
+  maxDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field updatedAt */
+  maxUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field createdAt */
+  minCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field deletedAt */
+  minDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field updatedAt */
+  minUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  pageInfo?: Maybe<PageInfo>;
+  /** Percentage of empty values for createdAt */
+  percentageEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for deletedAt */
+  percentageEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for id */
+  percentageEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for updatedAt */
+  percentageEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for createdAt */
+  percentageNotEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for deletedAt */
+  percentageNotEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for id */
+  percentageNotEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for updatedAt */
+  percentageNotEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Total number of records in the connection */
+  totalCount?: Maybe<Scalars['Int']['output']>;
+};
+
+/** A group of related messages (e.g. email thread, chat thread) */
+export type MessageThreadCreateInput = {
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+/** A group of related messages (e.g. email thread, chat thread) */
+export type MessageThreadEdge = {
+  __typename?: 'MessageThreadEdge';
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  node?: Maybe<MessageThread>;
+};
+
+/** A group of related messages (e.g. email thread, chat thread) */
+export type MessageThreadFilterInput = {
+  and?: InputMaybe<Array<InputMaybe<MessageThreadFilterInput>>>;
+  /** Creation date */
+  createdAt?: InputMaybe<DateFilter>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<DateFilter>;
+  /** Id */
+  id?: InputMaybe<UuidFilter>;
+  not?: InputMaybe<MessageThreadFilterInput>;
+  or?: InputMaybe<Array<InputMaybe<MessageThreadFilterInput>>>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<DateFilter>;
+};
+
+/** A group of related messages (e.g. email thread, chat thread) */
+export type MessageThreadOrderByInput = {
+  /** Creation date */
+  createdAt?: InputMaybe<OrderByDirection>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<OrderByDirection>;
+  /** Id */
+  id?: InputMaybe<OrderByDirection>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<OrderByDirection>;
+};
+
+/** A group of related messages (e.g. email thread, chat thread) */
+export type MessageThreadUpdateInput = {
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+/** A message sent or received through a messaging channel (email, chat, etc.) */
+export type MessageUpdateInput = {
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Message id from the message header */
+  headerMessageId?: InputMaybe<Scalars['String']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Message Thread Id */
+  messageThread?: InputMaybe<Scalars['ID']['input']>;
+  /** Message Thread Id */
+  messageThreadId?: InputMaybe<Scalars['ID']['input']>;
+  /** The date the message was received */
+  receivedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Subject */
+  subject?: InputMaybe<Scalars['String']['input']>;
+  /** Text */
+  text?: InputMaybe<Scalars['String']['input']>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+export type MetricCard = {
+  __typename?: 'MetricCard';
+  currentValue: Scalars['Float']['output'];
+  formattedGrowth: Scalars['String']['output'];
+  formattedKpiAchievement: Scalars['String']['output'];
+  formattedValue: Scalars['String']['output'];
+  growthDirection: GrowthDirection;
+  growthPercentage: Scalars['Float']['output'];
+  kpiAchievementPercentage: Scalars['Float']['output'];
+  kpiTarget: Scalars['Float']['output'];
+  title: Scalars['String']['output'];
+  type: MetricType;
+  unit: Scalars['String']['output'];
+};
+
+/** Type of metric being displayed */
+export enum MetricType {
+  CONVERSION_RATE = 'CONVERSION_RATE',
+  LEAD_COUNT = 'LEAD_COUNT',
+  ORDER_COUNT = 'ORDER_COUNT',
+  REVENUE = 'REVENUE',
+  TASK_COUNT = 'TASK_COUNT'
+}
+
+export type MockLeadInput = {
+  firstName: Scalars['String']['input'];
+  interactionLevel?: InputMaybe<Scalars['String']['input']>;
+  lastName: Scalars['String']['input'];
+  leadScore?: InputMaybe<Scalars['Float']['input']>;
+  productsOfInterest?: InputMaybe<Array<Scalars['String']['input']>>;
+  region?: InputMaybe<Scalars['String']['input']>;
+  source?: InputMaybe<Scalars['String']['input']>;
+};
+
+export enum ModelProvider {
+  ANTHROPIC = 'ANTHROPIC',
+  OPENAI = 'OPENAI'
+}
+
+export type ModelValidationResponse = {
+  __typename?: 'ModelValidationResponse';
+  error?: Maybe<Scalars['String']['output']>;
+  isValid: Scalars['Boolean']['output'];
+  modelName: Scalars['String']['output'];
+  providerId: Scalars['String']['output'];
+};
+
+export type ModifyDepartmentMembershipInput = {
+  departmentId: Scalars['ID']['input'];
+  employeeId: Scalars['ID']['input'];
+};
+
+export type MultipleFilesProcessingResult = {
+  __typename?: 'MultipleFilesProcessingResult';
+  createdAt: Scalars['String']['output'];
+  duplicateFiles: Scalars['Int']['output'];
+  failedFiles: Scalars['Int']['output'];
+  knowledgeBaseId: Scalars['String']['output'];
+  results: Array<FileProcessingResult>;
+  status: Scalars['String']['output'];
+  successfulFiles: Scalars['Int']['output'];
+  totalFiles: Scalars['Int']['output'];
+};
+
+export type Mutation = {
+  __typename?: 'Mutation';
+  _createKpi: Scalars['String']['output'];
+  _createOneDepartment: DepartmentOutput;
+  _createOneLead: LeadResDto;
+  _createOneOrder: OrderResDto;
+  _createOneProduct: ProductResDto;
+  _createOneTeam: Scalars['String']['output'];
+  _createTask: Scalars['Boolean']['output'];
+  _deleteOneDepartment: Scalars['Boolean']['output'];
+  _recomputeMetadata: Scalars['Boolean']['output'];
+  _updateKpi: Scalars['Boolean']['output'];
+  _updateOneDepartment: DepartmentOutput;
+  _updateOneProduct: ProductResDto;
+  _updateOneTeam: Scalars['Boolean']['output'];
+  activateHumanAgent: Scalars['Boolean']['output'];
+  activateSystemPrompt: Scalars['String']['output'];
+  activateWorkflowVersion: Scalars['Boolean']['output'];
+  activateWorkspace: Workspace;
+  addEmployeeToDepartment: Scalars['Boolean']['output'];
+  addEmployeeToTeam: Scalars['Boolean']['output'];
+  allocateLead: Scalars['Boolean']['output'];
+  approveChecklistItem: Scalars['Boolean']['output'];
+  authorizeApp: AuthorizeApp;
+  autoFetchAndSaveModels: FetchModelsResponse;
+  bulkCreateNotifications: Array<KpiNotificationDetailDto>;
+  bulkCreateProgress: Array<KpiProgressDetailDto>;
+  bulkDeleteNotifications: Scalars['Boolean']['output'];
+  bulkDeleteProgress: Scalars['Boolean']['output'];
+  bulkResendNotifications: Scalars['Boolean']['output'];
+  bulkUpdatePromptTypeConfigs: Scalars['String']['output'];
+  bulkValidateProgress: Array<ProgressValidationResult>;
+  cancelFileProcessing: Scalars['Boolean']['output'];
+  cancelScheduledNotification: Scalars['Boolean']['output'];
+  chatWithAgent: ChatResponseType;
+  checkCustomDomainValidRecords?: Maybe<CustomDomainValidRecords>;
+  checkoutSession: BillingSessionOutput;
+  cleanupDuplicateInsights: Scalars['String']['output'];
+  cloneCustomSystemPrompt: SystemPromptResponse;
+  /** Compare chunking strategies for a file */
+  compareChunkingStrategies: Scalars['String']['output'];
+  computeStepOutputSchema: Scalars['JSON']['output'];
+  createAgent: AgentType;
+  createAiAgent?: Maybe<AiAgent>;
+  createAiAgents?: Maybe<Array<AiAgent>>;
+  createAiAlert?: Maybe<AiAlert>;
+  createAiAlerts?: Maybe<Array<AiAlert>>;
+  createAiInsight?: Maybe<AiInsight>;
+  createAiInsights?: Maybe<Array<AiInsight>>;
+  createAiInsightsConfig?: Maybe<AiInsightsConfig>;
+  createAiInsightsConfigs?: Maybe<Array<AiInsightsConfig>>;
+  createAiModel?: Maybe<AiModel>;
+  createAiModelWithValidation: CreateAiModelResponse;
+  createAiModels?: Maybe<Array<AiModel>>;
+  createAiProvider?: Maybe<AiProvider>;
+  createAiProviders?: Maybe<Array<AiProvider>>;
+  createAiSuggestion?: Maybe<AiSuggestion>;
+  createAiSuggestions?: Maybe<Array<AiSuggestion>>;
+  createApiKey?: Maybe<ApiKey>;
+  createApiKeys?: Maybe<Array<ApiKey>>;
+  createApprovedAccessDomain: ApprovedAccessDomain;
+  createAssignmentRule: LeadAssignmentRuleDto;
+  createAsyncTask?: Maybe<AsyncTask>;
+  createAsyncTasks?: Maybe<Array<AsyncTask>>;
+  createAttachment?: Maybe<Attachment>;
+  createAttachmentChunk?: Maybe<AttachmentChunk>;
+  createAttachmentChunks?: Maybe<Array<AttachmentChunk>>;
+  createAttachments?: Maybe<Array<Attachment>>;
+  createBlocklist?: Maybe<Blocklist>;
+  createBlocklists?: Maybe<Array<Blocklist>>;
+  createCalendarChannel?: Maybe<CalendarChannel>;
+  createCalendarChannelEventAssociation?: Maybe<CalendarChannelEventAssociation>;
+  createCalendarChannelEventAssociations?: Maybe<Array<CalendarChannelEventAssociation>>;
+  createCalendarChannels?: Maybe<Array<CalendarChannel>>;
+  createCalendarEvent?: Maybe<CalendarEvent>;
+  createCalendarEventParticipant?: Maybe<CalendarEventParticipant>;
+  createCalendarEventParticipants?: Maybe<Array<CalendarEventParticipant>>;
+  createCalendarEvents?: Maybe<Array<CalendarEvent>>;
+  createCategories?: Maybe<Array<Category>>;
+  createCategory?: Maybe<Category>;
+  createChunk?: Maybe<Chunk>;
+  createChunkQualityAnalytics?: Maybe<ChunkQualityAnalytics>;
+  createChunks?: Maybe<Array<Chunk>>;
+  createCompanies?: Maybe<Array<Company>>;
+  createCompany?: Maybe<Company>;
+  createConnectedAccount?: Maybe<ConnectedAccount>;
+  createConnectedAccounts?: Maybe<Array<ConnectedAccount>>;
+  createCustomSystemPrompt: SystemPromptResponse;
+  createCustomerBehaviorConfig?: Maybe<CustomerBehaviorConfig>;
+  createCustomerBehaviorConfigs?: Maybe<Array<CustomerBehaviorConfig>>;
+  createCustomerHistories?: Maybe<Array<CustomerHistory>>;
+  createCustomerHistory?: Maybe<CustomerHistory>;
+  createCustomerTierConfig?: Maybe<CustomerTierConfig>;
+  createCustomerTierConfigs?: Maybe<Array<CustomerTierConfig>>;
+  createDatabaseConfigVariable: Scalars['Boolean']['output'];
+  createDefaultSystemPrompts: Scalars['String']['output'];
+  createDepartment?: Maybe<Department>;
+  createDepartments?: Maybe<Array<Department>>;
+  createDraftFromWorkflowVersion: WorkflowVersion;
+  createEmbedding?: Maybe<Embedding>;
+  createEmbeddings?: Maybe<Array<Embedding>>;
+  createEmployee?: Maybe<Employee>;
+  createEmployeeRecord: EmployeeOutput;
+  createEmployeeWithAccount: EmployeeAuthInfoOutput;
+  createEmployeeWithAuth: EmployeeAuthResult;
+  createEmployees?: Maybe<Array<Employee>>;
+  createFavorite?: Maybe<Favorite>;
+  createFavoriteFolder?: Maybe<FavoriteFolder>;
+  createFavoriteFolders?: Maybe<Array<FavoriteFolder>>;
+  createFavorites?: Maybe<Array<Favorite>>;
+  createKnowledgeBase?: Maybe<KnowledgeBase>;
+  createKnowledgeBaseAttachment?: Maybe<KnowledgeBaseAttachment>;
+  createKnowledgeBaseAttachments?: Maybe<Array<KnowledgeBaseAttachment>>;
+  createKnowledgeBases?: Maybe<Array<KnowledgeBase>>;
+  createKpi?: Maybe<Kpi>;
+  createKpiEvaluation?: Maybe<KpiEvaluation>;
+  createKpiEvaluations?: Maybe<Array<KpiEvaluation>>;
+  createKpiHistories?: Maybe<Array<KpiHistory>>;
+  createKpiHistory?: Maybe<KpiHistory>;
+  createKpiNotification?: Maybe<KpiNotification>;
+  createKpiNotifications?: Maybe<Array<KpiNotification>>;
+  createKpiProgress?: Maybe<KpiProgress>;
+  createKpiProgressCustom: KpiProgressDetailDto;
+  createKpiProgresses?: Maybe<Array<KpiProgress>>;
+  createKpis?: Maybe<Array<Kpi>>;
+  createLabel?: Maybe<Label>;
+  createLabels?: Maybe<Array<Label>>;
+  createLead?: Maybe<Lead>;
+  createLeadAssignmentHistories?: Maybe<Array<LeadAssignmentHistory>>;
+  createLeadAssignmentHistory?: Maybe<LeadAssignmentHistory>;
+  createLeadAssignmentRule?: Maybe<LeadAssignmentRule>;
+  createLeadAssignmentRules?: Maybe<Array<LeadAssignmentRule>>;
+  createLeads?: Maybe<Array<Lead>>;
+  createMessage?: Maybe<Message>;
+  createMessageChannel?: Maybe<MessageChannel>;
+  createMessageChannelMessageAssociation?: Maybe<MessageChannelMessageAssociation>;
+  createMessageChannelMessageAssociations?: Maybe<Array<MessageChannelMessageAssociation>>;
+  createMessageChannels?: Maybe<Array<MessageChannel>>;
+  createMessageFolder?: Maybe<MessageFolder>;
+  createMessageFolders?: Maybe<Array<MessageFolder>>;
+  createMessageParticipant?: Maybe<MessageParticipant>;
+  createMessageParticipants?: Maybe<Array<MessageParticipant>>;
+  createMessageThread?: Maybe<MessageThread>;
+  createMessageThreads?: Maybe<Array<MessageThread>>;
+  createMessages?: Maybe<Array<Message>>;
+  createNote?: Maybe<Note>;
+  createNoteTarget?: Maybe<NoteTarget>;
+  createNoteTargets?: Maybe<Array<NoteTarget>>;
+  createNotes?: Maybe<Array<Note>>;
+  createNotificationCustom: KpiNotificationDetailDto;
+  createOIDCIdentityProvider: SetupSsoOutput;
+  createObjectEvent: Analytics;
+  createOneAgent: Agent;
+  createOneAppToken: AppToken;
+  createOneField: Field;
+  createOneObject: Object;
+  createOnePackage: Scalars['String']['output'];
+  createOneRole: Role;
+  createOneServerlessFunction: ServerlessFunction;
+  createOneTag: Scalars['String']['output'];
+  createOpportunities?: Maybe<Array<Opportunity>>;
+  createOpportunity?: Maybe<Opportunity>;
+  createOrder?: Maybe<Order>;
+  createOrderHistories?: Maybe<Array<OrderHistory>>;
+  createOrderHistory?: Maybe<OrderHistory>;
+  createOrders?: Maybe<Array<Order>>;
+  createPackage?: Maybe<Package>;
+  createPackages?: Maybe<Array<Package>>;
+  createPeople?: Maybe<Array<Person>>;
+  createPerson?: Maybe<Person>;
+  createPet?: Maybe<Pet>;
+  createPets?: Maybe<Array<Pet>>;
+  createProcess?: Maybe<Process>;
+  createProcesses?: Maybe<Array<Process>>;
+  createProduct?: Maybe<Product>;
+  createProductCategories?: Maybe<Array<ProductCategory>>;
+  createProductCategory?: Maybe<ProductCategory>;
+  createProductLead?: Maybe<ProductLead>;
+  createProductLeads?: Maybe<Array<ProductLead>>;
+  createProductOrder?: Maybe<ProductOrder>;
+  createProductOrders?: Maybe<Array<ProductOrder>>;
+  createProductPackage?: Maybe<ProductPackage>;
+  createProductPackages?: Maybe<Array<ProductPackage>>;
+  createProducts?: Maybe<Array<Product>>;
+  createProvince?: Maybe<Province>;
+  createProvinces?: Maybe<Array<Province>>;
+  createRagMessage?: Maybe<RagMessage>;
+  createRagMessages?: Maybe<Array<RagMessage>>;
+  createRagSession?: Maybe<RagSession>;
+  createRagSessions?: Maybe<Array<RagSession>>;
+  createRocket?: Maybe<Rocket>;
+  createRockets?: Maybe<Array<Rocket>>;
+  createSAMLIdentityProvider: SetupSsoOutput;
+  createSimpleSystemPrompt: Scalars['String']['output'];
+  createSurveyResult?: Maybe<SurveyResult>;
+  createSurveyResults?: Maybe<Array<SurveyResult>>;
+  createSystemPrompt?: Maybe<SystemPrompt>;
+  createSystemPrompts?: Maybe<Array<SystemPrompt>>;
+  createTag?: Maybe<Tag>;
+  createTagLead?: Maybe<TagLead>;
+  createTagLeads?: Maybe<Array<TagLead>>;
+  createTags?: Maybe<Array<Tag>>;
+  createTask?: Maybe<Task>;
+  createTaskLabel?: Maybe<TaskLabel>;
+  createTaskLabels?: Maybe<Array<TaskLabel>>;
+  createTaskTarget?: Maybe<TaskTarget>;
+  createTaskTargets?: Maybe<Array<TaskTarget>>;
+  createTasks?: Maybe<Array<Task>>;
+  createTeam?: Maybe<Team>;
+  createTeams?: Maybe<Array<Team>>;
+  createTimelineActivities?: Maybe<Array<TimelineActivity>>;
+  createTimelineActivity?: Maybe<TimelineActivity>;
+  createUnstructuredChunks?: Maybe<UnstructuredChunks>;
+  createVariant?: Maybe<Variant>;
+  createVariants?: Maybe<Array<Variant>>;
+  createView?: Maybe<View>;
+  createViewField?: Maybe<ViewField>;
+  createViewFields?: Maybe<Array<ViewField>>;
+  createViewFilter?: Maybe<ViewFilter>;
+  createViewFilterGroup?: Maybe<ViewFilterGroup>;
+  createViewFilterGroups?: Maybe<Array<ViewFilterGroup>>;
+  createViewFilters?: Maybe<Array<ViewFilter>>;
+  createViewGroup?: Maybe<ViewGroup>;
+  createViewGroups?: Maybe<Array<ViewGroup>>;
+  createViewSort?: Maybe<ViewSort>;
+  createViewSorts?: Maybe<Array<ViewSort>>;
+  createViews?: Maybe<Array<View>>;
+  createWorkflow?: Maybe<Workflow>;
+  createWorkflowAutomatedTrigger?: Maybe<WorkflowAutomatedTrigger>;
+  cr

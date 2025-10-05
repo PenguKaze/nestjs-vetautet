@@ -1,0 +1,3448 @@
+ding model used (e.g., text-embedding-3-small, text-embedding-004) */
+  model?: InputMaybe<Scalars['String']['input']>;
+  /** AI provider (e.g., openai, gemini, anthropic) */
+  provider?: InputMaybe<Scalars['String']['input']>;
+  /** Number of tokens used to generate this embedding */
+  tokensUsed?: InputMaybe<Scalars['Float']['input']>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+/** Employee management */
+export type Employee = {
+  __typename?: 'Employee';
+  /** Creation date */
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Date when the record was deleted */
+  deletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Department this employee belongs to */
+  department?: Maybe<Department>;
+  /** Department this employee belongs to */
+  departmentId?: Maybe<Scalars['ID']['output']>;
+  /** Department manager */
+  departmentManager?: Maybe<Department>;
+  /** Department manager */
+  departmentManagerId?: Maybe<Scalars['ID']['output']>;
+  /** Employee email address */
+  email?: Maybe<Scalars['String']['output']>;
+  /** Unique employee identifier */
+  employeeCode?: Maybe<Scalars['String']['output']>;
+  /** Tasks assigned to the workspace member */
+  employeeTasks?: Maybe<TaskConnection>;
+  /** Type of employment */
+  employmentType?: Maybe<EmployeeEmploymentTypeEnum>;
+  /** Employee's first name */
+  firstName?: Maybe<Scalars['String']['output']>;
+  /** Date when employee was hired */
+  hireDate?: Maybe<Scalars['DateTime']['output']>;
+  /** Id */
+  id?: Maybe<Scalars['UUID']['output']>;
+  /** Employee job title */
+  jobTitle?: Maybe<Scalars['String']['output']>;
+  /** Employee's last name */
+  lastName?: Maybe<Scalars['String']['output']>;
+  /** Employee level/seniority */
+  level?: Maybe<EmployeeLevelEnum>;
+  /** Additional notes about employee */
+  notes?: Maybe<Scalars['String']['output']>;
+  /** Official date related to the employee (e.g., last work day, review date) */
+  officialDate?: Maybe<Scalars['DateTime']['output']>;
+  /** Orders assigned to the workspace member */
+  orders?: Maybe<OrderConnection>;
+  /** Employee performance rating */
+  performance?: Maybe<Scalars['Float']['output']>;
+  /** Employee phone number */
+  phone?: Maybe<Scalars['String']['output']>;
+  /** Employee position in organization */
+  position?: Maybe<EmployeePositionEnum>;
+  /** Reference to Twenty CRM role for permissions */
+  roleId?: Maybe<Scalars['String']['output']>;
+  /** Employee salary */
+  salary?: Maybe<Scalars['Float']['output']>;
+  /** Employee status */
+  status?: Maybe<EmployeeStatusEnum>;
+  /** Team this employee belongs to */
+  team?: Maybe<Team>;
+  /** Team this employee belongs to */
+  teamId?: Maybe<Scalars['ID']['output']>;
+  /** Team this employee leads as leader */
+  teamLeader?: Maybe<Team>;
+  /** Team this employee leads as leader */
+  teamLeaderId?: Maybe<Scalars['ID']['output']>;
+  /** Date when employee was terminated */
+  terminationDate?: Maybe<Scalars['DateTime']['output']>;
+  /** Last time the record was changed */
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Employee work role/department */
+  workRole?: Maybe<EmployeeWorkRoleEnum>;
+  /** Associated workspace member for authentication */
+  workspaceMember?: Maybe<WorkspaceMember>;
+  /** Associated workspace member for authentication */
+  workspaceMemberId?: Maybe<Scalars['ID']['output']>;
+};
+
+
+/** Employee management */
+export type EmployeeEmployeeTasksArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<TaskFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<TaskOrderByInput>>>;
+};
+
+
+/** Employee management */
+export type EmployeeOrdersArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<OrderFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<OrderOrderByInput>>>;
+};
+
+export type EmployeeAuthInfoOutput = {
+  __typename?: 'EmployeeAuthInfoOutput';
+  employee: EmployeeOutput;
+  user?: Maybe<UserDto>;
+  workspaceMember?: Maybe<WorkspaceMemberDto>;
+};
+
+export type EmployeeAuthResult = {
+  __typename?: 'EmployeeAuthResult';
+  employee: Scalars['String']['output'];
+  hasAccess: Scalars['Boolean']['output'];
+  loginToken?: Maybe<Scalars['String']['output']>;
+  message?: Maybe<Scalars['String']['output']>;
+  user?: Maybe<User>;
+  workspace?: Maybe<Scalars['String']['output']>;
+  workspaceMember?: Maybe<Scalars['String']['output']>;
+};
+
+/** Employee management */
+export type EmployeeConnection = {
+  __typename?: 'EmployeeConnection';
+  /** Average amount contained in the field performance */
+  avgPerformance?: Maybe<Scalars['Float']['output']>;
+  /** Average amount contained in the field salary */
+  avgSalary?: Maybe<Scalars['Float']['output']>;
+  /** Number of empty values for createdAt */
+  countEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for deletedAt */
+  countEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for email */
+  countEmptyEmail?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for employeeCode */
+  countEmptyEmployeeCode?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for employmentType */
+  countEmptyEmploymentType?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for firstName */
+  countEmptyFirstName?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for hireDate */
+  countEmptyHireDate?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for id */
+  countEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for jobTitle */
+  countEmptyJobTitle?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for lastName */
+  countEmptyLastName?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for level */
+  countEmptyLevel?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for notes */
+  countEmptyNotes?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for officialDate */
+  countEmptyOfficialDate?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for performance */
+  countEmptyPerformance?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for phone */
+  countEmptyPhone?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for position */
+  countEmptyPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for roleId */
+  countEmptyRoleId?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for salary */
+  countEmptySalary?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for status */
+  countEmptyStatus?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for terminationDate */
+  countEmptyTerminationDate?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for updatedAt */
+  countEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for workRole */
+  countEmptyWorkRole?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for createdAt */
+  countNotEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for deletedAt */
+  countNotEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for email */
+  countNotEmptyEmail?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for employeeCode */
+  countNotEmptyEmployeeCode?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for employmentType */
+  countNotEmptyEmploymentType?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for firstName */
+  countNotEmptyFirstName?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for hireDate */
+  countNotEmptyHireDate?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for id */
+  countNotEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for jobTitle */
+  countNotEmptyJobTitle?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for lastName */
+  countNotEmptyLastName?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for level */
+  countNotEmptyLevel?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for notes */
+  countNotEmptyNotes?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for officialDate */
+  countNotEmptyOfficialDate?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for performance */
+  countNotEmptyPerformance?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for phone */
+  countNotEmptyPhone?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for position */
+  countNotEmptyPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for roleId */
+  countNotEmptyRoleId?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for salary */
+  countNotEmptySalary?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for status */
+  countNotEmptyStatus?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for terminationDate */
+  countNotEmptyTerminationDate?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for updatedAt */
+  countNotEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for workRole */
+  countNotEmptyWorkRole?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for createdAt */
+  countUniqueValuesCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for deletedAt */
+  countUniqueValuesDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for email */
+  countUniqueValuesEmail?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for employeeCode */
+  countUniqueValuesEmployeeCode?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for employmentType */
+  countUniqueValuesEmploymentType?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for firstName */
+  countUniqueValuesFirstName?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for hireDate */
+  countUniqueValuesHireDate?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for id */
+  countUniqueValuesId?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for jobTitle */
+  countUniqueValuesJobTitle?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for lastName */
+  countUniqueValuesLastName?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for level */
+  countUniqueValuesLevel?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for notes */
+  countUniqueValuesNotes?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for officialDate */
+  countUniqueValuesOfficialDate?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for performance */
+  countUniqueValuesPerformance?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for phone */
+  countUniqueValuesPhone?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for position */
+  countUniqueValuesPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for roleId */
+  countUniqueValuesRoleId?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for salary */
+  countUniqueValuesSalary?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for status */
+  countUniqueValuesStatus?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for terminationDate */
+  countUniqueValuesTerminationDate?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for updatedAt */
+  countUniqueValuesUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for workRole */
+  countUniqueValuesWorkRole?: Maybe<Scalars['Int']['output']>;
+  edges?: Maybe<Array<EmployeeEdge>>;
+  /** Latest date contained in the field createdAt */
+  maxCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field deletedAt */
+  maxDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field hireDate */
+  maxHireDate?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field officialDate */
+  maxOfficialDate?: Maybe<Scalars['DateTime']['output']>;
+  /** Maximum amount contained in the field performance */
+  maxPerformance?: Maybe<Scalars['Float']['output']>;
+  /** Maximum amount contained in the field salary */
+  maxSalary?: Maybe<Scalars['Float']['output']>;
+  /** Latest date contained in the field terminationDate */
+  maxTerminationDate?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field updatedAt */
+  maxUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field createdAt */
+  minCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field deletedAt */
+  minDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field hireDate */
+  minHireDate?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field officialDate */
+  minOfficialDate?: Maybe<Scalars['DateTime']['output']>;
+  /** Minimum amount contained in the field performance */
+  minPerformance?: Maybe<Scalars['Float']['output']>;
+  /** Minimum amount contained in the field salary */
+  minSalary?: Maybe<Scalars['Float']['output']>;
+  /** Earliest date contained in the field terminationDate */
+  minTerminationDate?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field updatedAt */
+  minUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  pageInfo?: Maybe<PageInfo>;
+  /** Percentage of empty values for createdAt */
+  percentageEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for deletedAt */
+  percentageEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for email */
+  percentageEmptyEmail?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for employeeCode */
+  percentageEmptyEmployeeCode?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for employmentType */
+  percentageEmptyEmploymentType?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for firstName */
+  percentageEmptyFirstName?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for hireDate */
+  percentageEmptyHireDate?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for id */
+  percentageEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for jobTitle */
+  percentageEmptyJobTitle?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for lastName */
+  percentageEmptyLastName?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for level */
+  percentageEmptyLevel?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for notes */
+  percentageEmptyNotes?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for officialDate */
+  percentageEmptyOfficialDate?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for performance */
+  percentageEmptyPerformance?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for phone */
+  percentageEmptyPhone?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for position */
+  percentageEmptyPosition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for roleId */
+  percentageEmptyRoleId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for salary */
+  percentageEmptySalary?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for status */
+  percentageEmptyStatus?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for terminationDate */
+  percentageEmptyTerminationDate?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for updatedAt */
+  percentageEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for workRole */
+  percentageEmptyWorkRole?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for createdAt */
+  percentageNotEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for deletedAt */
+  percentageNotEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for email */
+  percentageNotEmptyEmail?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for employeeCode */
+  percentageNotEmptyEmployeeCode?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for employmentType */
+  percentageNotEmptyEmploymentType?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for firstName */
+  percentageNotEmptyFirstName?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for hireDate */
+  percentageNotEmptyHireDate?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for id */
+  percentageNotEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for jobTitle */
+  percentageNotEmptyJobTitle?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for lastName */
+  percentageNotEmptyLastName?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for level */
+  percentageNotEmptyLevel?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for notes */
+  percentageNotEmptyNotes?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for officialDate */
+  percentageNotEmptyOfficialDate?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for performance */
+  percentageNotEmptyPerformance?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for phone */
+  percentageNotEmptyPhone?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for position */
+  percentageNotEmptyPosition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for roleId */
+  percentageNotEmptyRoleId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for salary */
+  percentageNotEmptySalary?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for status */
+  percentageNotEmptyStatus?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for terminationDate */
+  percentageNotEmptyTerminationDate?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for updatedAt */
+  percentageNotEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for workRole */
+  percentageNotEmptyWorkRole?: Maybe<Scalars['Float']['output']>;
+  /** Sum of amounts contained in the field performance */
+  sumPerformance?: Maybe<Scalars['Float']['output']>;
+  /** Sum of amounts contained in the field salary */
+  sumSalary?: Maybe<Scalars['Float']['output']>;
+  /** Total number of records in the connection */
+  totalCount?: Maybe<Scalars['Int']['output']>;
+};
+
+/** Employee management */
+export type EmployeeCreateInput = {
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Department this employee belongs to */
+  department?: InputMaybe<Scalars['ID']['input']>;
+  /** Department this employee belongs to */
+  departmentId?: InputMaybe<Scalars['ID']['input']>;
+  /** Department manager */
+  departmentManager?: InputMaybe<Scalars['ID']['input']>;
+  /** Department manager */
+  departmentManagerId?: InputMaybe<Scalars['ID']['input']>;
+  /** Employee email address */
+  email?: InputMaybe<Scalars['String']['input']>;
+  /** Unique employee identifier */
+  employeeCode?: InputMaybe<Scalars['String']['input']>;
+  /** Type of employment */
+  employmentType?: InputMaybe<EmployeeEmploymentTypeEnum>;
+  /** Employee's first name */
+  firstName?: InputMaybe<Scalars['String']['input']>;
+  /** Date when employee was hired */
+  hireDate?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Employee job title */
+  jobTitle?: InputMaybe<Scalars['String']['input']>;
+  /** Employee's last name */
+  lastName?: InputMaybe<Scalars['String']['input']>;
+  /** Employee level/seniority */
+  level?: InputMaybe<EmployeeLevelEnum>;
+  /** Additional notes about employee */
+  notes?: InputMaybe<Scalars['String']['input']>;
+  /** Official date related to the employee (e.g., last work day, review date) */
+  officialDate?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Employee performance rating */
+  performance?: InputMaybe<Scalars['Float']['input']>;
+  /** Employee phone number */
+  phone?: InputMaybe<Scalars['String']['input']>;
+  /** Employee position in organization */
+  position?: InputMaybe<EmployeePositionEnum>;
+  /** Reference to Twenty CRM role for permissions */
+  roleId?: InputMaybe<Scalars['String']['input']>;
+  /** Employee salary */
+  salary?: InputMaybe<Scalars['Float']['input']>;
+  /** Employee status */
+  status?: InputMaybe<EmployeeStatusEnum>;
+  /** Team this employee belongs to */
+  team?: InputMaybe<Scalars['ID']['input']>;
+  /** Team this employee belongs to */
+  teamId?: InputMaybe<Scalars['ID']['input']>;
+  /** Team this employee leads as leader */
+  teamLeader?: InputMaybe<Scalars['ID']['input']>;
+  /** Team this employee leads as leader */
+  teamLeaderId?: InputMaybe<Scalars['ID']['input']>;
+  /** Date when employee was terminated */
+  terminationDate?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Employee work role/department */
+  workRole?: InputMaybe<EmployeeWorkRoleEnum>;
+  /** Associated workspace member for authentication */
+  workspaceMember?: InputMaybe<Scalars['ID']['input']>;
+  /** Associated workspace member for authentication */
+  workspaceMemberId?: InputMaybe<Scalars['ID']['input']>;
+};
+
+export type EmployeeCursorConnection = {
+  __typename?: 'EmployeeCursorConnection';
+  edges: Array<EmployeeCursorEdge>;
+  pageInfo: EmployeeCursorPageInfo;
+  totalCount: Scalars['Int']['output'];
+};
+
+export type EmployeeCursorEdge = {
+  __typename?: 'EmployeeCursorEdge';
+  cursor: Scalars['String']['output'];
+  node: EmployeeOutput;
+};
+
+export type EmployeeCursorFilterInput = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  departmentId?: InputMaybe<Scalars['String']['input']>;
+  employmentType?: InputMaybe<Scalars['String']['input']>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  status?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type EmployeeCursorOrderByInput = {
+  direction?: InputMaybe<Scalars['String']['input']>;
+  field?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type EmployeeCursorPageInfo = {
+  __typename?: 'EmployeeCursorPageInfo';
+  endCursor?: Maybe<Scalars['String']['output']>;
+  hasNextPage: Scalars['Boolean']['output'];
+  hasPreviousPage: Scalars['Boolean']['output'];
+  startCursor?: Maybe<Scalars['String']['output']>;
+};
+
+/** Employee management */
+export type EmployeeEdge = {
+  __typename?: 'EmployeeEdge';
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  node?: Maybe<Employee>;
+};
+
+/** Type of employment */
+export enum EmployeeEmploymentTypeEnum {
+  /** Consultant */
+  CONSULTANT = 'CONSULTANT',
+  /** Contract */
+  CONTRACT = 'CONTRACT',
+  /** Freelance */
+  FREELANCE = 'FREELANCE',
+  /** Full Time */
+  FULL_TIME = 'FULL_TIME',
+  /** Intern */
+  INTERN = 'INTERN',
+  /** Part Time */
+  PART_TIME = 'PART_TIME'
+}
+
+export type EmployeeEmploymentTypeEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<EmployeeEmploymentTypeEnum>>>;
+  eq?: InputMaybe<EmployeeEmploymentTypeEnum>;
+  in?: InputMaybe<Array<InputMaybe<EmployeeEmploymentTypeEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<EmployeeEmploymentTypeEnum>;
+};
+
+/** Employee management */
+export type EmployeeFilterInput = {
+  and?: InputMaybe<Array<InputMaybe<EmployeeFilterInput>>>;
+  /** Creation date */
+  createdAt?: InputMaybe<DateFilter>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<DateFilter>;
+  /** Department this employee belongs to */
+  department?: InputMaybe<UuidFilter>;
+  /** Department this employee belongs to */
+  departmentId?: InputMaybe<UuidFilter>;
+  /** Department manager */
+  departmentManager?: InputMaybe<UuidFilter>;
+  /** Department manager */
+  departmentManagerId?: InputMaybe<UuidFilter>;
+  /** Employee email address */
+  email?: InputMaybe<StringFilter>;
+  /** Unique employee identifier */
+  employeeCode?: InputMaybe<StringFilter>;
+  /** Type of employment */
+  employmentType?: InputMaybe<EmployeeEmploymentTypeEnumFilter>;
+  /** Employee's first name */
+  firstName?: InputMaybe<StringFilter>;
+  /** Date when employee was hired */
+  hireDate?: InputMaybe<DateFilter>;
+  /** Id */
+  id?: InputMaybe<UuidFilter>;
+  /** Employee job title */
+  jobTitle?: InputMaybe<StringFilter>;
+  /** Employee's last name */
+  lastName?: InputMaybe<StringFilter>;
+  /** Employee level/seniority */
+  level?: InputMaybe<EmployeeLevelEnumFilter>;
+  not?: InputMaybe<EmployeeFilterInput>;
+  /** Additional notes about employee */
+  notes?: InputMaybe<StringFilter>;
+  /** Official date related to the employee (e.g., last work day, review date) */
+  officialDate?: InputMaybe<DateFilter>;
+  or?: InputMaybe<Array<InputMaybe<EmployeeFilterInput>>>;
+  /** Employee performance rating */
+  performance?: InputMaybe<FloatFilter>;
+  /** Employee phone number */
+  phone?: InputMaybe<StringFilter>;
+  /** Employee position in organization */
+  position?: InputMaybe<EmployeePositionEnumFilter>;
+  /** Reference to Twenty CRM role for permissions */
+  roleId?: InputMaybe<StringFilter>;
+  /** Employee salary */
+  salary?: InputMaybe<FloatFilter>;
+  /** Employee status */
+  status?: InputMaybe<EmployeeStatusEnumFilter>;
+  /** Team this employee belongs to */
+  team?: InputMaybe<UuidFilter>;
+  /** Team this employee belongs to */
+  teamId?: InputMaybe<UuidFilter>;
+  /** Team this employee leads as leader */
+  teamLeader?: InputMaybe<UuidFilter>;
+  /** Team this employee leads as leader */
+  teamLeaderId?: InputMaybe<UuidFilter>;
+  /** Date when employee was terminated */
+  terminationDate?: InputMaybe<DateFilter>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<DateFilter>;
+  /** Employee work role/department */
+  workRole?: InputMaybe<EmployeeWorkRoleEnumFilter>;
+  /** Associated workspace member for authentication */
+  workspaceMember?: InputMaybe<UuidFilter>;
+  /** Associated workspace member for authentication */
+  workspaceMemberId?: InputMaybe<UuidFilter>;
+};
+
+export type EmployeeFilters = {
+  departmentId?: InputMaybe<Scalars['String']['input']>;
+  employmentType?: InputMaybe<Scalars['String']['input']>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  status?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** Employee level/seniority */
+export enum EmployeeLevelEnum {
+  /** CEO */
+  CEO = 'CEO',
+  /** Thực tập */
+  INTERN = 'INTERN',
+  /** Junior */
+  JUNIOR = 'JUNIOR',
+  /** Lead */
+  LEAD = 'LEAD',
+  /** Manager */
+  MANAGER = 'MANAGER',
+  /** Senior */
+  SENIOR = 'SENIOR'
+}
+
+export type EmployeeLevelEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<EmployeeLevelEnum>>>;
+  eq?: InputMaybe<EmployeeLevelEnum>;
+  in?: InputMaybe<Array<InputMaybe<EmployeeLevelEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<EmployeeLevelEnum>;
+};
+
+/** Employee management */
+export type EmployeeOrderByInput = {
+  /** Creation date */
+  createdAt?: InputMaybe<OrderByDirection>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<OrderByDirection>;
+  /** Department this employee belongs to */
+  department?: InputMaybe<OrderByDirection>;
+  /** Department this employee belongs to */
+  departmentId?: InputMaybe<OrderByDirection>;
+  /** Department manager */
+  departmentManager?: InputMaybe<OrderByDirection>;
+  /** Department manager */
+  departmentManagerId?: InputMaybe<OrderByDirection>;
+  /** Employee email address */
+  email?: InputMaybe<OrderByDirection>;
+  /** Unique employee identifier */
+  employeeCode?: InputMaybe<OrderByDirection>;
+  /** Type of employment */
+  employmentType?: InputMaybe<OrderByDirection>;
+  /** Employee's first name */
+  firstName?: InputMaybe<OrderByDirection>;
+  /** Date when employee was hired */
+  hireDate?: InputMaybe<OrderByDirection>;
+  /** Id */
+  id?: InputMaybe<OrderByDirection>;
+  /** Employee job title */
+  jobTitle?: InputMaybe<OrderByDirection>;
+  /** Employee's last name */
+  lastName?: InputMaybe<OrderByDirection>;
+  /** Employee level/seniority */
+  level?: InputMaybe<OrderByDirection>;
+  /** Additional notes about employee */
+  notes?: InputMaybe<OrderByDirection>;
+  /** Official date related to the employee (e.g., last work day, review date) */
+  officialDate?: InputMaybe<OrderByDirection>;
+  /** Employee performance rating */
+  performance?: InputMaybe<OrderByDirection>;
+  /** Employee phone number */
+  phone?: InputMaybe<OrderByDirection>;
+  /** Employee position in organization */
+  position?: InputMaybe<OrderByDirection>;
+  /** Reference to Twenty CRM role for permissions */
+  roleId?: InputMaybe<OrderByDirection>;
+  /** Employee salary */
+  salary?: InputMaybe<OrderByDirection>;
+  /** Employee status */
+  status?: InputMaybe<OrderByDirection>;
+  /** Team this employee belongs to */
+  team?: InputMaybe<OrderByDirection>;
+  /** Team this employee belongs to */
+  teamId?: InputMaybe<OrderByDirection>;
+  /** Team this employee leads as leader */
+  teamLeader?: InputMaybe<OrderByDirection>;
+  /** Team this employee leads as leader */
+  teamLeaderId?: InputMaybe<OrderByDirection>;
+  /** Date when employee was terminated */
+  terminationDate?: InputMaybe<OrderByDirection>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<OrderByDirection>;
+  /** Employee work role/department */
+  workRole?: InputMaybe<OrderByDirection>;
+  /** Associated workspace member for authentication */
+  workspaceMember?: InputMaybe<OrderByDirection>;
+  /** Associated workspace member for authentication */
+  workspaceMemberId?: InputMaybe<OrderByDirection>;
+};
+
+export type EmployeeOutput = {
+  __typename?: 'EmployeeOutput';
+  createdAt: Scalars['String']['output'];
+  department?: Maybe<DepartmentOutput>;
+  email: Scalars['String']['output'];
+  employeeCode: Scalars['String']['output'];
+  employmentType: Scalars['String']['output'];
+  firstName?: Maybe<Scalars['String']['output']>;
+  hireDate?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  jobTitle?: Maybe<Scalars['String']['output']>;
+  lastName?: Maybe<Scalars['String']['output']>;
+  level?: Maybe<EmployeeLevelEnum>;
+  notes?: Maybe<Scalars['String']['output']>;
+  officialDate?: Maybe<Scalars['String']['output']>;
+  performance?: Maybe<Scalars['Float']['output']>;
+  phone?: Maybe<Scalars['String']['output']>;
+  position?: Maybe<EmployeePositionEnum>;
+  roleId?: Maybe<Scalars['String']['output']>;
+  salary?: Maybe<Scalars['Float']['output']>;
+  status: Scalars['String']['output'];
+  terminationDate?: Maybe<Scalars['String']['output']>;
+  updatedAt: Scalars['String']['output'];
+  workspaceMemberId?: Maybe<Scalars['String']['output']>;
+};
+
+/** Employee position in organization */
+export enum EmployeePositionEnum {
+  /** CEO */
+  CEO = 'CEO',
+  /** CFO */
+  CFO = 'CFO',
+  /** Chủ tịch */
+  CHAIRMAN = 'CHAIRMAN',
+  /** COO */
+  COO = 'COO',
+  /** CTO */
+  CTO = 'CTO',
+  /** Phó giám đốc */
+  DEPUTY_DIRECTOR = 'DEPUTY_DIRECTOR',
+  /** Phó phòng */
+  DEPUTY_MANAGER = 'DEPUTY_MANAGER',
+  /** Giám đốc */
+  DIRECTOR = 'DIRECTOR',
+  /** Tổng giám đốc */
+  GENERAL_DIRECTOR = 'GENERAL_DIRECTOR',
+  /** Nhóm trưởng */
+  LEADER = 'LEADER',
+  /** Trưởng phòng */
+  MANAGER = 'MANAGER',
+  /** Trưởng phòng cấp cao */
+  SENIOR_MANAGER = 'SENIOR_MANAGER',
+  /** Nhân viên */
+  STAFF = 'STAFF',
+  /** Giám sát */
+  SUPERVISOR = 'SUPERVISOR',
+  /** Phó chủ tịch */
+  VICE_CHAIRMAN = 'VICE_CHAIRMAN'
+}
+
+export type EmployeePositionEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<EmployeePositionEnum>>>;
+  eq?: InputMaybe<EmployeePositionEnum>;
+  in?: InputMaybe<Array<InputMaybe<EmployeePositionEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<EmployeePositionEnum>;
+};
+
+/** Employee status */
+export enum EmployeeStatusEnum {
+  /** Active */
+  ACTIVE = 'ACTIVE',
+  /** Inactive */
+  INACTIVE = 'INACTIVE',
+  /** On Leave */
+  ON_LEAVE = 'ON_LEAVE',
+  /** Terminated */
+  TERMINATED = 'TERMINATED'
+}
+
+export type EmployeeStatusEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<EmployeeStatusEnum>>>;
+  eq?: InputMaybe<EmployeeStatusEnum>;
+  in?: InputMaybe<Array<InputMaybe<EmployeeStatusEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<EmployeeStatusEnum>;
+};
+
+/** Employee management */
+export type EmployeeUpdateInput = {
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Department this employee belongs to */
+  department?: InputMaybe<Scalars['ID']['input']>;
+  /** Department this employee belongs to */
+  departmentId?: InputMaybe<Scalars['ID']['input']>;
+  /** Department manager */
+  departmentManager?: InputMaybe<Scalars['ID']['input']>;
+  /** Department manager */
+  departmentManagerId?: InputMaybe<Scalars['ID']['input']>;
+  /** Employee email address */
+  email?: InputMaybe<Scalars['String']['input']>;
+  /** Unique employee identifier */
+  employeeCode?: InputMaybe<Scalars['String']['input']>;
+  /** Type of employment */
+  employmentType?: InputMaybe<EmployeeEmploymentTypeEnum>;
+  /** Employee's first name */
+  firstName?: InputMaybe<Scalars['String']['input']>;
+  /** Date when employee was hired */
+  hireDate?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Employee job title */
+  jobTitle?: InputMaybe<Scalars['String']['input']>;
+  /** Employee's last name */
+  lastName?: InputMaybe<Scalars['String']['input']>;
+  /** Employee level/seniority */
+  level?: InputMaybe<EmployeeLevelEnum>;
+  /** Additional notes about employee */
+  notes?: InputMaybe<Scalars['String']['input']>;
+  /** Official date related to the employee (e.g., last work day, review date) */
+  officialDate?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Employee performance rating */
+  performance?: InputMaybe<Scalars['Float']['input']>;
+  /** Employee phone number */
+  phone?: InputMaybe<Scalars['String']['input']>;
+  /** Employee position in organization */
+  position?: InputMaybe<EmployeePositionEnum>;
+  /** Reference to Twenty CRM role for permissions */
+  roleId?: InputMaybe<Scalars['String']['input']>;
+  /** Employee salary */
+  salary?: InputMaybe<Scalars['Float']['input']>;
+  /** Employee status */
+  status?: InputMaybe<EmployeeStatusEnum>;
+  /** Team this employee belongs to */
+  team?: InputMaybe<Scalars['ID']['input']>;
+  /** Team this employee belongs to */
+  teamId?: InputMaybe<Scalars['ID']['input']>;
+  /** Team this employee leads as leader */
+  teamLeader?: InputMaybe<Scalars['ID']['input']>;
+  /** Team this employee leads as leader */
+  teamLeaderId?: InputMaybe<Scalars['ID']['input']>;
+  /** Date when employee was terminated */
+  terminationDate?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Employee work role/department */
+  workRole?: InputMaybe<EmployeeWorkRoleEnum>;
+  /** Associated workspace member for authentication */
+  workspaceMember?: InputMaybe<Scalars['ID']['input']>;
+  /** Associated workspace member for authentication */
+  workspaceMemberId?: InputMaybe<Scalars['ID']['input']>;
+};
+
+/** Employee work role/department */
+export enum EmployeeWorkRoleEnum {
+  /** Accounting */
+  ACCOUNTING = 'ACCOUNTING',
+  /** Admin */
+  ADMIN = 'ADMIN',
+  /** Developer */
+  DEVELOPER = 'DEVELOPER',
+  /** HR */
+  HR = 'HR',
+  /** Marketing */
+  MARKETING = 'MARKETING',
+  /** Operations */
+  OPERATIONS = 'OPERATIONS',
+  /** Sales */
+  SALE = 'SALE',
+  /** Support */
+  SUPPORT = 'SUPPORT'
+}
+
+export type EmployeeWorkRoleEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<EmployeeWorkRoleEnum>>>;
+  eq?: InputMaybe<EmployeeWorkRoleEnum>;
+  in?: InputMaybe<Array<InputMaybe<EmployeeWorkRoleEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<EmployeeWorkRoleEnum>;
+};
+
+export type EmployeesOutput = {
+  __typename?: 'EmployeesOutput';
+  employees: Array<EmployeeOutput>;
+  total: Scalars['Int']['output'];
+};
+
+export type EmployeesWithAccountsOutput = {
+  __typename?: 'EmployeesWithAccountsOutput';
+  employees: Array<EmployeeAuthInfoOutput>;
+  total: Scalars['Int']['output'];
+};
+
+/** Type of employment for the employee */
+export enum EmploymentTypeEnum {
+  CONSULTANT = 'CONSULTANT',
+  CONTRACT = 'CONTRACT',
+  FREELANCE = 'FREELANCE',
+  FULL_TIME = 'FULL_TIME',
+  INTERN = 'INTERN',
+  PART_TIME = 'PART_TIME'
+}
+
+export type EventDto = {
+  __typename?: 'EventDto';
+  meetings: Array<MeetingDto>;
+  tasks: Array<TaskDto>;
+};
+
+export type ExecuteServerlessFunctionInput = {
+  /** Id of the serverless function to execute */
+  id: Scalars['UUID']['input'];
+  /** Payload in JSON format */
+  payload: Scalars['JSON']['input'];
+  /** Version of the serverless function to execute */
+  version?: Scalars['String']['input'];
+};
+
+/** Thời gian dự kiến cho lead */
+export enum ExpectedTimelineEnum {
+  IMMEDIATE = 'IMMEDIATE',
+  ONE_TO_THREE_MONTHS = 'ONE_TO_THREE_MONTHS',
+  OVER_1_YEAR = 'OVER_1_YEAR',
+  SIX_TO_TWELVE_MONTHS = 'SIX_TO_TWELVE_MONTHS',
+  THREE_TO_SIX_MONTHS = 'THREE_TO_SIX_MONTHS',
+  WITHIN_1_MONTH = 'WITHIN_1_MONTH'
+}
+
+/** A favorite that can be accessed from the left menu */
+export type Favorite = {
+  __typename?: 'Favorite';
+  /** Favorite company */
+  company?: Maybe<Company>;
+  /** Favorite company */
+  companyId?: Maybe<Scalars['ID']['output']>;
+  /** Creation date */
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Date when the record was deleted */
+  deletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** The folder this favorite belongs to */
+  favoriteFolder?: Maybe<FavoriteFolder>;
+  /** The folder this favorite belongs to */
+  favoriteFolderId?: Maybe<Scalars['ID']['output']>;
+  /** Favorite workspace member */
+  forWorkspaceMember?: Maybe<WorkspaceMember>;
+  /** Favorite workspace member */
+  forWorkspaceMemberId?: Maybe<Scalars['ID']['output']>;
+  /** Id */
+  id?: Maybe<Scalars['UUID']['output']>;
+  /** Favorite note */
+  note?: Maybe<Note>;
+  /** Favorite note */
+  noteId?: Maybe<Scalars['ID']['output']>;
+  /** Favorite opportunity */
+  opportunity?: Maybe<Opportunity>;
+  /** Favorite opportunity */
+  opportunityId?: Maybe<Scalars['ID']['output']>;
+  /** Favorite person */
+  person?: Maybe<Person>;
+  /** Favorite person */
+  personId?: Maybe<Scalars['ID']['output']>;
+  /** Favorites Pet */
+  pet?: Maybe<Pet>;
+  /** Favorites Pet */
+  petId?: Maybe<Scalars['ID']['output']>;
+  /** Favorite position */
+  position?: Maybe<Scalars['Float']['output']>;
+  /** Favorites Rocket */
+  rocket?: Maybe<Rocket>;
+  /** Favorites Rocket */
+  rocketId?: Maybe<Scalars['ID']['output']>;
+  /** Favorites Survey result */
+  surveyResult?: Maybe<SurveyResult>;
+  /** Favorites Survey result */
+  surveyResultId?: Maybe<Scalars['ID']['output']>;
+  /** Favorite task */
+  task?: Maybe<Task>;
+  /** Favorite task */
+  taskId?: Maybe<Scalars['ID']['output']>;
+  /** Last time the record was changed */
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Favorite view */
+  view?: Maybe<View>;
+  /** Favorite view */
+  viewId?: Maybe<Scalars['ID']['output']>;
+  /** Favorite workflow */
+  workflow?: Maybe<Workflow>;
+  /** Favorite workflow */
+  workflowId?: Maybe<Scalars['ID']['output']>;
+  /** Favorite workflow run */
+  workflowRun?: Maybe<WorkflowRun>;
+  /** Favorite workflow run */
+  workflowRunId?: Maybe<Scalars['ID']['output']>;
+  /** Favorite workflow version */
+  workflowVersion?: Maybe<WorkflowVersion>;
+  /** Favorite workflow version */
+  workflowVersionId?: Maybe<Scalars['ID']['output']>;
+};
+
+/** A favorite that can be accessed from the left menu */
+export type FavoriteConnection = {
+  __typename?: 'FavoriteConnection';
+  /** Average amount contained in the field position */
+  avgPosition?: Maybe<Scalars['Float']['output']>;
+  /** Number of empty values for createdAt */
+  countEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for deletedAt */
+  countEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for id */
+  countEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for position */
+  countEmptyPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for updatedAt */
+  countEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for createdAt */
+  countNotEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for deletedAt */
+  countNotEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for id */
+  countNotEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for position */
+  countNotEmptyPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for updatedAt */
+  countNotEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for createdAt */
+  countUniqueValuesCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for deletedAt */
+  countUniqueValuesDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for id */
+  countUniqueValuesId?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for position */
+  countUniqueValuesPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for updatedAt */
+  countUniqueValuesUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  edges?: Maybe<Array<FavoriteEdge>>;
+  /** Latest date contained in the field createdAt */
+  maxCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field deletedAt */
+  maxDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Maximum amount contained in the field position */
+  maxPosition?: Maybe<Scalars['Float']['output']>;
+  /** Latest date contained in the field updatedAt */
+  maxUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field createdAt */
+  minCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field deletedAt */
+  minDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Minimum amount contained in the field position */
+  minPosition?: Maybe<Scalars['Float']['output']>;
+  /** Earliest date contained in the field updatedAt */
+  minUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  pageInfo?: Maybe<PageInfo>;
+  /** Percentage of empty values for createdAt */
+  percentageEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for deletedAt */
+  percentageEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for id */
+  percentageEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for position */
+  percentageEmptyPosition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for updatedAt */
+  percentageEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for createdAt */
+  percentageNotEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for deletedAt */
+  percentageNotEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for id */
+  percentageNotEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for position */
+  percentageNotEmptyPosition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for updatedAt */
+  percentageNotEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Sum of amounts contained in the field position */
+  sumPosition?: Maybe<Scalars['Float']['output']>;
+  /** Total number of records in the connection */
+  totalCount?: Maybe<Scalars['Int']['output']>;
+};
+
+/** A favorite that can be accessed from the left menu */
+export type FavoriteCreateInput = {
+  /** Favorite company */
+  company?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite company */
+  companyId?: InputMaybe<Scalars['ID']['input']>;
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** The folder this favorite belongs to */
+  favoriteFolder?: InputMaybe<Scalars['ID']['input']>;
+  /** The folder this favorite belongs to */
+  favoriteFolderId?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite workspace member */
+  forWorkspaceMember?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite workspace member */
+  forWorkspaceMemberId?: InputMaybe<Scalars['ID']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite note */
+  note?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite note */
+  noteId?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite opportunity */
+  opportunity?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite opportunity */
+  opportunityId?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite person */
+  person?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite person */
+  personId?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorites Pet */
+  pet?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorites Pet */
+  petId?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite position */
+  position?: InputMaybe<Scalars['Float']['input']>;
+  /** Favorites Rocket */
+  rocket?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorites Rocket */
+  rocketId?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorites Survey result */
+  surveyResult?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorites Survey result */
+  surveyResultId?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite task */
+  task?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite task */
+  taskId?: InputMaybe<Scalars['ID']['input']>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Favorite view */
+  view?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite view */
+  viewId?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite workflow */
+  workflow?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite workflow */
+  workflowId?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite workflow run */
+  workflowRun?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite workflow run */
+  workflowRunId?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite workflow version */
+  workflowVersion?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite workflow version */
+  workflowVersionId?: InputMaybe<Scalars['ID']['input']>;
+};
+
+/** A favorite that can be accessed from the left menu */
+export type FavoriteEdge = {
+  __typename?: 'FavoriteEdge';
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  node?: Maybe<Favorite>;
+};
+
+/** A favorite that can be accessed from the left menu */
+export type FavoriteFilterInput = {
+  and?: InputMaybe<Array<InputMaybe<FavoriteFilterInput>>>;
+  /** Favorite company */
+  company?: InputMaybe<UuidFilter>;
+  /** Favorite company */
+  companyId?: InputMaybe<UuidFilter>;
+  /** Creation date */
+  createdAt?: InputMaybe<DateFilter>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<DateFilter>;
+  /** The folder this favorite belongs to */
+  favoriteFolder?: InputMaybe<UuidFilter>;
+  /** The folder this favorite belongs to */
+  favoriteFolderId?: InputMaybe<UuidFilter>;
+  /** Favorite workspace member */
+  forWorkspaceMember?: InputMaybe<UuidFilter>;
+  /** Favorite workspace member */
+  forWorkspaceMemberId?: InputMaybe<UuidFilter>;
+  /** Id */
+  id?: InputMaybe<UuidFilter>;
+  not?: InputMaybe<FavoriteFilterInput>;
+  /** Favorite note */
+  note?: InputMaybe<UuidFilter>;
+  /** Favorite note */
+  noteId?: InputMaybe<UuidFilter>;
+  /** Favorite opportunity */
+  opportunity?: InputMaybe<UuidFilter>;
+  /** Favorite opportunity */
+  opportunityId?: InputMaybe<UuidFilter>;
+  or?: InputMaybe<Array<InputMaybe<FavoriteFilterInput>>>;
+  /** Favorite person */
+  person?: InputMaybe<UuidFilter>;
+  /** Favorite person */
+  personId?: InputMaybe<UuidFilter>;
+  /** Favorites Pet */
+  pet?: InputMaybe<UuidFilter>;
+  /** Favorites Pet */
+  petId?: InputMaybe<UuidFilter>;
+  /** Favorite position */
+  position?: InputMaybe<FloatFilter>;
+  /** Favorites Rocket */
+  rocket?: InputMaybe<UuidFilter>;
+  /** Favorites Rocket */
+  rocketId?: InputMaybe<UuidFilter>;
+  /** Favorites Survey result */
+  surveyResult?: InputMaybe<UuidFilter>;
+  /** Favorites Survey result */
+  surveyResultId?: InputMaybe<UuidFilter>;
+  /** Favorite task */
+  task?: InputMaybe<UuidFilter>;
+  /** Favorite task */
+  taskId?: InputMaybe<UuidFilter>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<DateFilter>;
+  /** Favorite view */
+  view?: InputMaybe<UuidFilter>;
+  /** Favorite view */
+  viewId?: InputMaybe<UuidFilter>;
+  /** Favorite workflow */
+  workflow?: InputMaybe<UuidFilter>;
+  /** Favorite workflow */
+  workflowId?: InputMaybe<UuidFilter>;
+  /** Favorite workflow run */
+  workflowRun?: InputMaybe<UuidFilter>;
+  /** Favorite workflow run */
+  workflowRunId?: InputMaybe<UuidFilter>;
+  /** Favorite workflow version */
+  workflowVersion?: InputMaybe<UuidFilter>;
+  /** Favorite workflow version */
+  workflowVersionId?: InputMaybe<UuidFilter>;
+};
+
+/** A Folder of favorites */
+export type FavoriteFolder = {
+  __typename?: 'FavoriteFolder';
+  /** Creation date */
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Date when the record was deleted */
+  deletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Favorites in this folder */
+  favorites?: Maybe<FavoriteConnection>;
+  /** Id */
+  id?: Maybe<Scalars['UUID']['output']>;
+  /** Name of the favorite folder */
+  name?: Maybe<Scalars['String']['output']>;
+  /** Favorite folder position */
+  position?: Maybe<Scalars['Float']['output']>;
+  /** Last time the record was changed */
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+
+/** A Folder of favorites */
+export type FavoriteFolderFavoritesArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<FavoriteFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<FavoriteOrderByInput>>>;
+};
+
+/** A Folder of favorites */
+export type FavoriteFolderConnection = {
+  __typename?: 'FavoriteFolderConnection';
+  /** Average amount contained in the field position */
+  avgPosition?: Maybe<Scalars['Float']['output']>;
+  /** Number of empty values for createdAt */
+  countEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for deletedAt */
+  countEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for id */
+  countEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for name */
+  countEmptyName?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for position */
+  countEmptyPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for updatedAt */
+  countEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for createdAt */
+  countNotEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for deletedAt */
+  countNotEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for id */
+  countNotEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for name */
+  countNotEmptyName?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for position */
+  countNotEmptyPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for updatedAt */
+  countNotEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for createdAt */
+  countUniqueValuesCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for deletedAt */
+  countUniqueValuesDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for id */
+  countUniqueValuesId?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for name */
+  countUniqueValuesName?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for position */
+  countUniqueValuesPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for updatedAt */
+  countUniqueValuesUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  edges?: Maybe<Array<FavoriteFolderEdge>>;
+  /** Latest date contained in the field createdAt */
+  maxCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field deletedAt */
+  maxDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Maximum amount contained in the field position */
+  maxPosition?: Maybe<Scalars['Float']['output']>;
+  /** Latest date contained in the field updatedAt */
+  maxUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field createdAt */
+  minCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field deletedAt */
+  minDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Minimum amount contained in the field position */
+  minPosition?: Maybe<Scalars['Float']['output']>;
+  /** Earliest date contained in the field updatedAt */
+  minUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  pageInfo?: Maybe<PageInfo>;
+  /** Percentage of empty values for createdAt */
+  percentageEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for deletedAt */
+  percentageEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for id */
+  percentageEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for name */
+  percentageEmptyName?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for position */
+  percentageEmptyPosition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for updatedAt */
+  percentageEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for createdAt */
+  percentageNotEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for deletedAt */
+  percentageNotEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for id */
+  percentageNotEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for name */
+  percentageNotEmptyName?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for position */
+  percentageNotEmptyPosition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for updatedAt */
+  percentageNotEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Sum of amounts contained in the field position */
+  sumPosition?: Maybe<Scalars['Float']['output']>;
+  /** Total number of records in the connection */
+  totalCount?: Maybe<Scalars['Int']['output']>;
+};
+
+/** A Folder of favorites */
+export type FavoriteFolderCreateInput = {
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Name of the favorite folder */
+  name?: InputMaybe<Scalars['String']['input']>;
+  /** Favorite folder position */
+  position?: InputMaybe<Scalars['Float']['input']>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+/** A Folder of favorites */
+export type FavoriteFolderEdge = {
+  __typename?: 'FavoriteFolderEdge';
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  node?: Maybe<FavoriteFolder>;
+};
+
+/** A Folder of favorites */
+export type FavoriteFolderFilterInput = {
+  and?: InputMaybe<Array<InputMaybe<FavoriteFolderFilterInput>>>;
+  /** Creation date */
+  createdAt?: InputMaybe<DateFilter>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<DateFilter>;
+  /** Id */
+  id?: InputMaybe<UuidFilter>;
+  /** Name of the favorite folder */
+  name?: InputMaybe<StringFilter>;
+  not?: InputMaybe<FavoriteFolderFilterInput>;
+  or?: InputMaybe<Array<InputMaybe<FavoriteFolderFilterInput>>>;
+  /** Favorite folder position */
+  position?: InputMaybe<FloatFilter>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<DateFilter>;
+};
+
+/** A Folder of favorites */
+export type FavoriteFolderOrderByInput = {
+  /** Creation date */
+  createdAt?: InputMaybe<OrderByDirection>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<OrderByDirection>;
+  /** Id */
+  id?: InputMaybe<OrderByDirection>;
+  /** Name of the favorite folder */
+  name?: InputMaybe<OrderByDirection>;
+  /** Favorite folder position */
+  position?: InputMaybe<OrderByDirection>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<OrderByDirection>;
+};
+
+/** A Folder of favorites */
+export type FavoriteFolderUpdateInput = {
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Name of the favorite folder */
+  name?: InputMaybe<Scalars['String']['input']>;
+  /** Favorite folder position */
+  position?: InputMaybe<Scalars['Float']['input']>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+/** A favorite that can be accessed from the left menu */
+export type FavoriteOrderByInput = {
+  /** Favorite company */
+  company?: InputMaybe<OrderByDirection>;
+  /** Favorite company */
+  companyId?: InputMaybe<OrderByDirection>;
+  /** Creation date */
+  createdAt?: InputMaybe<OrderByDirection>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<OrderByDirection>;
+  /** The folder this favorite belongs to */
+  favoriteFolder?: InputMaybe<OrderByDirection>;
+  /** The folder this favorite belongs to */
+  favoriteFolderId?: InputMaybe<OrderByDirection>;
+  /** Favorite workspace member */
+  forWorkspaceMember?: InputMaybe<OrderByDirection>;
+  /** Favorite workspace member */
+  forWorkspaceMemberId?: InputMaybe<OrderByDirection>;
+  /** Id */
+  id?: InputMaybe<OrderByDirection>;
+  /** Favorite note */
+  note?: InputMaybe<OrderByDirection>;
+  /** Favorite note */
+  noteId?: InputMaybe<OrderByDirection>;
+  /** Favorite opportunity */
+  opportunity?: InputMaybe<OrderByDirection>;
+  /** Favorite opportunity */
+  opportunityId?: InputMaybe<OrderByDirection>;
+  /** Favorite person */
+  person?: InputMaybe<OrderByDirection>;
+  /** Favorite person */
+  personId?: InputMaybe<OrderByDirection>;
+  /** Favorites Pet */
+  pet?: InputMaybe<OrderByDirection>;
+  /** Favorites Pet */
+  petId?: InputMaybe<OrderByDirection>;
+  /** Favorite position */
+  position?: InputMaybe<OrderByDirection>;
+  /** Favorites Rocket */
+  rocket?: InputMaybe<OrderByDirection>;
+  /** Favorites Rocket */
+  rocketId?: InputMaybe<OrderByDirection>;
+  /** Favorites Survey result */
+  surveyResult?: InputMaybe<OrderByDirection>;
+  /** Favorites Survey result */
+  surveyResultId?: InputMaybe<OrderByDirection>;
+  /** Favorite task */
+  task?: InputMaybe<OrderByDirection>;
+  /** Favorite task */
+  taskId?: InputMaybe<OrderByDirection>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<OrderByDirection>;
+  /** Favorite view */
+  view?: InputMaybe<OrderByDirection>;
+  /** Favorite view */
+  viewId?: InputMaybe<OrderByDirection>;
+  /** Favorite workflow */
+  workflow?: InputMaybe<OrderByDirection>;
+  /** Favorite workflow */
+  workflowId?: InputMaybe<OrderByDirection>;
+  /** Favorite workflow run */
+  workflowRun?: InputMaybe<OrderByDirection>;
+  /** Favorite workflow run */
+  workflowRunId?: InputMaybe<OrderByDirection>;
+  /** Favorite workflow version */
+  workflowVersion?: InputMaybe<OrderByDirection>;
+  /** Favorite workflow version */
+  workflowVersionId?: InputMaybe<OrderByDirection>;
+};
+
+/** A favorite that can be accessed from the left menu */
+export type FavoriteUpdateInput = {
+  /** Favorite company */
+  company?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite company */
+  companyId?: InputMaybe<Scalars['ID']['input']>;
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** The folder this favorite belongs to */
+  favoriteFolder?: InputMaybe<Scalars['ID']['input']>;
+  /** The folder this favorite belongs to */
+  favoriteFolderId?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite workspace member */
+  forWorkspaceMember?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite workspace member */
+  forWorkspaceMemberId?: InputMaybe<Scalars['ID']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite note */
+  note?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite note */
+  noteId?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite opportunity */
+  opportunity?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite opportunity */
+  opportunityId?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite person */
+  person?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite person */
+  personId?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorites Pet */
+  pet?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorites Pet */
+  petId?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite position */
+  position?: InputMaybe<Scalars['Float']['input']>;
+  /** Favorites Rocket */
+  rocket?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorites Rocket */
+  rocketId?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorites Survey result */
+  surveyResult?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorites Survey result */
+  surveyResultId?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite task */
+  task?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite task */
+  taskId?: InputMaybe<Scalars['ID']['input']>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Favorite view */
+  view?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite view */
+  viewId?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite workflow */
+  workflow?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite workflow */
+  workflowId?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite workflow run */
+  workflowRun?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite workflow run */
+  workflowRunId?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite workflow version */
+  workflowVersion?: InputMaybe<Scalars['ID']['input']>;
+  /** Favorite workflow version */
+  workflowVersionId?: InputMaybe<Scalars['ID']['input']>;
+};
+
+export type FeatureFlag = {
+  __typename?: 'FeatureFlag';
+  id: Scalars['UUID']['output'];
+  key: FeatureFlagKey;
+  value: Scalars['Boolean']['output'];
+  workspaceId: Scalars['String']['output'];
+};
+
+export type FeatureFlagDto = {
+  __typename?: 'FeatureFlagDTO';
+  key: FeatureFlagKey;
+  value: Scalars['Boolean']['output'];
+};
+
+export enum FeatureFlagKey {
+  IS_AIRTABLE_INTEGRATION_ENABLED = 'IS_AIRTABLE_INTEGRATION_ENABLED',
+  IS_AI_ENABLED = 'IS_AI_ENABLED',
+  IS_JSON_FILTER_ENABLED = 'IS_JSON_FILTER_ENABLED',
+  IS_POSTGRESQL_INTEGRATION_ENABLED = 'IS_POSTGRESQL_INTEGRATION_ENABLED',
+  IS_STRIPE_INTEGRATION_ENABLED = 'IS_STRIPE_INTEGRATION_ENABLED',
+  IS_UNIQUE_INDEXES_ENABLED = 'IS_UNIQUE_INDEXES_ENABLED'
+}
+
+export type FetchModelsResponse = {
+  __typename?: 'FetchModelsResponse';
+  error?: Maybe<Scalars['String']['output']>;
+  modelsAdded: Scalars['Float']['output'];
+  modelsUpdated: Scalars['Float']['output'];
+  success: Scalars['Boolean']['output'];
+};
+
+export type Field = {
+  __typename?: 'Field';
+  createdAt: Scalars['DateTime']['output'];
+  defaultValue?: Maybe<Scalars['JSON']['output']>;
+  description?: Maybe<Scalars['String']['output']>;
+  icon?: Maybe<Scalars['String']['output']>;
+  id: Scalars['UUID']['output'];
+  isActive?: Maybe<Scalars['Boolean']['output']>;
+  isCustom?: Maybe<Scalars['Boolean']['output']>;
+  isLabelSyncedWithName?: Maybe<Scalars['Boolean']['output']>;
+  isNullable?: Maybe<Scalars['Boolean']['output']>;
+  isSystem?: Maybe<Scalars['Boolean']['output']>;
+  isUnique?: Maybe<Scalars['Boolean']['output']>;
+  label: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  object?: Maybe<Object>;
+  options?: Maybe<Scalars['JSON']['output']>;
+  relation?: Maybe<Relation>;
+  settings?: Maybe<Scalars['JSON']['output']>;
+  standardOverrides?: Maybe<StandardOverrides>;
+  type: FieldMetadataType;
+  updatedAt: Scalars['DateTime']['output'];
+};
+
+export type FieldConnection = {
+  __typename?: 'FieldConnection';
+  /** Array of edges. */
+  edges: Array<FieldEdge>;
+  /** Paging information */
+  pageInfo: PageInfo;
+};
+
+export type FieldEdge = {
+  __typename?: 'FieldEdge';
+  /** Cursor for this node. */
+  cursor: Scalars['ConnectionCursor']['output'];
+  /** The node containing the Field */
+  node: Field;
+};
+
+export type FieldFilter = {
+  and?: InputMaybe<Array<FieldFilter>>;
+  id?: InputMaybe<UuidFilterComparison>;
+  isActive?: InputMaybe<BooleanFieldComparison>;
+  isCustom?: InputMaybe<BooleanFieldComparison>;
+  isSystem?: InputMaybe<BooleanFieldComparison>;
+  or?: InputMaybe<Array<FieldFilter>>;
+};
+
+/** Type of the field */
+export enum FieldMetadataType {
+  ACTOR = 'ACTOR',
+  ADDRESS = 'ADDRESS',
+  ARRAY = 'ARRAY',
+  BOOLEAN = 'BOOLEAN',
+  CURRENCY = 'CURRENCY',
+  DATE = 'DATE',
+  DATE_TIME = 'DATE_TIME',
+  EMAILS = 'EMAILS',
+  FULL_NAME = 'FULL_NAME',
+  LINKS = 'LINKS',
+  MULTI_SELECT = 'MULTI_SELECT',
+  NUMBER = 'NUMBER',
+  NUMERIC = 'NUMERIC',
+  PHONES = 'PHONES',
+  POSITION = 'POSITION',
+  RATING = 'RATING',
+  RAW_JSON = 'RAW_JSON',
+  RELATION = 'RELATION',
+  RICH_TEXT = 'RICH_TEXT',
+  RICH_TEXT_V2 = 'RICH_TEXT_V2',
+  SELECT = 'SELECT',
+  TEXT = 'TEXT',
+  TS_VECTOR = 'TS_VECTOR',
+  UUID = 'UUID',
+  VECTOR = 'VECTOR'
+}
+
+export enum FileFolder {
+  Attachment = 'Attachment',
+  PersonPicture = 'PersonPicture',
+  ProfilePicture = 'ProfilePicture',
+  ServerlessFunction = 'ServerlessFunction',
+  WorkspaceLogo = 'WorkspaceLogo'
+}
+
+export type FileProcessingConfiguration = {
+  autoEmbedding?: InputMaybe<Scalars['Boolean']['input']>;
+  chunkSize?: InputMaybe<Scalars['Int']['input']>;
+  /** Primary chunking strategy to use (langchain, default, unstructured, file-loader) */
+  chunkingStrategy?: InputMaybe<ChunkingStrategy>;
+  embeddingModel?: InputMaybe<Scalars['String']['input']>;
+  /** Enable auto-optimization of chunking parameters */
+  enableAutoOptimization?: InputMaybe<Scalars['Boolean']['input']>;
+  /** Fallback strategies if primary fails */
+  fallbackStrategies?: InputMaybe<Array<ChunkingStrategy>>;
+  overlap?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type FileProcessingResult = {
+  __typename?: 'FileProcessingResult';
+  attachmentId: Scalars['String']['output'];
+  chunkTaskId?: Maybe<Scalars['String']['output']>;
+  createdAt: Scalars['String']['output'];
+  duplicateType?: Maybe<Scalars['String']['output']>;
+  embeddingTaskId?: Maybe<Scalars['String']['output']>;
+  error?: Maybe<Scalars['String']['output']>;
+  id: Scalars['String']['output'];
+  isDuplicate?: Maybe<Scalars['Boolean']['output']>;
+  knowledgeBaseId: Scalars['String']['output'];
+  metadata?: Maybe<ChunkingMetadata>;
+  name: Scalars['String']['output'];
+  size: Scalars['Int']['output'];
+  status: Scalars['String']['output'];
+  type: Scalars['String']['output'];
+};
+
+export type FileUploadInput = {
+  content?: InputMaybe<Scalars['String']['input']>;
+  file?: InputMaybe<Scalars['Upload']['input']>;
+  fullPath?: InputMaybe<Scalars['String']['input']>;
+  name: Scalars['String']['input'];
+  size: Scalars['Int']['input'];
+  type: Scalars['String']['input'];
+};
+
+/** This enum to filter by nullability */
+export enum FilterIs {
+  /** Non-nulish values */
+  NOT_NULL = 'NOT_NULL',
+  /** Nulish values */
+  NULL = 'NULL',
+  NotNull = 'NotNull',
+  Null = 'Null'
+}
+
+export type FindAvailableSsoidpOutput = {
+  __typename?: 'FindAvailableSSOIDPOutput';
+  id: Scalars['String']['output'];
+  issuer: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+  status: SsoIdentityProviderStatus;
+  type: IdentityProviderType;
+  workspace: WorkspaceNameAndId;
+};
+
+export type FloatFilter = {
+  eq?: InputMaybe<Scalars['Float']['input']>;
+  gt?: InputMaybe<Scalars['Float']['input']>;
+  gte?: InputMaybe<Scalars['Float']['input']>;
+  in?: InputMaybe<Array<Scalars['Float']['input']>>;
+  is?: InputMaybe<FilterIs>;
+  lt?: InputMaybe<Scalars['Float']['input']>;
+  lte?: InputMaybe<Scalars['Float']['input']>;
+  neq?: InputMaybe<Scalars['Float']['input']>;
+};
+
+export type FullName = {
+  __typename?: 'FullName';
+  firstName: Scalars['String']['output'];
+  lastName: Scalars['String']['output'];
+};
+
+export type FullNameCreateInput = {
+  firstName?: InputMaybe<Scalars['String']['input']>;
+  lastName?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type FullNameFilterInput = {
+  firstName?: InputMaybe<StringFilter>;
+  lastName?: InputMaybe<StringFilter>;
+};
+
+export type FullNameOrderByInput = {
+  firstName?: InputMaybe<OrderByDirection>;
+  lastName?: InputMaybe<OrderByDirection>;
+};
+
+export type FullNameUpdateInput = {
+  firstName?: InputMaybe<Scalars['String']['input']>;
+  lastName?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** Funnel period options for conversion funnel filters */
+export enum FunnelPeriod {
+  CUSTOM = 'CUSTOM',
+  LAST_7_DAYS = 'LAST_7_DAYS',
+  LAST_MONTH = 'LAST_MONTH',
+  THIS_MONTH = 'THIS_MONTH',
+  THIS_QUARTER = 'THIS_QUARTER',
+  THIS_YEAR = 'THIS_YEAR',
+  TODAY = 'TODAY',
+  YESTERDAY = 'YESTERDAY'
+}
+
+export type FunnelStage = {
+  __typename?: 'FunnelStage';
+  count: Scalars['Float']['output'];
+  formattedPercentage: Scalars['String']['output'];
+  isBaseStage: Scalars['Boolean']['output'];
+  percentage: Scalars['Float']['output'];
+  status: LeadStatus;
+  statusColor: Scalars['String']['output'];
+  statusLabel: Scalars['String']['output'];
+};
+
+export type GetAuthorizationUrlForSsoInput = {
+  identityProviderId: Scalars['String']['input'];
+  workspaceInviteHash?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type GetAuthorizationUrlForSsoOutput = {
+  __typename?: 'GetAuthorizationUrlForSSOOutput';
+  authorizationURL: Scalars['String']['output'];
+  id: Scalars['String']['output'];
+  type: Scalars['String']['output'];
+};
+
+export type GetLoginTokenFromEmailVerificationTokenOutput = {
+  __typename?: 'GetLoginTokenFromEmailVerificationTokenOutput';
+  loginToken: AuthToken;
+  workspaceUrls: WorkspaceUrls;
+};
+
+export type GetServerlessFunctionSourceCodeInput = {
+  /** The id of the function. */
+  id: Scalars['ID']['input'];
+  /** The version of the function */
+  version?: Scalars['String']['input'];
+};
+
+export type GrantAccessToEmployeeInput = {
+  employeeId: Scalars['ID']['input'];
+  locale?: InputMaybe<Scalars['String']['input']>;
+  password: Scalars['String']['input'];
+  roleId?: InputMaybe<Scalars['String']['input']>;
+};
+
+/** Direction of growth (up, down, neutral) */
+export enum GrowthDirection {
+  DOWN = 'DOWN',
+  NEUTRAL = 'NEUTRAL',
+  UP = 'UP'
+}
+
+export enum HealthIndicatorId {
+  app = 'app',
+  connectedAccount = 'connectedAccount',
+  database = 'database',
+  redis = 'redis',
+  worker = 'worker'
+}
+
+export type HighPriorityLeadType = {
+  __typename?: 'HighPriorityLeadType';
+  company?: Maybe<Scalars['String']['output']>;
+  id: Scalars['String']['output'];
+  label: Scalars['String']['output'];
+  lastContactTime: Scalars['String']['output'];
+  leadScore: Scalars['Int']['output'];
+  name: Scalars['String']['output'];
+  priority: LeadPriorityEnum;
+  source: Scalars['String']['output'];
+  status: Scalars['String']['output'];
+  urgencyReason: Scalars['String']['output'];
+};
+
+export type HotLead = {
+  __typename?: 'HotLead';
+  assignedAt?: Maybe<Scalars['DateTime']['output']>;
+  company?: Maybe<Scalars['String']['output']>;
+  createdAt: Scalars['DateTime']['output'];
+  email?: Maybe<Scalars['String']['output']>;
+  expectedValue?: Maybe<Scalars['Float']['output']>;
+  firstName: Scalars['String']['output'];
+  id: Scalars['String']['output'];
+  lastName: Scalars['String']['output'];
+  leadScore: Scalars['Float']['output'];
+  phone?: Maybe<Scalars['String']['output']>;
+  priority: Scalars['String']['output'];
+  source?: Maybe<Scalars['String']['output']>;
+  status: Scalars['String']['output'];
+};
+
+export type HotLeadRuleConfig = {
+  __typename?: 'HotLeadRuleConfig';
+  excludeStatuses: Array<Scalars['String']['output']>;
+  includeTags: Array<Scalars['String']['output']>;
+  minLeadScore: Scalars['Float']['output'];
+  priority: Array<Scalars['String']['output']>;
+  recentDays: Scalars['Float']['output'];
+  topLeadsCount: Scalars['Float']['output'];
+};
+
+export enum IdentityProviderType {
+  OIDC = 'OIDC',
+  SAML = 'SAML'
+}
+
+export type ImpersonateOutput = {
+  __typename?: 'ImpersonateOutput';
+  loginToken: AuthToken;
+  workspace: WorkspaceUrlsAndId;
+};
+
+export type ImportantTask = {
+  __typename?: 'ImportantTask';
+  assignedTo?: Maybe<Scalars['String']['output']>;
+  deadline: Scalars['DateTime']['output'];
+  description?: Maybe<Scalars['String']['output']>;
+  formattedDeadline: Scalars['String']['output'];
+  id: Scalars['String']['output'];
+  isOverdue: Scalars['Boolean']['output'];
+  priority: TaskPriority;
+  priorityColor: Scalars['String']['output'];
+  priorityLabel: Scalars['String']['output'];
+  status: TaskStatus;
+  timeRemaining: Scalars['String']['output'];
+  title: Scalars['String']['output'];
+};
+
+export type ImportantTasksWidget = {
+  __typename?: 'ImportantTasksWidget';
+  lastUpdated: Scalars['DateTime']['output'];
+  overdueTasks: Scalars['Float']['output'];
+  tasks: Array<ImportantTask>;
+  todayTasks: Scalars['Float']['output'];
+  totalImportantTasks: Scalars['Float']['output'];
+};
+
+export type Index = {
+  __typename?: 'Index';
+  createdAt: Scalars['DateTime']['output'];
+  id: Scalars['UUID']['output'];
+  indexFieldMetadatas: IndexIndexFieldMetadatasConnection;
+  indexType: IndexType;
+  indexWhereClause?: Maybe<Scalars['String']['output']>;
+  isCustom?: Maybe<Scalars['Boolean']['output']>;
+  isUnique: Scalars['Boolean']['output'];
+  name: Scalars['String']['output'];
+  objectMetadata: IndexObjectMetadataConnection;
+  updatedAt: Scalars['DateTime']['output'];
+};
+
+
+export type IndexIndexFieldMetadatasArgs = {
+  filter?: IndexFieldFilter;
+  paging?: CursorPaging;
+};
+
+
+export type IndexObjectMetadataArgs = {
+  filter?: ObjectFilter;
+  paging?: CursorPaging;
+};
+
+export type IndexConnection = {
+  __typename?: 'IndexConnection';
+  /** Array of edges. */
+  edges: Array<IndexEdge>;
+  /** Paging information */
+  pageInfo: PageInfo;
+};
+
+export type IndexEdge = {
+  __typename?: 'IndexEdge';
+  /** Cursor for this node. */
+  cursor: Scalars['ConnectionCursor']['output'];
+  /** The node containing the Index */
+  node: Index;
+};
+
+export type IndexField = {
+  __typename?: 'IndexField';
+  createdAt: Scalars['DateTime']['output'];
+  fieldMetadataId: Scalars['UUID']['output'];
+  id: Scalars['UUID']['output'];
+  order: Scalars['Float']['output'];
+  updatedAt: Scalars['DateTime']['output'];
+};
+
+export type IndexFieldEdge = {
+  __typename?: 'IndexFieldEdge';
+  /** Cursor for this node. */
+  cursor: Scalars['ConnectionCursor']['output'];
+  /** The node containing the IndexField */
+  node: IndexField;
+};
+
+export type IndexFieldFilter = {
+  and?: InputMaybe<Array<IndexFieldFilter>>;
+  fieldMetadataId?: InputMaybe<UuidFilterComparison>;
+  id?: InputMaybe<UuidFilterComparison>;
+  or?: InputMaybe<Array<IndexFieldFilter>>;
+};
+
+export type IndexFilter = {
+  and?: InputMaybe<Array<IndexFilter>>;
+  id?: InputMaybe<UuidFilterComparison>;
+  isCustom?: InputMaybe<BooleanFieldComparison>;
+  or?: InputMaybe<Array<IndexFilter>>;
+};
+
+export type IndexIndexFieldMetadatasConnection = {
+  __typename?: 'IndexIndexFieldMetadatasConnection';
+  /** Array of edges. */
+  edges: Array<IndexFieldEdge>;
+  /** Paging information */
+  pageInfo: PageInfo;
+};
+
+export type IndexObjectMetadataConnection = {
+  __typename?: 'IndexObjectMetadataConnection';
+  /** Array of edges. */
+  edges: Array<ObjectEdge>;
+  /** Paging information */
+  pageInfo: PageInfo;
+};
+
+/** Type of the index */
+export enum IndexType {
+  BTREE = 'BTREE',
+  GIN = 'GIN'
+}
+
+/** The industry of the lead's company */
+export enum IndustryEnum {
+  CONSULTING = 'CONSULTING',
+  EDUCATION = 'EDUCATION',
+  FINANCE_BANKING = 'FINANCE_BANKING',
+  HEALTHCARE = 'HEALTHCARE',
+  IT = 'IT',
+  LOGISTICS = 'LOGISTICS',
+  MANUFACTURING = 'MANUFACTURING',
+  MARKETING = 'MARKETING',
+  OTHER = 'OTHER',
+  REAL_ESTATE = 'REAL_ESTATE',
+  RETAIL = 'RETAIL'
+}
+
+/** Categories of performance insights */
+export enum InsightCategoryEnum {
+  ALLOCATION = 'ALLOCATION',
+  CONVERSION = 'CONVERSION',
+  EFFICIENCY = 'EFFICIENCY',
+  RESPONSE_TIME = 'RESPONSE_TIME'
+}
+
+/** Priority level of insight */
+export enum InsightPriority {
+  CRITICAL = 'CRITICAL',
+  HIGH = 'HIGH',
+  INFO = 'INFO',
+  LOW = 'LOW',
+  MEDIUM = 'MEDIUM'
+}
+
+export type InsightsMetadataType = {
+  __typename?: 'InsightsMetadataType';
+  dataFreshness: Scalars['String']['output'];
+  generatedAt: Scalars['String']['output'];
+  totalLeadsAnalyzed: Scalars['Int']['output'];
+  workspaceId: Scalars['String']['output'];
+};
+
+export type IntFilter = {
+  eq?: InputMaybe<Scalars['Int']['input']>;
+  gt?: InputMaybe<Scalars['Int']['input']>;
+  gte?: InputMaybe<Scalars['Int']['input']>;
+  in?: InputMaybe<Array<Scalars['Int']['input']>>;
+  is?: InputMaybe<FilterIs>;
+  lt?: InputMaybe<Scalars['Int']['input']>;
+  lte?: InputMaybe<Scalars['Int']['input']>;
+  neq?: InputMaybe<Scalars['Int']['input']>;
+};
+
+export type InteractionDistribution = {
+  __typename?: 'InteractionDistribution';
+  customerCount: Scalars['Int']['output'];
+  percentage: Scalars['Float']['output'];
+  timeRange: Scalars['String']['output'];
+};
+
+export enum InteractionLevelEnum {
+  HIGH = 'HIGH',
+  LOW = 'LOW',
+  MEDIUM = 'MEDIUM'
+}
+
+export type InvalidatePassword = {
+  __typename?: 'InvalidatePassword';
+  /** Boolean that confirms query was dispatched */
+  success: Scalars['Boolean']['output'];
+};
+
+export type JoinTeamInput = {
+  employeeId: Scalars['String']['input'];
+  teamId: Scalars['String']['input'];
+};
+
+/** A collection of documents for AI knowledge */
+export type KnowledgeBase = {
+  __typename?: 'KnowledgeBase';
+  /** Who can access this knowledge base */
+  accessLevel?: Maybe<KnowledgeBaseAccessLevelEnum>;
+  /** List of user IDs who can access this knowledge base */
+  allowedUserIds?: Maybe<Scalars['RawJSONScalar']['output']>;
+  /** Knowledge base settings and configuration */
+  configuration?: Maybe<Scalars['RawJSONScalar']['output']>;
+  /** Creation date */
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  /** The creator of the knowledge base */
+  createdBy?: Maybe<Actor>;
+  /** Date when the record was deleted */
+  deletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Department that owns this knowledge base */
+  department?: Maybe<KnowledgeBaseDepartmentEnum>;
+  /** Knowledge base description */
+  description?: Maybe<Scalars['String']['output']>;
+  /** Id */
+  id?: Maybe<Scalars['UUID']['output']>;
+  /** Whether the knowledge base is publicly accessible */
+  isPublic?: Maybe<Scalars['Boolean']['output']>;
+  /** The attachments in this knowledge base */
+  knowledgeBaseAttachments?: Maybe<KnowledgeBaseAttachmentConnection>;
+  /** When the knowledge base was last trained */
+  lastTrainedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Knowledge base name */
+  name?: Maybe<Scalars['String']['output']>;
+  /** Knowledge base position */
+  position?: Maybe<Scalars['Position']['output']>;
+  /** Knowledge base tags for categorization */
+  tags?: Maybe<Array<Maybe<KnowledgeBaseTagsEnum>>>;
+  /** Type of knowledge base */
+  type?: Maybe<KnowledgeBaseTypeEnum>;
+  /** Last time the record was changed */
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+
+/** A collection of documents for AI knowledge */
+export type KnowledgeBaseKnowledgeBaseAttachmentsArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<KnowledgeBaseAttachmentFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<KnowledgeBaseAttachmentOrderByInput>>>;
+};
+
+/** Who can access this knowledge base */
+export enum KnowledgeBaseAccessLevelEnum {
+  /** Department Only */
+  department = 'department',
+  /** Private (Owner Only) */
+  private = 'private',
+  /** Public (All Users) */
+  public = 'public',
+  /** Restricted (Specific Users) */
+  restricted = 'restricted'
+}
+
+export type KnowledgeBaseAccessLevelEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<KnowledgeBaseAccessLevelEnum>>>;
+  eq?: InputMaybe<KnowledgeBaseAccessLevelEnum>;
+  in?: InputMaybe<Array<InputMaybe<KnowledgeBaseAccessLevelEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<KnowledgeBaseAccessLevelEnum>;
+};
+
+/** Junction table linking knowledge bases to attachments */
+export type KnowledgeBaseAttachment = {
+  __typename?: 'KnowledgeBaseAttachment';
+  /** Reference to the attachment in the knowledge base */
+  attachment?: Maybe<Attachment>;
+  /** Reference to the attachment in the knowledge base */
+  attachmentId?: Maybe<Scalars['ID']['output']>;
+  /** Creation date */
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Date when the record was deleted */
+  deletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Id */
+  id?: Maybe<Scalars['UUID']['output']>;
+  /** Reference to the knowledge base */
+  knowledgeBase?: Maybe<KnowledgeBase>;
+  /** Reference to the knowledge base */
+  knowledgeBaseId?: Maybe<Scalars['ID']['output']>;
+  /** Last time the record was changed */
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+/** Junction table linking knowledge bases to attachments */
+export type KnowledgeBaseAttachmentConnection = {
+  __typename?: 'KnowledgeBaseAttachmentConnection';
+  /** Number of empty values for createdAt */
+  countEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for deletedAt */
+  countEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for id */
+  countEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for updatedAt */
+  countEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for createdAt */
+  countNotEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for deletedAt */
+  countNotEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for id */
+  countNotEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for updatedAt */
+  countNotEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for createdAt */
+  countUniqueValuesCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for deletedAt */
+  countUniqueValuesDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for id */
+  countUniqueValuesId?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for updatedAt */
+  countUniqueValuesUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  edges?: Maybe<Array<KnowledgeBaseAttachmentEdge>>;
+  /** Latest date contained in the field createdAt */
+  maxCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field deletedAt */
+  maxDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field updatedAt */
+  maxUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field createdAt */
+  minCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field deletedAt */
+  minDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field updatedAt */
+  minUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  pageInfo?: Maybe<PageInfo>;
+  /** Percentage of empty values for createdAt */
+  percentageEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for deletedAt */
+  percentageEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for id */
+  percentageEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for updatedAt */
+  percentageEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for createdAt */
+  percentageNotEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for deletedAt */
+  percentageNotEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for id */
+  percentageNotEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for updatedAt */
+  percentageNotEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Total number of records in the connection */
+  totalCount?: Maybe<Scalars['Int']['output']>;
+};
+
+/** Junction table linking knowledge bases to attachments */
+export type KnowledgeBaseAttachmentCreateInput = {
+  /** Reference to the attachment in the knowledge base */
+  attachment?: InputMaybe<Scalars['ID']['input']>;
+  /** Reference to the attachment in the knowledge base */
+  attachmentId?: InputMaybe<Scalars['ID']['input']>;
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Reference to the knowledge base */
+  knowledgeBase?: InputMaybe<Scalars['ID']['input']>;
+  /** Reference to the knowledge base */
+  knowledgeBaseId?: InputMaybe<Scalars['ID']['input']>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+/** Junction table linking knowledge bases to attachments */
+export type KnowledgeBaseAttachmentEdge = {
+  __typename?: 'KnowledgeBaseAttachmentEdge';
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  node?: Maybe<KnowledgeBaseAttachment>;
+};
+
+/** Junction table linking knowledge bases to attachments */
+export type KnowledgeBaseAttachmentFilterInput = {
+  and?: InputMaybe<Array<InputMaybe<KnowledgeBaseAttachmentFilterInput>>>;
+  /** Reference to the attachment in the knowledge base */
+  attachment?: InputMaybe<UuidFilter>;
+  /** Reference to the attachment in the knowledge base */
+  attachmentId?: InputMaybe<UuidFilter>;
+  /** Creation date */
+  createdAt?: InputMaybe<DateFilter>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<DateFilter>;
+  /** Id */
+  id?: InputMaybe<UuidFilter>;
+  /** Reference to the knowledge base */
+  knowledgeBase?: InputMaybe<UuidFilter>;
+  /** Reference to the knowledge base */
+  knowledgeBaseId?: InputMaybe<UuidFilter>;
+  not?: InputMaybe<KnowledgeBaseAttachmentFilterInput>;
+  or?: InputMaybe<Array<InputMaybe<KnowledgeBaseAttachmentFilterInput>>>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<DateFilter>;
+};
+
+/** Junction table linking knowledge bases to attachments */
+export type KnowledgeBaseAttachmentOrderByInput = {
+  /** Reference to the attachment in the knowledge base */
+  attachment?: InputMaybe<OrderByDirection>;
+  /** Reference to the attachment in the knowledge base */
+  attachmentId?: InputMaybe<OrderByDirection>;
+  /** Creation date */
+  createdAt?: InputMaybe<OrderByDirection>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<OrderByDirection>;
+  /** Id */
+  id?: InputMaybe<OrderByDirection>;
+  /** Reference to the knowledge base */
+  knowledgeBase?: InputMaybe<OrderByDirection>;
+  /** Reference to the knowledge base */
+  knowledgeBaseId?: InputMaybe<OrderByDirection>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<OrderByDirection>;
+};
+
+/** Junction table linking knowledge bases to attachments */
+export type KnowledgeBaseAttachmentUpdateInput = {
+  /** Reference to the attachment in the knowledge base */
+  attachment?: InputMaybe<Scalars['ID']['input']>;
+  /** Reference to the attachment in the knowledge base */
+  attachmentId?: InputMaybe<Scalars['ID']['input']>;
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Reference to the knowledge base */
+  knowledgeBase?: InputMaybe<Scalars['ID']['input']>;
+  /** Reference to the knowledge base */
+  knowledgeBaseId?: InputMaybe<Scalars['ID']['input']>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+/** A collection of documents for AI knowledge */
+export type KnowledgeBaseConnection = {
+  __typename?: 'KnowledgeBaseConnection';
+  /** Number of empty values for accessLevel */
+  countEmptyAccessLevel?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for allowedUserIds */
+  countEmptyAllowedUserIds?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for configuration */
+  countEmptyConfiguration?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for createdAt */
+  countEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for createdBy */
+  countEmptyCreatedBy?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for deletedAt */
+  countEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for department */
+  countEmptyDepartment?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for description */
+  countEmptyDescription?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for id */
+  countEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for isPublic */
+  countEmptyIsPublic?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for lastTrainedAt */
+  countEmptyLastTrainedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for name */
+  countEmptyName?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for position */
+  countEmptyPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for tags */
+  countEmptyTags?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for type */
+  countEmptyType?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for updatedAt */
+  countEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Count of false values in the field isPublic */
+  countFalseIsPublic?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for accessLevel */
+  countNotEmptyAccessLevel?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for allowedUserIds */
+  countNotEmptyAllowedUserIds?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for configuration */
+  countNotEmptyConfiguration?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for createdAt */
+  countNotEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for createdBy */
+  countNotEmptyCreatedBy?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for deletedAt */
+  countNotEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for department */
+  countNotEmptyDepartment?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for description */
+  countNotEmptyDescription?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for id */
+  countNotEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for isPublic */
+  countNotEmptyIsPublic?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for lastTrainedAt */
+  countNotEmptyLastTrainedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for name */
+  countNotEmptyName?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for position */
+  countNotEmptyPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for tags */
+  countNotEmptyTags?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for type */
+  countNotEmptyType?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for updatedAt */
+  countNotEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Count of true values in the field isPublic */
+  countTrueIsPublic?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for accessLevel */
+  countUniqueValuesAccessLevel?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for allowedUserIds */
+  countUniqueValuesAllowedUserIds?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for configuration */
+  countUniqueValuesConfiguration?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for createdAt */
+  countUniqueValuesCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for createdBy */
+  countUniqueValuesCreatedBy?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for deletedAt */
+  countUniqueValuesDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for department */
+  countUniqueValuesDepartment?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for description */
+  countUniqueValuesDescription?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for id */
+  countUniqueValuesId?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for isPublic */
+  countUniqueValuesIsPublic?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for lastTrainedAt */
+  countUniqueValuesLastTrainedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for name */
+  countUniqueValuesName?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for position */
+  countUniqueValuesPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for tags */
+  countUniqueValuesTags?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for type */
+  countUniqueValuesType?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for updatedAt */
+  countUniqueValuesUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  edges?: Maybe<Array<KnowledgeBaseEdge>>;
+  /** Latest date contained in the field createdAt */
+  maxCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field deletedAt */
+  maxDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field lastTrainedAt */
+  maxLastTrainedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field updatedAt */
+  maxUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field createdAt */
+  minCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field deletedAt */
+  minDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field lastTrainedAt */
+  minLastTrainedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field updatedAt */
+  minUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  pageInfo?: Maybe<PageInfo>;
+  /** Percentage of empty values for accessLevel */
+  percentageEmptyAccessLevel?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for allowedUserIds */
+  percentageEmptyAllowedUserIds?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for configuration */
+  percentageEmptyConfiguration?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for createdAt */
+  percentageEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for createdBy */
+  percentageEmptyCreatedBy?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for deletedAt */
+  percentageEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for department */
+  percentageEmptyDepartment?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for description */
+  percentageEmptyDescription?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for id */
+  percentageEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for isPublic */
+  percentageEmptyIsPublic?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for lastTrainedAt */
+  percentageEmptyLastTrainedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for name */
+  percentageEmptyName?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for position */
+  percentageEmptyPosition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for tags */
+  percentageEmptyTags?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for type */
+  percentageEmptyType?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for updatedAt */
+  percentageEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for accessLevel */
+  percentageNotEmptyAccessLevel?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for allowedUserIds */
+  percentageNotEmptyAllowedUserIds?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for configuration */
+  percentageNotEmptyConfiguration?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for createdAt */
+  percentageNotEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for createdBy */
+  percentageNotEmptyCreatedBy?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for deletedAt */
+  percentageNotEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for department */
+  percentageNotEmptyDepartment?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for description */
+  percentageNotEmptyDescription?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for id */
+  percentageNotEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for isPublic */
+  percentageNotEmptyIsPublic?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for lastTrainedAt */
+  percentageNotEmptyLastTrainedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for name */
+  percentageNotEmptyName?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for position */
+  percentageNotEmptyPosition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for tags */
+  percentageNotEmptyTags?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for type */
+  percentageNotEmptyType?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for updatedAt */
+  percentageNotEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Total number of records in the connection */
+  totalCount?: Maybe<Scalars['Int']['output']>;
+};
+
+/** A collection of documents for AI knowledge */
+export type KnowledgeBaseCreateInput = {
+  /** Who can access this knowledge base */
+  accessLevel?: InputMaybe<KnowledgeBaseAccessLevelEnum>;
+  /** List of user IDs who can access this knowledge base */
+  allowedUserIds?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Knowledge base settings and configuration */
+  configuration?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** The creator of the knowledge base */
+  createdBy?: InputMaybe<ActorCreateInput>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Department that owns this knowledge base */
+  department?: InputMaybe<KnowledgeBaseDepartmentEnum>;
+  /** Knowledge base description */
+  description?: InputMaybe<Scalars['String']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Whether the knowledge base is publicly accessible */
+  isPublic?: InputMaybe<Scalars['Boolean']['input']>;
+  /** When the knowledge base was last trained */
+  lastTrainedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Knowledge base name */
+  name?: InputMaybe<Scalars['String']['input']>;
+  /** Knowledge base position */
+  position?: InputMaybe<Scalars['Position']['input']>;
+  /** Knowledge base tags for categorization */
+  tags?: InputMaybe<Array<InputMaybe<KnowledgeBaseTagsEnum>>>;
+  /** Type of knowledge base */
+  type?: InputMaybe<KnowledgeBaseTypeEnum>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+/** Department that owns this knowledge base */
+export enum KnowledgeBaseDepartmentEnum {
+  /** Engineering */
+  engineering = 'engineering',
+  /** Finance */
+  finance = 'finance',
+  /** Human Resources */
+  hr = 'hr',
+  /** Marketing */
+  marketing = 'marketing',
+  /** Sales */
+  sales = 'sales',
+  /** Shared/Global */
+  shared = 'shared',
+  /** Support */
+  support = 'support'
+}
+
+export type KnowledgeBaseDepartmentEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<KnowledgeBaseDepartmentEnum>>>;
+  eq?: InputMaybe<KnowledgeBaseDepartmentEnum>;
+  in?: InputMaybe<Array<InputMaybe<KnowledgeBaseDepartmentEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<KnowledgeBaseDepartmentEnum>;
+};
+
+/** A collection of documents for AI knowledge */
+export type KnowledgeBaseEdge = {
+  __typename?: 'KnowledgeBaseEdge';
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  node?: Maybe<KnowledgeBase>;
+};
+
+/** A collection of documents for AI knowledge */
+export type KnowledgeBaseFilterInput = {
+  /** Who can access this knowledge base */
+  accessLevel?: InputMaybe<KnowledgeBaseAccessLevelEnumFilter>;
+  /** List of user IDs who can access this knowledge base */
+  allowedUserIds?: InputMaybe<RawJsonFilter>;
+  and?: InputMaybe<Array<InputMaybe<KnowledgeBaseFilterInput>>>;
+  /** Knowledge base settings and configuration */
+  configuration?: InputMaybe<RawJsonFilter>;
+  /** Creation date */
+  createdAt?: InputMaybe<DateFilter>;
+  /** The creator of the knowledge base */
+  createdBy?: InputMaybe<ActorFilterInput>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<DateFilter>;
+  /** Department that owns this knowledge base */
+  department?: InputMaybe<KnowledgeBaseDepartmentEnumFilter>;
+  /** Knowledge base description */
+  description?: InputMaybe<StringFilter>;
+  /** Id */
+  id?: InputMaybe<UuidFilter>;
+  /** Whether the knowledge base is publicly accessible */
+  isPublic?: InputMaybe<BooleanFilter>;
+  /** When the knowledge base was last trained */
+  lastTrainedAt?: InputMaybe<DateFilter>;
+  /** Knowledge base name */
+  name?: InputMaybe<StringFilter>;
+  not?: InputMaybe<KnowledgeBaseFilterInput>;
+  or?: InputMaybe<Array<InputMaybe<KnowledgeBaseFilterInput>>>;
+  /** Knowledge base position */
+  position?: InputMaybe<FloatFilter>;
+  /** Knowledge base tags for categorization */
+  tags?: InputMaybe<KnowledgeBaseTagsEnumFilter>;
+  /** Type of knowledge base */
+  type?: InputMaybe<KnowledgeBaseTypeEnumFilter>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<DateFilter>;
+};
+
+/** A collection of documents for AI knowledge */
+export type KnowledgeBaseOrderByInput = {
+  /** Who can access this knowledge base */
+  accessLevel?: InputMaybe<OrderByDirection>;
+  /** List of user IDs who can access this knowledge base */
+  allowedUserIds?: InputMaybe<OrderByDirection>;
+  /** Knowledge base settings and configuration */
+  configuration?: InputMaybe<OrderByDirection>;
+  /** Creation date */
+  createdAt?: InputMaybe<OrderByDirection>;
+  /** The creator of the knowledge base */
+  createdBy?: InputMaybe<ActorOrderByInput>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<OrderByDirection>;
+  /** Department that owns this knowledge base */
+  department?: InputMaybe<OrderByDirection>;
+  /** Knowledge base description */
+  description?: InputMaybe<OrderByDirection>;
+  /** Id */
+  id?: InputMaybe<OrderByDirection>;
+  /** Whether the knowledge base is publicly accessible */
+  isPublic?: InputMaybe<OrderByDirection>;
+  /** When the knowledge base was last trained */
+  lastTrainedAt?: InputMaybe<OrderByDirection>;
+  /** Knowledge base name */
+  name?: InputMaybe<OrderByDirection>;
+  /** Knowledge base position */
+  position?: InputMaybe<OrderByDirection>;
+  /** Knowledge base tags for categorization */
+  tags?: InputMaybe<Array<InputMaybe<OrderByDirection>>>;
+  /** Type of knowledge base */
+  type?: InputMaybe<OrderByDirection>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<OrderByDirection>;
+};
+
+/** Knowledge base tags for categorization */
+export enum KnowledgeBaseTagsEnum {
+  /** Business */
+  business = 'business',
+  /** Customer Facing */
+  customer_facing = 'customer_facing',
+  /** Internal */
+  internal = 'internal',
+  /** Legal */
+  legal = 'legal',
+  /** Technical */
+  technical = 'technical'
+}
+
+export type KnowledgeBaseTagsEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<KnowledgeBaseTagsEnum>>>;
+  eq?: InputMaybe<KnowledgeBaseTagsEnum>;
+  in?: InputMaybe<Array<InputMaybe<KnowledgeBaseTagsEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<KnowledgeBaseTagsEnum>;
+};
+
+export type KnowledgeBaseType = {
+  __typename?: 'KnowledgeBaseType';
+  description?: Maybe<Scalars['String']['output']>;
+  id: Scalars['String']['output'];
+  name: Scalars['String']['output'];
+};
+
+/** Type of knowledge base */
+export enum KnowledgeBaseTypeEnum {
+  /** FAQ */
+  faq = 'faq',
+  /** General */
+  general = 'general',
+  /** Policy */
+  policy = 'policy',
+  /** Product */
+  product = 'product',
+  /** Support */
+  support = 'support',
+  /** Training */
+  training = 'training'
+}
+
+export type KnowledgeBaseTypeEnumFilter = {
+  containsAny?: InputMaybe<Array<InputMaybe<KnowledgeBaseTypeEnum>>>;
+  eq?: InputMaybe<KnowledgeBaseTypeEnum>;
+  in?: InputMaybe<Array<InputMaybe<KnowledgeBaseTypeEnum>>>;
+  is?: InputMaybe<FilterIs>;
+  isEmptyArray?: InputMaybe<Scalars['Boolean']['input']>;
+  neq?: InputMaybe<KnowledgeBaseTypeEnum>;
+};
+
+/** A collection of documents for AI knowledge */
+export type KnowledgeBaseUpdateInput = {
+  /** Who can access this knowledge base */
+  accessLevel?: InputMaybe<KnowledgeBaseAccessLevelEnum>;
+  /** List of user IDs who can access this knowledge base */
+  allowedUserIds?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Knowledge base settings and configuration */
+  configuration?: InputMaybe<Scalars['RawJSONScalar']['input']>;
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** The creator of the knowledge base */
+  createdBy?: InputMaybe<ActorUpdateInput>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Department that owns this knowledge base */
+  department?: InputMaybe<KnowledgeBaseDepartmentEnum>;
+  /** Knowledge base description */
+  description?: InputMaybe<Scalars['String']['input']>;
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Whether the knowledge base is publicly accessible */
+  isPublic?: InputMaybe<Scalars['Boolean']['input']>;
+  /** When the knowledge base was last trained */
+  lastTrainedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Knowledge base name */
+  name?: InputMaybe<Scalars['String']['input']>;
+  /** Knowledge base position */
+  position?: InputMaybe<Scalars['Position']['input']>;
+  /** Knowledge base tags for categorization */
+  tags?: InputMaybe<Array<InputMaybe<KnowledgeBaseTagsEnum>>>;
+  /** Type of knowledge base */
+  type?: InputMaybe<KnowledgeBaseTypeEnum>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+/** Key Performance Indicator */
+export type Kpi = {
+  __typename?: 'Kpi';
+  /** Whether KPI is updated automatically from system data */
+  autoUpdate?: Maybe<Scalars['Boolean']['output']>;
+  /** category classification for the KPI */
+  category?: Maybe<Scalars['String']['output']>;
+  /** Percentage of KPI completion */
+  completionPercentage?: Maybe<Scalars['Float']['output']>;
+  /** Creation date */
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Employee who created this KPI */
+  createdBy?: Maybe<WorkspaceMember>;
+  /** Employee who created this KPI */
+  createdById?: Maybe<Scalars['ID']['output']>;
+  /** Current achieved value */
+  currentValue?: Maybe<Scalars['Float']['output']>;
+  /** Date when the record was deleted */
+  deletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** KPI description */
+  description?: Maybe<Scalars['String']['output']>;
+  /** KPI period end date */
+  endDate?: Maybe<Scalars['DateTime']['output']>;
+  /** History records for this KPI */
+  histories?: Maybe<KpiHistoryConnection>;
+  /** Id */
+  id?: Maybe<Scalars['UUID']['output']>;
+  /** When KPI was last updated */
+  lastUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** KPI name */
+  name?: Maybe<Scalars['String']['output']>;
+  /** Additional notes about the KPI */
+  notes?: Maybe<Scalars['String']['output']>;
+  /** ID of parent KPI for cascading */
+  parentKpiId?: Maybe<Scalars['String']['output']>;
+  /** Employee responsible for this KPI */
+  personInCharge?: Maybe<WorkspaceMember>;
+  /** Employee responsible for this KPI */
+  personInChargeId?: Maybe<Scalars['ID']['output']>;
+  /** KPI record position */
+  position?: Maybe<Scalars['Float']['output']>;
+  /** KPI priority level */
+  priority?: Maybe<KpiPriorityEnum>;
+  /** KPI period start date */
+  startDate?: Maybe<Scalars['DateTime']['output']>;
+  /** KPI status */
+  status?: Maybe<KpiStatusEnum>;
+  /** Type of Kpi Subject */
+  subjectType?: Maybe<KpiSubjectTypeEnum>;
+  /** Target value to achieve */
+  targetValue?: Maybe<Scalars['Float']['output']>;
+  /** Type of KPI metric */
+  type?: Maybe<Scalars['String']['output']>;
+  /** Unit of measurement (leads, deals, VND, %) */
+  unit?: Maybe<Scalars['String']['output']>;
+  /** Last time the record was changed */
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+
+/** Key Performance Indicator */
+export type KpiHistoriesArgs = {
+  after?: InputMaybe<Scalars['String']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  filter?: InputMaybe<KpiHistoryFilterInput>;
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  orderBy?: InputMaybe<Array<InputMaybe<KpiHistoryOrderByInput>>>;
+};
+
+export type KpiAlertSummary = {
+  __typename?: 'KpiAlertSummary';
+  approachingDeadline: Scalars['Float']['output'];
+  belowThreshold: Scalars['Float']['output'];
+  criticalAlerts: Scalars['Float']['output'];
+  exceededTarget: Scalars['Float']['output'];
+  overdueKpis: Scalars['Float']['output'];
+  totalAlerts: Scalars['Float']['output'];
+};
+
+/** The category classification for the KPI */
+export enum KpiCategory {
+  FINANCE = 'FINANCE',
+  MARKETING = 'MARKETING',
+  OPERATIONS = 'OPERATIONS',
+  SALES = 'SALES'
+}
+
+/** Key Performance Indicator */
+export type KpiConnection = {
+  __typename?: 'KpiConnection';
+  /** Average amount contained in the field completionPercentage */
+  avgCompletionPercentage?: Maybe<Scalars['Float']['output']>;
+  /** Average amount contained in the field currentValue */
+  avgCurrentValue?: Maybe<Scalars['Float']['output']>;
+  /** Average amount contained in the field position */
+  avgPosition?: Maybe<Scalars['Float']['output']>;
+  /** Average amount contained in the field targetValue */
+  avgTargetValue?: Maybe<Scalars['Float']['output']>;
+  /** Number of empty values for autoUpdate */
+  countEmptyAutoUpdate?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for category */
+  countEmptyCategory?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for completionPercentage */
+  countEmptyCompletionPercentage?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for createdAt */
+  countEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for currentValue */
+  countEmptyCurrentValue?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for deletedAt */
+  countEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for description */
+  countEmptyDescription?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for endDate */
+  countEmptyEndDate?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for id */
+  countEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for lastUpdatedAt */
+  countEmptyLastUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for name */
+  countEmptyName?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for notes */
+  countEmptyNotes?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for parentKpiId */
+  countEmptyParentKpiId?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for position */
+  countEmptyPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for priority */
+  countEmptyPriority?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for startDate */
+  countEmptyStartDate?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for status */
+  countEmptyStatus?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for subjectType */
+  countEmptySubjectType?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for targetValue */
+  countEmptyTargetValue?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for type */
+  countEmptyType?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for unit */
+  countEmptyUnit?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for updatedAt */
+  countEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Count of false values in the field autoUpdate */
+  countFalseAutoUpdate?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for autoUpdate */
+  countNotEmptyAutoUpdate?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for category */
+  countNotEmptyCategory?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for completionPercentage */
+  countNotEmptyCompletionPercentage?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for createdAt */
+  countNotEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for currentValue */
+  countNotEmptyCurrentValue?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for deletedAt */
+  countNotEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for description */
+  countNotEmptyDescription?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for endDate */
+  countNotEmptyEndDate?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for id */
+  countNotEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for lastUpdatedAt */
+  countNotEmptyLastUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for name */
+  countNotEmptyName?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for notes */
+  countNotEmptyNotes?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for parentKpiId */
+  countNotEmptyParentKpiId?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for position */
+  countNotEmptyPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for priority */
+  countNotEmptyPriority?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for startDate */
+  countNotEmptyStartDate?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for status */
+  countNotEmptyStatus?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for subjectType */
+  countNotEmptySubjectType?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for targetValue */
+  countNotEmptyTargetValue?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for type */
+  countNotEmptyType?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for unit */
+  countNotEmptyUnit?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for updatedAt */
+  countNotEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Count of true values in the field autoUpdate */
+  countTrueAutoUpdate?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for autoUpdate */
+  countUniqueValuesAutoUpdate?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for category */
+  countUniqueValuesCategory?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for completionPercentage */
+  countUniqueValuesCompletionPercentage?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for createdAt */
+  countUniqueValuesCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for currentValue */
+  countUniqueValuesCurrentValue?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for deletedAt */
+  countUniqueValuesDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for description */
+  countUniqueValuesDescription?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for endDate */
+  countUniqueValuesEndDate?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for id */
+  countUniqueValuesId?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for lastUpdatedAt */
+  countUniqueValuesLastUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for name */
+  countUniqueValuesName?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for notes */
+  countUniqueValuesNotes?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for parentKpiId */
+  countUniqueValuesParentKpiId?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for position */
+  countUniqueValuesPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for priority */
+  countUniqueValuesPriority?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for startDate */
+  countUniqueValuesStartDate?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for status */
+  countUniqueValuesStatus?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for subjectType */
+  countUniqueValuesSubjectType?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for targetValue */
+  countUniqueValuesTargetValue?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for type */
+  countUniqueValuesType?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for unit */
+  countUniqueValuesUnit?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for updatedAt */
+  countUniqueValuesUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  edges?: Maybe<Array<KpiEdge>>;
+  /** Maximum amount contained in the field completionPercentage */
+  maxCompletionPercentage?: Maybe<Scalars['Float']['output']>;
+  /** Latest date contained in the field createdAt */
+  maxCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Maximum amount contained in the field currentValue */
+  maxCurrentValue?: Maybe<Scalars['Float']['output']>;
+  /** Latest date contained in the field deletedAt */
+  maxDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field endDate */
+  maxEndDate?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field lastUpdatedAt */
+  maxLastUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Maximum amount contained in the field position */
+  maxPosition?: Maybe<Scalars['Float']['output']>;
+  /** Latest date contained in the field startDate */
+  maxStartDate?: Maybe<Scalars['DateTime']['output']>;
+  /** Maximum amount contained in the field targetValue */
+  maxTargetValue?: Maybe<Scalars['Float']['output']>;
+  /** Latest date contained in the field updatedAt */
+  maxUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Minimum amount contained in the field completionPercentage */
+  minCompletionPercentage?: Maybe<Scalars['Float']['output']>;
+  /** Earliest date contained in the field createdAt */
+  minCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Minimum amount contained in the field currentValue */
+  minCurrentValue?: Maybe<Scalars['Float']['output']>;
+  /** Earliest date contained in the field deletedAt */
+  minDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field endDate */
+  minEndDate?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field lastUpdatedAt */
+  minLastUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Minimum amount contained in the field position */
+  minPosition?: Maybe<Scalars['Float']['output']>;
+  /** Earliest date contained in the field startDate */
+  minStartDate?: Maybe<Scalars['DateTime']['output']>;
+  /** Minimum amount contained in the field targetValue */
+  minTargetValue?: Maybe<Scalars['Float']['output']>;
+  /** Earliest date contained in the field updatedAt */
+  minUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  pageInfo?: Maybe<PageInfo>;
+  /** Percentage of empty values for autoUpdate */
+  percentageEmptyAutoUpdate?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for category */
+  percentageEmptyCategory?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for completionPercentage */
+  percentageEmptyCompletionPercentage?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for createdAt */
+  percentageEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for currentValue */
+  percentageEmptyCurrentValue?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for deletedAt */
+  percentageEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for description */
+  percentageEmptyDescription?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for endDate */
+  percentageEmptyEndDate?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for id */
+  percentageEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for lastUpdatedAt */
+  percentageEmptyLastUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for name */
+  percentageEmptyName?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for notes */
+  percentageEmptyNotes?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for parentKpiId */
+  percentageEmptyParentKpiId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for position */
+  percentageEmptyPosition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for priority */
+  percentageEmptyPriority?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for startDate */
+  percentageEmptyStartDate?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for status */
+  percentageEmptyStatus?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for subjectType */
+  percentageEmptySubjectType?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for targetValue */
+  percentageEmptyTargetValue?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for type */
+  percentageEmptyType?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for unit */
+  percentageEmptyUnit?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for updatedAt */
+  percentageEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for autoUpdate */
+  percentageNotEmptyAutoUpdate?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for category */
+  percentageNotEmptyCategory?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for completionPercentage */
+  percentageNotEmptyCompletionPercentage?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for createdAt */
+  percentageNotEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for currentValue */
+  percentageNotEmptyCurrentValue?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for deletedAt */
+  percentageNotEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for description */
+  percentageNotEmptyDescription?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for endDate */
+  percentageNotEmptyEndDate?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for id */
+  percentageNotEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for lastUpdatedAt */
+  percentageNotEmptyLastUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for name */
+  percentageNotEmptyName?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for notes */
+  percentageNotEmptyNotes?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for parentKpiId */
+  percentageNotEmptyParentKpiId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for position */
+  percentageNotEmptyPosition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for priority */
+  percentageNotEmptyPriority?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for startDate */
+  percentageNotEmptyStartDate?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for status */
+  percentageNotEmptyStatus?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for subjectType */
+  percentageNotEmptySubjectType?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for targetValue */
+  percentageNotEmptyTargetValue?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for type */
+  percentageNotEmptyType?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for unit */
+  percentageNotEmptyUnit?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for updatedAt */
+  percentageNotEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Sum of amounts contained in the field completionPercentage */
+  sumCompletionPercentage?: Maybe<Scalars['Float']['output']>;
+  /** Sum of amounts contained in the field currentValue */
+  sumCurrentValue?: Maybe<Scalars['Float']['output']>;
+  /** Sum of amounts contained in the field position */
+  sumPosition?: Maybe<Scalars['Float']['output']>;
+  /** Sum of amounts contained in the field targetValue */
+  sumTargetValue?: Maybe<Scalars['Float']['output']>;
+  /** Total number of records in the connection */
+  totalCount?: Maybe<Scalars['Int']['output']>;
+};
+
+/** Key Performance Indicator */
+export type KpiCreateInput = {
+  /** Whether KPI is updated automatically from system data */
+  autoUpdate?: InputMaybe<Scalars['Boolean']['input']>;
+  /** category classification for the KPI */
+  category?: InputMaybe<Scalars['String']['input']>;
+  /** Percentage of KPI completion */
+  completionPercentage?: InputMaybe<Scalars['Float']['input']>;
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Employee who created this KPI */
+  createdBy?: InputMaybe<Scalars['ID']['input']>;
+  /** Employee who created this KPI */
+  createdById?: InputMaybe<Scalars['ID']['input']>;
+  /** Current achieved value */
+  currentValue?: InputMaybe<Scalars['Float']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** KPI description */
+  description?: InputMaybe<Scalars['String']['input']>;
+  /** KPI period end date */
+  endDate: Scalars['DateTime']['input'];
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** When KPI was last updated */
+  lastUpdatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** KPI name */
+  name?: InputMaybe<Scalars['String']['input']>;
+  /** Additional notes about the KPI */
+  notes?: InputMaybe<Scalars['String']['input']>;
+  /** ID of parent KPI for cascading */
+  parentKpiId?: InputMaybe<Scalars['String']['input']>;
+  /** Employee responsible for this KPI */
+  personInCharge?: InputMaybe<Scalars['ID']['input']>;
+  /** Employee responsible for this KPI */
+  personInChargeId?: InputMaybe<Scalars['ID']['input']>;
+  /** KPI record position */
+  position?: InputMaybe<Scalars['Float']['input']>;
+  /** KPI priority level */
+  priority?: InputMaybe<KpiPriorityEnum>;
+  /** KPI period start date */
+  startDate: Scalars['DateTime']['input'];
+  /** KPI status */
+  status?: InputMaybe<KpiStatusEnum>;
+  /** Type of Kpi Subject */
+  subjectType: KpiSubjectTypeEnum;
+  /** Target value to achieve */
+  targetValue: Scalars['Float']['input'];
+  /** Type of KPI metric */
+  type?: InputMaybe<Scalars['String']['input']>;
+  /** Unit of measurement (leads, deals, VND, %) */
+  unit?: InputMaybe<Scalars['String']['input']>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+/** Key Performance Indicator */
+export type KpiEdge = {
+  __typename?: 'KpiEdge';
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  node?: Maybe<Kpi>;
+};
+
+/** Performance evaluation and assessment of KPI achievements */
+export type KpiEvaluation = {
+  __typename?: 'KpiEvaluation';
+  /** Numerical score representing KPI achievement (0-100) */
+  achievementScore?: Maybe<Scalars['Float']['output']>;
+  /** Detailed feedback and observations from the evaluator */
+  comments?: Maybe<Scalars['String']['output']>;
+  /** Creation date */
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Date when the record was deleted */
+  deletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Manager or supervisor who performed the evaluation */
+  evaluatedBy?: Maybe<Scalars['String']['output']>;
+  /** Date when the evaluation was conducted */
+  evaluationDate?: Maybe<Scalars['DateTime']['output']>;
+  /** Id */
+  id?: Maybe<Scalars['UUID']['output']>;
+  /** Reference to the evaluated KPI */
+  kpiId?: Maybe<Scalars['String']['output']>;
+  /** Suggestions for KPI targets and improvements in the next period */
+  nextPeriodSuggestion?: Maybe<Scalars['String']['output']>;
+  /** Position in evaluation timeline */
+  position?: Maybe<Scalars['Position']['output']>;
+  /** Qualitative assessment of KPI performance */
+  qualityRating?: Maybe<KpiEvaluationQualityRatingEnum>;
+  /** Suggestions for improvement and future actions */
+  recommendations?: Maybe<Scalars['String']['output']>;
+  /** Last time the record was changed */
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+/** Performance evaluation and assessment of KPI achievements */
+export type KpiEvaluationConnection = {
+  __typename?: 'KpiEvaluationConnection';
+  /** Average amount contained in the field achievementScore */
+  avgAchievementScore?: Maybe<Scalars['Float']['output']>;
+  /** Number of empty values for achievementScore */
+  countEmptyAchievementScore?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for comments */
+  countEmptyComments?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for createdAt */
+  countEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for deletedAt */
+  countEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for evaluatedBy */
+  countEmptyEvaluatedBy?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for evaluationDate */
+  countEmptyEvaluationDate?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for id */
+  countEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for kpiId */
+  countEmptyKpiId?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for nextPeriodSuggestion */
+  countEmptyNextPeriodSuggestion?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for position */
+  countEmptyPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for qualityRating */
+  countEmptyQualityRating?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for recommendations */
+  countEmptyRecommendations?: Maybe<Scalars['Int']['output']>;
+  /** Number of empty values for updatedAt */
+  countEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for achievementScore */
+  countNotEmptyAchievementScore?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for comments */
+  countNotEmptyComments?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for createdAt */
+  countNotEmptyCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for deletedAt */
+  countNotEmptyDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for evaluatedBy */
+  countNotEmptyEvaluatedBy?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for evaluationDate */
+  countNotEmptyEvaluationDate?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for id */
+  countNotEmptyId?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for kpiId */
+  countNotEmptyKpiId?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for nextPeriodSuggestion */
+  countNotEmptyNextPeriodSuggestion?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for position */
+  countNotEmptyPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for qualityRating */
+  countNotEmptyQualityRating?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for recommendations */
+  countNotEmptyRecommendations?: Maybe<Scalars['Int']['output']>;
+  /** Number of non-empty values for updatedAt */
+  countNotEmptyUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for achievementScore */
+  countUniqueValuesAchievementScore?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for comments */
+  countUniqueValuesComments?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for createdAt */
+  countUniqueValuesCreatedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for deletedAt */
+  countUniqueValuesDeletedAt?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for evaluatedBy */
+  countUniqueValuesEvaluatedBy?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for evaluationDate */
+  countUniqueValuesEvaluationDate?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for id */
+  countUniqueValuesId?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for kpiId */
+  countUniqueValuesKpiId?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for nextPeriodSuggestion */
+  countUniqueValuesNextPeriodSuggestion?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for position */
+  countUniqueValuesPosition?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for qualityRating */
+  countUniqueValuesQualityRating?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for recommendations */
+  countUniqueValuesRecommendations?: Maybe<Scalars['Int']['output']>;
+  /** Number of unique values for updatedAt */
+  countUniqueValuesUpdatedAt?: Maybe<Scalars['Int']['output']>;
+  edges?: Maybe<Array<KpiEvaluationEdge>>;
+  /** Maximum amount contained in the field achievementScore */
+  maxAchievementScore?: Maybe<Scalars['Float']['output']>;
+  /** Latest date contained in the field createdAt */
+  maxCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field deletedAt */
+  maxDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field evaluationDate */
+  maxEvaluationDate?: Maybe<Scalars['DateTime']['output']>;
+  /** Latest date contained in the field updatedAt */
+  maxUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Minimum amount contained in the field achievementScore */
+  minAchievementScore?: Maybe<Scalars['Float']['output']>;
+  /** Earliest date contained in the field createdAt */
+  minCreatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field deletedAt */
+  minDeletedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field evaluationDate */
+  minEvaluationDate?: Maybe<Scalars['DateTime']['output']>;
+  /** Earliest date contained in the field updatedAt */
+  minUpdatedAt?: Maybe<Scalars['DateTime']['output']>;
+  pageInfo?: Maybe<PageInfo>;
+  /** Percentage of empty values for achievementScore */
+  percentageEmptyAchievementScore?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for comments */
+  percentageEmptyComments?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for createdAt */
+  percentageEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for deletedAt */
+  percentageEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for evaluatedBy */
+  percentageEmptyEvaluatedBy?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for evaluationDate */
+  percentageEmptyEvaluationDate?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for id */
+  percentageEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for kpiId */
+  percentageEmptyKpiId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for nextPeriodSuggestion */
+  percentageEmptyNextPeriodSuggestion?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for position */
+  percentageEmptyPosition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for qualityRating */
+  percentageEmptyQualityRating?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for recommendations */
+  percentageEmptyRecommendations?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of empty values for updatedAt */
+  percentageEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for achievementScore */
+  percentageNotEmptyAchievementScore?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for comments */
+  percentageNotEmptyComments?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for createdAt */
+  percentageNotEmptyCreatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for deletedAt */
+  percentageNotEmptyDeletedAt?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for evaluatedBy */
+  percentageNotEmptyEvaluatedBy?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for evaluationDate */
+  percentageNotEmptyEvaluationDate?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for id */
+  percentageNotEmptyId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for kpiId */
+  percentageNotEmptyKpiId?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for nextPeriodSuggestion */
+  percentageNotEmptyNextPeriodSuggestion?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for position */
+  percentageNotEmptyPosition?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for qualityRating */
+  percentageNotEmptyQualityRating?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for recommendations */
+  percentageNotEmptyRecommendations?: Maybe<Scalars['Float']['output']>;
+  /** Percentage of non-empty values for updatedAt */
+  percentageNotEmptyUpdatedAt?: Maybe<Scalars['Float']['output']>;
+  /** Sum of amounts contained in the field achievementScore */
+  sumAchievementScore?: Maybe<Scalars['Float']['output']>;
+  /** Total number of records in the connection */
+  totalCount?: Maybe<Scalars['Int']['output']>;
+};
+
+/** Performance evaluation and assessment of KPI achievements */
+export type KpiEvaluationCreateInput = {
+  /** Numerical score representing KPI achievement (0-100) */
+  achievementScore: Scalars['Float']['input'];
+  /** Detailed feedback and observations from the evaluator */
+  comments?: InputMaybe<Scalars['String']['input']>;
+  /** Creation date */
+  createdAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Date when the record was deleted */
+  deletedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  /** Manager or supervisor who performed the evaluation */
+  evaluatedBy?: InputMaybe<Scalars['String']['input']>;
+  /** Date when the evaluation was conducted */
+  evaluationDate: Scalars['DateTime']['input'];
+  /** Id */
+  id?: InputMaybe<Scalars['ID']['input']>;
+  /** Reference to the evaluated KPI */
+  kpiId?: InputMaybe<Scalars['String']['input']>;
+  /** Suggestions for KPI targets and improvements in the next period */
+  nextPeriodSuggestion?: InputMaybe<Scalars['String']['input']>;
+  /** Position in evaluation timeline */
+  position: Scalars['Position']['input'];
+  /** Qualitative assessment of KPI performance */
+  qualityRating?: InputMaybe<KpiEvaluationQualityRatingEnum>;
+  /** Suggestions for improvement and future actions */
+  recommendations?: InputMaybe<Scalars['String']['input']>;
+  /** Last time the record was changed */
+  updatedAt?: InputMaybe<Scalars['DateTime']['input']>;
+};
+
+/** Performance evaluation and assessment of KPI achievements */
+export type KpiEvaluationEdge = {
+  __typename?: 'KpiEvaluationEdge';
+  cursor?: Maybe<Scalars['Cursor']['output']>;
+  node?: Maybe<KpiEvaluation>;
+};
+
+/** Performance evaluation and assessment of KPI achievements */
+export type KpiEvaluationFilterInput = {
+  /** Numerical score representing KPI achievement (0-100) */
+  achievementScore?: InputMaybe<FloatFilter>;
+  and?: InputMaybe<Array<InputMaybe<KpiEvaluationFilterInput>>>;
+  /** Detailed feedback an

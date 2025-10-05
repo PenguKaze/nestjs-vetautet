@@ -1,0 +1,3080 @@
+ery(baseOptions?: Apollo.LazyQueryHookOptions<GetWidgetAgentQuery, GetWidgetAgentQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetWidgetAgentQuery, GetWidgetAgentQueryVariables>(GetWidgetAgentDocument, options);
+        }
+export function useGetWidgetAgentSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetWidgetAgentQuery, GetWidgetAgentQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetWidgetAgentQuery, GetWidgetAgentQueryVariables>(GetWidgetAgentDocument, options);
+        }
+export type GetWidgetAgentQueryHookResult = ReturnType<typeof useGetWidgetAgentQuery>;
+export type GetWidgetAgentLazyQueryHookResult = ReturnType<typeof useGetWidgetAgentLazyQuery>;
+export type GetWidgetAgentSuspenseQueryHookResult = ReturnType<typeof useGetWidgetAgentSuspenseQuery>;
+export type GetWidgetAgentQueryResult = Apollo.QueryResult<GetWidgetAgentQuery, GetWidgetAgentQueryVariables>;
+export const CreatePeopleDocument = gql`
+    mutation CreatePeople($data: [PersonCreateInput!]) {
+  createPeople(data: $data) {
+    id
+  }
+}
+    `;
+export type CreatePeopleMutationFn = Apollo.MutationFunction<CreatePeopleMutation, CreatePeopleMutationVariables>;
+
+/**
+ * __useCreatePeopleMutation__
+ *
+ * To run a mutation, you first call `useCreatePeopleMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useCreatePeopleMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [createPeopleMutation, { data, loading, error }] = useCreatePeopleMutation({
+ *   variables: {
+ *      data: // value for 'data'
+ *   },
+ * });
+ */
+export function useCreatePeopleMutation(baseOptions?: Apollo.MutationHookOptions<CreatePeopleMutation, CreatePeopleMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<CreatePeopleMutation, CreatePeopleMutationVariables>(CreatePeopleDocument, options);
+      }
+export type CreatePeopleMutationHookResult = ReturnType<typeof useCreatePeopleMutation>;
+export type CreatePeopleMutationResult = Apollo.MutationResult<CreatePeopleMutation>;
+export type CreatePeopleMutationOptions = Apollo.BaseMutationOptions<CreatePeopleMutation, CreatePeopleMutationVariables>;
+export const GetCustomerAnalyticDocument = gql`
+    query GetCustomerAnalytic {
+  getCustomerAnalytic {
+    overview {
+      customers {
+        total
+        totalsPrev
+        percentageChange
+      }
+      totalOrderValue {
+        total
+        totalsPrev
+        percentageChange
+      }
+      averageOrderValue {
+        total
+        totalsPrev
+        percentageChange
+      }
+    }
+    statusDistributions {
+      status
+      count
+      percentage
+    }
+    tiersDistributions {
+      id
+      name
+      displayName
+      icon
+      color
+      count
+      percentage
+    }
+    regionAnalytics {
+      province
+      totalCustomer
+      averageRevenue
+      percentage
+    }
+    professionAnalytics {
+      profession
+      totalCustomer
+      averageRevenue
+      percentage
+    }
+  }
+}
+    `;
+
+/**
+ * __useGetCustomerAnalyticQuery__
+ *
+ * To run a query within a React component, call `useGetCustomerAnalyticQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetCustomerAnalyticQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetCustomerAnalyticQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useGetCustomerAnalyticQuery(baseOptions?: Apollo.QueryHookOptions<GetCustomerAnalyticQuery, GetCustomerAnalyticQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetCustomerAnalyticQuery, GetCustomerAnalyticQueryVariables>(GetCustomerAnalyticDocument, options);
+      }
+export function useGetCustomerAnalyticLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetCustomerAnalyticQuery, GetCustomerAnalyticQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetCustomerAnalyticQuery, GetCustomerAnalyticQueryVariables>(GetCustomerAnalyticDocument, options);
+        }
+export function useGetCustomerAnalyticSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetCustomerAnalyticQuery, GetCustomerAnalyticQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetCustomerAnalyticQuery, GetCustomerAnalyticQueryVariables>(GetCustomerAnalyticDocument, options);
+        }
+export type GetCustomerAnalyticQueryHookResult = ReturnType<typeof useGetCustomerAnalyticQuery>;
+export type GetCustomerAnalyticLazyQueryHookResult = ReturnType<typeof useGetCustomerAnalyticLazyQuery>;
+export type GetCustomerAnalyticSuspenseQueryHookResult = ReturnType<typeof useGetCustomerAnalyticSuspenseQuery>;
+export type GetCustomerAnalyticQueryResult = Apollo.QueryResult<GetCustomerAnalyticQuery, GetCustomerAnalyticQueryVariables>;
+export const GetCustomerStatsTierDocument = gql`
+    query GetCustomerStatsTier {
+  getCustomerStatsTier {
+    tiers {
+      id
+      name
+      displayName
+      icon
+      color
+      totalCustomers
+      totalCustomersPrev
+      percentageChange
+    }
+    behaviors {
+      id
+      name
+      displayName
+      totalCustomers
+      totalCustomersPrev
+      percentageChange
+      icon
+      color
+    }
+  }
+}
+    `;
+
+/**
+ * __useGetCustomerStatsTierQuery__
+ *
+ * To run a query within a React component, call `useGetCustomerStatsTierQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetCustomerStatsTierQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetCustomerStatsTierQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useGetCustomerStatsTierQuery(baseOptions?: Apollo.QueryHookOptions<GetCustomerStatsTierQuery, GetCustomerStatsTierQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetCustomerStatsTierQuery, GetCustomerStatsTierQueryVariables>(GetCustomerStatsTierDocument, options);
+      }
+export function useGetCustomerStatsTierLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetCustomerStatsTierQuery, GetCustomerStatsTierQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetCustomerStatsTierQuery, GetCustomerStatsTierQueryVariables>(GetCustomerStatsTierDocument, options);
+        }
+export function useGetCustomerStatsTierSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetCustomerStatsTierQuery, GetCustomerStatsTierQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetCustomerStatsTierQuery, GetCustomerStatsTierQueryVariables>(GetCustomerStatsTierDocument, options);
+        }
+export type GetCustomerStatsTierQueryHookResult = ReturnType<typeof useGetCustomerStatsTierQuery>;
+export type GetCustomerStatsTierLazyQueryHookResult = ReturnType<typeof useGetCustomerStatsTierLazyQuery>;
+export type GetCustomerStatsTierSuspenseQueryHookResult = ReturnType<typeof useGetCustomerStatsTierSuspenseQuery>;
+export type GetCustomerStatsTierQueryResult = Apollo.QueryResult<GetCustomerStatsTierQuery, GetCustomerStatsTierQueryVariables>;
+export const GetCustomersWithTiersAndBehaviorsDocument = gql`
+    query GetCustomersWithTiersAndBehaviors($filter: CustomerFilterInput) {
+  getCustomersWithTiersAndBehaviors(filter: $filter) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      hasPreviousPage
+      startCursor
+      endCursor
+    }
+    edges {
+      cursor
+      node {
+        id
+        firstName
+        lastName
+        fullName
+        primaryEmail
+        primaryPhoneNumber
+        jobTitle
+        birthday
+        companyName
+        age
+        avatarUrl
+        linkedinUrl
+        address
+        city
+        province
+        zipCode
+        gender
+        profession
+        companySize
+        status
+        favorCommunicationChannel
+        notes
+        receiveEmailMarketing
+        receiveSMSMarketing
+        lastInteractionAt
+        interactionScore
+        createdAt
+        updatedAt
+        deletedAt
+        totalOrderValue
+        totalOrders
+        averageOrderValue
+        firstOrderDate
+        lastOrderDate
+        daysSinceLastOrder
+        fullAddress
+        tier {
+          id
+          displayName
+          icon
+          color
+        }
+        behavior {
+          id
+          displayName
+          icon
+          color
+        }
+        products {
+          id
+          name
+        }
+      }
+    }
+  }
+}
+    `;
+
+/**
+ * __useGetCustomersWithTiersAndBehaviorsQuery__
+ *
+ * To run a query within a React component, call `useGetCustomersWithTiersAndBehaviorsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetCustomersWithTiersAndBehaviorsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetCustomersWithTiersAndBehaviorsQuery({
+ *   variables: {
+ *      filter: // value for 'filter'
+ *   },
+ * });
+ */
+export function useGetCustomersWithTiersAndBehaviorsQuery(baseOptions?: Apollo.QueryHookOptions<GetCustomersWithTiersAndBehaviorsQuery, GetCustomersWithTiersAndBehaviorsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetCustomersWithTiersAndBehaviorsQuery, GetCustomersWithTiersAndBehaviorsQueryVariables>(GetCustomersWithTiersAndBehaviorsDocument, options);
+      }
+export function useGetCustomersWithTiersAndBehaviorsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetCustomersWithTiersAndBehaviorsQuery, GetCustomersWithTiersAndBehaviorsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetCustomersWithTiersAndBehaviorsQuery, GetCustomersWithTiersAndBehaviorsQueryVariables>(GetCustomersWithTiersAndBehaviorsDocument, options);
+        }
+export function useGetCustomersWithTiersAndBehaviorsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetCustomersWithTiersAndBehaviorsQuery, GetCustomersWithTiersAndBehaviorsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetCustomersWithTiersAndBehaviorsQuery, GetCustomersWithTiersAndBehaviorsQueryVariables>(GetCustomersWithTiersAndBehaviorsDocument, options);
+        }
+export type GetCustomersWithTiersAndBehaviorsQueryHookResult = ReturnType<typeof useGetCustomersWithTiersAndBehaviorsQuery>;
+export type GetCustomersWithTiersAndBehaviorsLazyQueryHookResult = ReturnType<typeof useGetCustomersWithTiersAndBehaviorsLazyQuery>;
+export type GetCustomersWithTiersAndBehaviorsSuspenseQueryHookResult = ReturnType<typeof useGetCustomersWithTiersAndBehaviorsSuspenseQuery>;
+export type GetCustomersWithTiersAndBehaviorsQueryResult = Apollo.QueryResult<GetCustomersWithTiersAndBehaviorsQuery, GetCustomersWithTiersAndBehaviorsQueryVariables>;
+export const DashboardFunnelDocument = gql`
+    query DashboardFunnel {
+  leadAnalytic {
+    conversionFunnel {
+      status
+      label
+      count
+      total
+      percentage
+      dropPercent
+    }
+    sourceAnalytics {
+      source
+      label
+      count
+      total
+      percentage
+    }
+  }
+}
+    `;
+
+/**
+ * __useDashboardFunnelQuery__
+ *
+ * To run a query within a React component, call `useDashboardFunnelQuery` and pass it any options that fit your needs.
+ * When your component renders, `useDashboardFunnelQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useDashboardFunnelQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useDashboardFunnelQuery(baseOptions?: Apollo.QueryHookOptions<DashboardFunnelQuery, DashboardFunnelQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<DashboardFunnelQuery, DashboardFunnelQueryVariables>(DashboardFunnelDocument, options);
+      }
+export function useDashboardFunnelLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<DashboardFunnelQuery, DashboardFunnelQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<DashboardFunnelQuery, DashboardFunnelQueryVariables>(DashboardFunnelDocument, options);
+        }
+export function useDashboardFunnelSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<DashboardFunnelQuery, DashboardFunnelQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<DashboardFunnelQuery, DashboardFunnelQueryVariables>(DashboardFunnelDocument, options);
+        }
+export type DashboardFunnelQueryHookResult = ReturnType<typeof useDashboardFunnelQuery>;
+export type DashboardFunnelLazyQueryHookResult = ReturnType<typeof useDashboardFunnelLazyQuery>;
+export type DashboardFunnelSuspenseQueryHookResult = ReturnType<typeof useDashboardFunnelSuspenseQuery>;
+export type DashboardFunnelQueryResult = Apollo.QueryResult<DashboardFunnelQuery, DashboardFunnelQueryVariables>;
+export const DashboardDocument = gql`
+    query Dashboard {
+  overview {
+    revenue {
+      thisMonthValue
+      lastMonthValue
+      percentageChange
+      kpiProgress
+    }
+    leads {
+      thisMonthValue
+      lastMonthValue
+      percentageChange
+      kpiProgress
+    }
+    conversionRate {
+      thisMonthValue
+      lastMonthValue
+      percentageChange
+      kpiProgress
+    }
+    tasks {
+      thisMonthValue
+      lastMonthValue
+      percentageChange
+      kpiProgress
+    }
+  }
+}
+    `;
+
+/**
+ * __useDashboardQuery__
+ *
+ * To run a query within a React component, call `useDashboardQuery` and pass it any options that fit your needs.
+ * When your component renders, `useDashboardQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useDashboardQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useDashboardQuery(baseOptions?: Apollo.QueryHookOptions<DashboardQuery, DashboardQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<DashboardQuery, DashboardQueryVariables>(DashboardDocument, options);
+      }
+export function useDashboardLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<DashboardQuery, DashboardQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<DashboardQuery, DashboardQueryVariables>(DashboardDocument, options);
+        }
+export function useDashboardSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<DashboardQuery, DashboardQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<DashboardQuery, DashboardQueryVariables>(DashboardDocument, options);
+        }
+export type DashboardQueryHookResult = ReturnType<typeof useDashboardQuery>;
+export type DashboardLazyQueryHookResult = ReturnType<typeof useDashboardLazyQuery>;
+export type DashboardSuspenseQueryHookResult = ReturnType<typeof useDashboardSuspenseQuery>;
+export type DashboardQueryResult = Apollo.QueryResult<DashboardQuery, DashboardQueryVariables>;
+export const DashboardTaskMeetingDocument = gql`
+    query DashboardTaskMeeting {
+  events {
+    tasks {
+      id
+      title
+      dueAt
+      priority {
+        value
+        label
+        color
+      }
+      status
+    }
+    meetings {
+      id
+      title
+      description
+      startsAt
+      endsAt
+    }
+  }
+}
+    `;
+
+/**
+ * __useDashboardTaskMeetingQuery__
+ *
+ * To run a query within a React component, call `useDashboardTaskMeetingQuery` and pass it any options that fit your needs.
+ * When your component renders, `useDashboardTaskMeetingQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useDashboardTaskMeetingQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useDashboardTaskMeetingQuery(baseOptions?: Apollo.QueryHookOptions<DashboardTaskMeetingQuery, DashboardTaskMeetingQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<DashboardTaskMeetingQuery, DashboardTaskMeetingQueryVariables>(DashboardTaskMeetingDocument, options);
+      }
+export function useDashboardTaskMeetingLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<DashboardTaskMeetingQuery, DashboardTaskMeetingQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<DashboardTaskMeetingQuery, DashboardTaskMeetingQueryVariables>(DashboardTaskMeetingDocument, options);
+        }
+export function useDashboardTaskMeetingSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<DashboardTaskMeetingQuery, DashboardTaskMeetingQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<DashboardTaskMeetingQuery, DashboardTaskMeetingQueryVariables>(DashboardTaskMeetingDocument, options);
+        }
+export type DashboardTaskMeetingQueryHookResult = ReturnType<typeof useDashboardTaskMeetingQuery>;
+export type DashboardTaskMeetingLazyQueryHookResult = ReturnType<typeof useDashboardTaskMeetingLazyQuery>;
+export type DashboardTaskMeetingSuspenseQueryHookResult = ReturnType<typeof useDashboardTaskMeetingSuspenseQuery>;
+export type DashboardTaskMeetingQueryResult = Apollo.QueryResult<DashboardTaskMeetingQuery, DashboardTaskMeetingQueryVariables>;
+export const DashboardChartDocument = gql`
+    query DashboardChart {
+  chartDaily {
+    cards {
+      todayRevenue
+      yesterdayRevenue
+      dayGrowthPct
+      kpiProgress
+      revenueGrowthPct
+      dayKpiTarget
+    }
+    columns {
+      revenue
+      date
+    }
+  }
+}
+    `;
+
+/**
+ * __useDashboardChartQuery__
+ *
+ * To run a query within a React component, call `useDashboardChartQuery` and pass it any options that fit your needs.
+ * When your component renders, `useDashboardChartQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useDashboardChartQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useDashboardChartQuery(baseOptions?: Apollo.QueryHookOptions<DashboardChartQuery, DashboardChartQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<DashboardChartQuery, DashboardChartQueryVariables>(DashboardChartDocument, options);
+      }
+export function useDashboardChartLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<DashboardChartQuery, DashboardChartQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<DashboardChartQuery, DashboardChartQueryVariables>(DashboardChartDocument, options);
+        }
+export function useDashboardChartSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<DashboardChartQuery, DashboardChartQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<DashboardChartQuery, DashboardChartQueryVariables>(DashboardChartDocument, options);
+        }
+export type DashboardChartQueryHookResult = ReturnType<typeof useDashboardChartQuery>;
+export type DashboardChartLazyQueryHookResult = ReturnType<typeof useDashboardChartLazyQuery>;
+export type DashboardChartSuspenseQueryHookResult = ReturnType<typeof useDashboardChartSuspenseQuery>;
+export type DashboardChartQueryResult = Apollo.QueryResult<DashboardChartQuery, DashboardChartQueryVariables>;
+export const DashboardTopPerformersDocument = gql`
+    query DashboardTopPerformers {
+  performance {
+    topEmployees {
+      firstName
+      lastName
+      revenue
+      rate
+      deal
+      fullName
+    }
+    topProducts {
+      id
+      name
+      category
+      revenue
+      rate
+      deal
+    }
+  }
+}
+    `;
+
+/**
+ * __useDashboardTopPerformersQuery__
+ *
+ * To run a query within a React component, call `useDashboardTopPerformersQuery` and pass it any options that fit your needs.
+ * When your component renders, `useDashboardTopPerformersQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useDashboardTopPerformersQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useDashboardTopPerformersQuery(baseOptions?: Apollo.QueryHookOptions<DashboardTopPerformersQuery, DashboardTopPerformersQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<DashboardTopPerformersQuery, DashboardTopPerformersQueryVariables>(DashboardTopPerformersDocument, options);
+      }
+export function useDashboardTopPerformersLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<DashboardTopPerformersQuery, DashboardTopPerformersQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<DashboardTopPerformersQuery, DashboardTopPerformersQueryVariables>(DashboardTopPerformersDocument, options);
+        }
+export function useDashboardTopPerformersSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<DashboardTopPerformersQuery, DashboardTopPerformersQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<DashboardTopPerformersQuery, DashboardTopPerformersQueryVariables>(DashboardTopPerformersDocument, options);
+        }
+export type DashboardTopPerformersQueryHookResult = ReturnType<typeof useDashboardTopPerformersQuery>;
+export type DashboardTopPerformersLazyQueryHookResult = ReturnType<typeof useDashboardTopPerformersLazyQuery>;
+export type DashboardTopPerformersSuspenseQueryHookResult = ReturnType<typeof useDashboardTopPerformersSuspenseQuery>;
+export type DashboardTopPerformersQueryResult = Apollo.QueryResult<DashboardTopPerformersQuery, DashboardTopPerformersQueryVariables>;
+export const AddEmployeeToDepartmentDocument = gql`
+    mutation AddEmployeeToDepartment($input: ModifyDepartmentMembershipInput!) {
+  addEmployeeToDepartment(input: $input)
+}
+    `;
+export type AddEmployeeToDepartmentMutationFn = Apollo.MutationFunction<AddEmployeeToDepartmentMutation, AddEmployeeToDepartmentMutationVariables>;
+
+/**
+ * __useAddEmployeeToDepartmentMutation__
+ *
+ * To run a mutation, you first call `useAddEmployeeToDepartmentMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useAddEmployeeToDepartmentMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [addEmployeeToDepartmentMutation, { data, loading, error }] = useAddEmployeeToDepartmentMutation({
+ *   variables: {
+ *      input: // value for 'input'
+ *   },
+ * });
+ */
+export function useAddEmployeeToDepartmentMutation(baseOptions?: Apollo.MutationHookOptions<AddEmployeeToDepartmentMutation, AddEmployeeToDepartmentMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<AddEmployeeToDepartmentMutation, AddEmployeeToDepartmentMutationVariables>(AddEmployeeToDepartmentDocument, options);
+      }
+export type AddEmployeeToDepartmentMutationHookResult = ReturnType<typeof useAddEmployeeToDepartmentMutation>;
+export type AddEmployeeToDepartmentMutationResult = Apollo.MutationResult<AddEmployeeToDepartmentMutation>;
+export type AddEmployeeToDepartmentMutationOptions = Apollo.BaseMutationOptions<AddEmployeeToDepartmentMutation, AddEmployeeToDepartmentMutationVariables>;
+export const _CreateOneDepartmentDocument = gql`
+    mutation _createOneDepartment($input: CreateDepartmentInput!) {
+  _createOneDepartment(input: $input) {
+    id
+    name
+    status
+    description
+    manager {
+      id
+      employeeCode
+      firstName
+    }
+    managerId
+    budget
+  }
+}
+    `;
+export type _CreateOneDepartmentMutationFn = Apollo.MutationFunction<_CreateOneDepartmentMutation, _CreateOneDepartmentMutationVariables>;
+
+/**
+ * __use_CreateOneDepartmentMutation__
+ *
+ * To run a mutation, you first call `use_CreateOneDepartmentMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `use_CreateOneDepartmentMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [createOneDepartmentMutation, { data, loading, error }] = use_CreateOneDepartmentMutation({
+ *   variables: {
+ *      input: // value for 'input'
+ *   },
+ * });
+ */
+export function use_CreateOneDepartmentMutation(baseOptions?: Apollo.MutationHookOptions<_CreateOneDepartmentMutation, _CreateOneDepartmentMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<_CreateOneDepartmentMutation, _CreateOneDepartmentMutationVariables>(_CreateOneDepartmentDocument, options);
+      }
+export type _CreateOneDepartmentMutationHookResult = ReturnType<typeof use_CreateOneDepartmentMutation>;
+export type _CreateOneDepartmentMutationResult = Apollo.MutationResult<_CreateOneDepartmentMutation>;
+export type _CreateOneDepartmentMutationOptions = Apollo.BaseMutationOptions<_CreateOneDepartmentMutation, _CreateOneDepartmentMutationVariables>;
+export const _DeleteOneDepartmentDocument = gql`
+    mutation _deleteOneDepartment($deleteOneDepartmentId: String!) {
+  _deleteOneDepartment(id: $deleteOneDepartmentId)
+}
+    `;
+export type _DeleteOneDepartmentMutationFn = Apollo.MutationFunction<_DeleteOneDepartmentMutation, _DeleteOneDepartmentMutationVariables>;
+
+/**
+ * __use_DeleteOneDepartmentMutation__
+ *
+ * To run a mutation, you first call `use_DeleteOneDepartmentMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `use_DeleteOneDepartmentMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [deleteOneDepartmentMutation, { data, loading, error }] = use_DeleteOneDepartmentMutation({
+ *   variables: {
+ *      deleteOneDepartmentId: // value for 'deleteOneDepartmentId'
+ *   },
+ * });
+ */
+export function use_DeleteOneDepartmentMutation(baseOptions?: Apollo.MutationHookOptions<_DeleteOneDepartmentMutation, _DeleteOneDepartmentMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<_DeleteOneDepartmentMutation, _DeleteOneDepartmentMutationVariables>(_DeleteOneDepartmentDocument, options);
+      }
+export type _DeleteOneDepartmentMutationHookResult = ReturnType<typeof use_DeleteOneDepartmentMutation>;
+export type _DeleteOneDepartmentMutationResult = Apollo.MutationResult<_DeleteOneDepartmentMutation>;
+export type _DeleteOneDepartmentMutationOptions = Apollo.BaseMutationOptions<_DeleteOneDepartmentMutation, _DeleteOneDepartmentMutationVariables>;
+export const DeleteEmployeeFromDepartmentDocument = gql`
+    mutation DeleteEmployeeFromDepartment($input: ModifyDepartmentMembershipInput!) {
+  deleteEmployeeFromDepartment(input: $input)
+}
+    `;
+export type DeleteEmployeeFromDepartmentMutationFn = Apollo.MutationFunction<DeleteEmployeeFromDepartmentMutation, DeleteEmployeeFromDepartmentMutationVariables>;
+
+/**
+ * __useDeleteEmployeeFromDepartmentMutation__
+ *
+ * To run a mutation, you first call `useDeleteEmployeeFromDepartmentMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useDeleteEmployeeFromDepartmentMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [deleteEmployeeFromDepartmentMutation, { data, loading, error }] = useDeleteEmployeeFromDepartmentMutation({
+ *   variables: {
+ *      input: // value for 'input'
+ *   },
+ * });
+ */
+export function useDeleteEmployeeFromDepartmentMutation(baseOptions?: Apollo.MutationHookOptions<DeleteEmployeeFromDepartmentMutation, DeleteEmployeeFromDepartmentMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<DeleteEmployeeFromDepartmentMutation, DeleteEmployeeFromDepartmentMutationVariables>(DeleteEmployeeFromDepartmentDocument, options);
+      }
+export type DeleteEmployeeFromDepartmentMutationHookResult = ReturnType<typeof useDeleteEmployeeFromDepartmentMutation>;
+export type DeleteEmployeeFromDepartmentMutationResult = Apollo.MutationResult<DeleteEmployeeFromDepartmentMutation>;
+export type DeleteEmployeeFromDepartmentMutationOptions = Apollo.BaseMutationOptions<DeleteEmployeeFromDepartmentMutation, DeleteEmployeeFromDepartmentMutationVariables>;
+export const _UpdateOneDepartmentDocument = gql`
+    mutation _updateOneDepartment($updateOneDepartmentId: String!, $input: UpdateDepartmentInput!) {
+  _updateOneDepartment(id: $updateOneDepartmentId, input: $input) {
+    id
+    name
+    status
+    description
+    manager {
+      id
+      employeeCode
+      email
+      phone
+    }
+    managerId
+    budget
+  }
+}
+    `;
+export type _UpdateOneDepartmentMutationFn = Apollo.MutationFunction<_UpdateOneDepartmentMutation, _UpdateOneDepartmentMutationVariables>;
+
+/**
+ * __use_UpdateOneDepartmentMutation__
+ *
+ * To run a mutation, you first call `use_UpdateOneDepartmentMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `use_UpdateOneDepartmentMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateOneDepartmentMutation, { data, loading, error }] = use_UpdateOneDepartmentMutation({
+ *   variables: {
+ *      updateOneDepartmentId: // value for 'updateOneDepartmentId'
+ *      input: // value for 'input'
+ *   },
+ * });
+ */
+export function use_UpdateOneDepartmentMutation(baseOptions?: Apollo.MutationHookOptions<_UpdateOneDepartmentMutation, _UpdateOneDepartmentMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<_UpdateOneDepartmentMutation, _UpdateOneDepartmentMutationVariables>(_UpdateOneDepartmentDocument, options);
+      }
+export type _UpdateOneDepartmentMutationHookResult = ReturnType<typeof use_UpdateOneDepartmentMutation>;
+export type _UpdateOneDepartmentMutationResult = Apollo.MutationResult<_UpdateOneDepartmentMutation>;
+export type _UpdateOneDepartmentMutationOptions = Apollo.BaseMutationOptions<_UpdateOneDepartmentMutation, _UpdateOneDepartmentMutationVariables>;
+export const _GetAllDepartmentDocument = gql`
+    query _getAllDepartment {
+  _getAllDepartment {
+    id
+    name
+    status
+    description
+    manager {
+      id
+      firstName
+      lastName
+    }
+    managerId
+    employeeCount
+    budget
+    employees {
+      id
+      employeeCode
+      email
+      phone
+      firstName
+      lastName
+      status
+      employmentType
+      position
+      level
+    }
+  }
+}
+    `;
+
+/**
+ * __use_GetAllDepartmentQuery__
+ *
+ * To run a query within a React component, call `use_GetAllDepartmentQuery` and pass it any options that fit your needs.
+ * When your component renders, `use_GetAllDepartmentQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = use_GetAllDepartmentQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function use_GetAllDepartmentQuery(baseOptions?: Apollo.QueryHookOptions<_GetAllDepartmentQuery, _GetAllDepartmentQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<_GetAllDepartmentQuery, _GetAllDepartmentQueryVariables>(_GetAllDepartmentDocument, options);
+      }
+export function use_GetAllDepartmentLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<_GetAllDepartmentQuery, _GetAllDepartmentQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<_GetAllDepartmentQuery, _GetAllDepartmentQueryVariables>(_GetAllDepartmentDocument, options);
+        }
+export function use_GetAllDepartmentSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<_GetAllDepartmentQuery, _GetAllDepartmentQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<_GetAllDepartmentQuery, _GetAllDepartmentQueryVariables>(_GetAllDepartmentDocument, options);
+        }
+export type _GetAllDepartmentQueryHookResult = ReturnType<typeof use_GetAllDepartmentQuery>;
+export type _GetAllDepartmentLazyQueryHookResult = ReturnType<typeof use_GetAllDepartmentLazyQuery>;
+export type _GetAllDepartmentSuspenseQueryHookResult = ReturnType<typeof use_GetAllDepartmentSuspenseQuery>;
+export type _GetAllDepartmentQueryResult = Apollo.QueryResult<_GetAllDepartmentQuery, _GetAllDepartmentQueryVariables>;
+export const CreateEmployeeRecordDocument = gql`
+    mutation CreateEmployeeRecord($input: CreateEmployeeInput!) {
+  createEmployeeRecord(input: $input) {
+    id
+  }
+}
+    `;
+export type CreateEmployeeRecordMutationFn = Apollo.MutationFunction<CreateEmployeeRecordMutation, CreateEmployeeRecordMutationVariables>;
+
+/**
+ * __useCreateEmployeeRecordMutation__
+ *
+ * To run a mutation, you first call `useCreateEmployeeRecordMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useCreateEmployeeRecordMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [createEmployeeRecordMutation, { data, loading, error }] = useCreateEmployeeRecordMutation({
+ *   variables: {
+ *      input: // value for 'input'
+ *   },
+ * });
+ */
+export function useCreateEmployeeRecordMutation(baseOptions?: Apollo.MutationHookOptions<CreateEmployeeRecordMutation, CreateEmployeeRecordMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<CreateEmployeeRecordMutation, CreateEmployeeRecordMutationVariables>(CreateEmployeeRecordDocument, options);
+      }
+export type CreateEmployeeRecordMutationHookResult = ReturnType<typeof useCreateEmployeeRecordMutation>;
+export type CreateEmployeeRecordMutationResult = Apollo.MutationResult<CreateEmployeeRecordMutation>;
+export type CreateEmployeeRecordMutationOptions = Apollo.BaseMutationOptions<CreateEmployeeRecordMutation, CreateEmployeeRecordMutationVariables>;
+export const CreateEmployeeWithAuthDocument = gql`
+    mutation CreateEmployeeWithAuth($input: CreateEmployeeWithAuthInput!) {
+  createEmployeeWithAuth(input: $input) {
+    loginToken
+    workspace
+    employee
+    workspaceMember
+    user {
+      id
+      firstName
+      lastName
+      email
+      defaultAvatarUrl
+      isEmailVerified
+      disabled
+      passwordHash
+      canImpersonate
+      canAccessFullAdminPanel
+      createdAt
+      updatedAt
+      deletedAt
+      locale
+      onboardingStatus
+      userVars
+      supportUserHash
+    }
+    hasAccess
+    message
+  }
+}
+    `;
+export type CreateEmployeeWithAuthMutationFn = Apollo.MutationFunction<CreateEmployeeWithAuthMutation, CreateEmployeeWithAuthMutationVariables>;
+
+/**
+ * __useCreateEmployeeWithAuthMutation__
+ *
+ * To run a mutation, you first call `useCreateEmployeeWithAuthMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useCreateEmployeeWithAuthMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [createEmployeeWithAuthMutation, { data, loading, error }] = useCreateEmployeeWithAuthMutation({
+ *   variables: {
+ *      input: // value for 'input'
+ *   },
+ * });
+ */
+export function useCreateEmployeeWithAuthMutation(baseOptions?: Apollo.MutationHookOptions<CreateEmployeeWithAuthMutation, CreateEmployeeWithAuthMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<CreateEmployeeWithAuthMutation, CreateEmployeeWithAuthMutationVariables>(CreateEmployeeWithAuthDocument, options);
+      }
+export type CreateEmployeeWithAuthMutationHookResult = ReturnType<typeof useCreateEmployeeWithAuthMutation>;
+export type CreateEmployeeWithAuthMutationResult = Apollo.MutationResult<CreateEmployeeWithAuthMutation>;
+export type CreateEmployeeWithAuthMutationOptions = Apollo.BaseMutationOptions<CreateEmployeeWithAuthMutation, CreateEmployeeWithAuthMutationVariables>;
+export const DeleteEmployeeDocument = gql`
+    mutation DeleteEmployee($deleteEmployeeId: UUID) {
+  deleteEmployee(id: $deleteEmployeeId) {
+    employeeCode
+    email
+    phone
+    firstName
+    lastName
+    jobTitle
+    salary
+    performance
+    hireDate
+    terminationDate
+    status
+    employmentType
+    roleId
+    notes
+    level
+    workRole
+    position
+    id
+    createdAt
+    updatedAt
+    deletedAt
+    workspaceMemberId
+  }
+}
+    `;
+export type DeleteEmployeeMutationFn = Apollo.MutationFunction<DeleteEmployeeMutation, DeleteEmployeeMutationVariables>;
+
+/**
+ * __useDeleteEmployeeMutation__
+ *
+ * To run a mutation, you first call `useDeleteEmployeeMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useDeleteEmployeeMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [deleteEmployeeMutation, { data, loading, error }] = useDeleteEmployeeMutation({
+ *   variables: {
+ *      deleteEmployeeId: // value for 'deleteEmployeeId'
+ *   },
+ * });
+ */
+export function useDeleteEmployeeMutation(baseOptions?: Apollo.MutationHookOptions<DeleteEmployeeMutation, DeleteEmployeeMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<DeleteEmployeeMutation, DeleteEmployeeMutationVariables>(DeleteEmployeeDocument, options);
+      }
+export type DeleteEmployeeMutationHookResult = ReturnType<typeof useDeleteEmployeeMutation>;
+export type DeleteEmployeeMutationResult = Apollo.MutationResult<DeleteEmployeeMutation>;
+export type DeleteEmployeeMutationOptions = Apollo.BaseMutationOptions<DeleteEmployeeMutation, DeleteEmployeeMutationVariables>;
+export const GrantEmployeeAccessDocument = gql`
+    mutation GrantEmployeeAccess($input: GrantAccessToEmployeeInput!) {
+  grantEmployeeAccess(input: $input) {
+    hasAccess
+    loginToken
+  }
+}
+    `;
+export type GrantEmployeeAccessMutationFn = Apollo.MutationFunction<GrantEmployeeAccessMutation, GrantEmployeeAccessMutationVariables>;
+
+/**
+ * __useGrantEmployeeAccessMutation__
+ *
+ * To run a mutation, you first call `useGrantEmployeeAccessMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useGrantEmployeeAccessMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [grantEmployeeAccessMutation, { data, loading, error }] = useGrantEmployeeAccessMutation({
+ *   variables: {
+ *      input: // value for 'input'
+ *   },
+ * });
+ */
+export function useGrantEmployeeAccessMutation(baseOptions?: Apollo.MutationHookOptions<GrantEmployeeAccessMutation, GrantEmployeeAccessMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<GrantEmployeeAccessMutation, GrantEmployeeAccessMutationVariables>(GrantEmployeeAccessDocument, options);
+      }
+export type GrantEmployeeAccessMutationHookResult = ReturnType<typeof useGrantEmployeeAccessMutation>;
+export type GrantEmployeeAccessMutationResult = Apollo.MutationResult<GrantEmployeeAccessMutation>;
+export type GrantEmployeeAccessMutationOptions = Apollo.BaseMutationOptions<GrantEmployeeAccessMutation, GrantEmployeeAccessMutationVariables>;
+export const UpdateEmployeeRecordDocument = gql`
+    mutation UpdateEmployeeRecord($input: UpdateEmployeeInput!, $updateEmployeeRecordId: String!) {
+  updateEmployeeRecord(input: $input, id: $updateEmployeeRecordId) {
+    id
+    employeeCode
+    email
+    phone
+    firstName
+    lastName
+    jobTitle
+    salary
+    hireDate
+    terminationDate
+    officialDate
+    status
+    employmentType
+    roleId
+    notes
+    createdAt
+    updatedAt
+    workspaceMemberId
+  }
+}
+    `;
+export type UpdateEmployeeRecordMutationFn = Apollo.MutationFunction<UpdateEmployeeRecordMutation, UpdateEmployeeRecordMutationVariables>;
+
+/**
+ * __useUpdateEmployeeRecordMutation__
+ *
+ * To run a mutation, you first call `useUpdateEmployeeRecordMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateEmployeeRecordMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateEmployeeRecordMutation, { data, loading, error }] = useUpdateEmployeeRecordMutation({
+ *   variables: {
+ *      input: // value for 'input'
+ *      updateEmployeeRecordId: // value for 'updateEmployeeRecordId'
+ *   },
+ * });
+ */
+export function useUpdateEmployeeRecordMutation(baseOptions?: Apollo.MutationHookOptions<UpdateEmployeeRecordMutation, UpdateEmployeeRecordMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<UpdateEmployeeRecordMutation, UpdateEmployeeRecordMutationVariables>(UpdateEmployeeRecordDocument, options);
+      }
+export type UpdateEmployeeRecordMutationHookResult = ReturnType<typeof useUpdateEmployeeRecordMutation>;
+export type UpdateEmployeeRecordMutationResult = Apollo.MutationResult<UpdateEmployeeRecordMutation>;
+export type UpdateEmployeeRecordMutationOptions = Apollo.BaseMutationOptions<UpdateEmployeeRecordMutation, UpdateEmployeeRecordMutationVariables>;
+export const EmployeesListDocument = gql`
+    query EmployeesList($filters: EmployeeFilters, $page: Int!, $limit: Int!) {
+  employeesList(filters: $filters, page: $page, limit: $limit) {
+    employees {
+      id
+      employeeCode
+      email
+      phone
+      firstName
+      lastName
+      jobTitle
+      salary
+      hireDate
+      status
+      employmentType
+      notes
+      createdAt
+      updatedAt
+      level
+      position
+      performance
+      officialDate
+      department {
+        id
+        name
+        status
+        description
+      }
+    }
+    total
+  }
+}
+    `;
+
+/**
+ * __useEmployeesListQuery__
+ *
+ * To run a query within a React component, call `useEmployeesListQuery` and pass it any options that fit your needs.
+ * When your component renders, `useEmployeesListQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useEmployeesListQuery({
+ *   variables: {
+ *      filters: // value for 'filters'
+ *      page: // value for 'page'
+ *      limit: // value for 'limit'
+ *   },
+ * });
+ */
+export function useEmployeesListQuery(baseOptions: Apollo.QueryHookOptions<EmployeesListQuery, EmployeesListQueryVariables> & ({ variables: EmployeesListQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<EmployeesListQuery, EmployeesListQueryVariables>(EmployeesListDocument, options);
+      }
+export function useEmployeesListLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<EmployeesListQuery, EmployeesListQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<EmployeesListQuery, EmployeesListQueryVariables>(EmployeesListDocument, options);
+        }
+export function useEmployeesListSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<EmployeesListQuery, EmployeesListQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<EmployeesListQuery, EmployeesListQueryVariables>(EmployeesListDocument, options);
+        }
+export type EmployeesListQueryHookResult = ReturnType<typeof useEmployeesListQuery>;
+export type EmployeesListLazyQueryHookResult = ReturnType<typeof useEmployeesListLazyQuery>;
+export type EmployeesListSuspenseQueryHookResult = ReturnType<typeof useEmployeesListSuspenseQuery>;
+export type EmployeesListQueryResult = Apollo.QueryResult<EmployeesListQuery, EmployeesListQueryVariables>;
+export const FindManyEmployeeDocument = gql`
+    query FindManyEmployee($lastCursor: String, $filter: EmployeeCursorFilterInput, $orderBy: [EmployeeCursorOrderByInput!], $first: Int) {
+  employeesConnection(
+    filter: $filter
+    orderBy: $orderBy
+    first: $first
+    after: $lastCursor
+  ) {
+    pageInfo {
+      hasNextPage
+      hasPreviousPage
+      startCursor
+      endCursor
+      __typename
+    }
+    edges {
+      node {
+        id
+        employeeCode
+        email
+        phone
+        firstName
+        lastName
+        jobTitle
+        salary
+        hireDate
+        terminationDate
+        officialDate
+        status
+        employmentType
+        roleId
+        notes
+        createdAt
+        updatedAt
+        level
+        position
+        performance
+        workspaceMemberId
+        department {
+          id
+          name
+          status
+          description
+          employeeCount
+          __typename
+        }
+        __typename
+      }
+    }
+    totalCount
+    __typename
+  }
+}
+    `;
+
+/**
+ * __useFindManyEmployeeQuery__
+ *
+ * To run a query within a React component, call `useFindManyEmployeeQuery` and pass it any options that fit your needs.
+ * When your component renders, `useFindManyEmployeeQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useFindManyEmployeeQuery({
+ *   variables: {
+ *      lastCursor: // value for 'lastCursor'
+ *      filter: // value for 'filter'
+ *      orderBy: // value for 'orderBy'
+ *      first: // value for 'first'
+ *   },
+ * });
+ */
+export function useFindManyEmployeeQuery(baseOptions?: Apollo.QueryHookOptions<FindManyEmployeeQuery, FindManyEmployeeQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<FindManyEmployeeQuery, FindManyEmployeeQueryVariables>(FindManyEmployeeDocument, options);
+      }
+export function useFindManyEmployeeLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<FindManyEmployeeQuery, FindManyEmployeeQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<FindManyEmployeeQuery, FindManyEmployeeQueryVariables>(FindManyEmployeeDocument, options);
+        }
+export function useFindManyEmployeeSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<FindManyEmployeeQuery, FindManyEmployeeQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<FindManyEmployeeQuery, FindManyEmployeeQueryVariables>(FindManyEmployeeDocument, options);
+        }
+export type FindManyEmployeeQueryHookResult = ReturnType<typeof useFindManyEmployeeQuery>;
+export type FindManyEmployeeLazyQueryHookResult = ReturnType<typeof useFindManyEmployeeLazyQuery>;
+export type FindManyEmployeeSuspenseQueryHookResult = ReturnType<typeof useFindManyEmployeeSuspenseQuery>;
+export type FindManyEmployeeQueryResult = Apollo.QueryResult<FindManyEmployeeQuery, FindManyEmployeeQueryVariables>;
+export const GetIndicatorHealthStatusDocument = gql`
+    query GetIndicatorHealthStatus($indicatorId: HealthIndicatorId!) {
+  getIndicatorHealthStatus(indicatorId: $indicatorId) {
+    id
+    label
+    description
+    status
+    errorMessage
+    details
+    queues {
+      id
+      queueName
+      status
+    }
+  }
+}
+    `;
+
+/**
+ * __useGetIndicatorHealthStatusQuery__
+ *
+ * To run a query within a React component, call `useGetIndicatorHealthStatusQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetIndicatorHealthStatusQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetIndicatorHealthStatusQuery({
+ *   variables: {
+ *      indicatorId: // value for 'indicatorId'
+ *   },
+ * });
+ */
+export function useGetIndicatorHealthStatusQuery(baseOptions: Apollo.QueryHookOptions<GetIndicatorHealthStatusQuery, GetIndicatorHealthStatusQueryVariables> & ({ variables: GetIndicatorHealthStatusQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetIndicatorHealthStatusQuery, GetIndicatorHealthStatusQueryVariables>(GetIndicatorHealthStatusDocument, options);
+      }
+export function useGetIndicatorHealthStatusLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetIndicatorHealthStatusQuery, GetIndicatorHealthStatusQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetIndicatorHealthStatusQuery, GetIndicatorHealthStatusQueryVariables>(GetIndicatorHealthStatusDocument, options);
+        }
+export function useGetIndicatorHealthStatusSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetIndicatorHealthStatusQuery, GetIndicatorHealthStatusQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetIndicatorHealthStatusQuery, GetIndicatorHealthStatusQueryVariables>(GetIndicatorHealthStatusDocument, options);
+        }
+export type GetIndicatorHealthStatusQueryHookResult = ReturnType<typeof useGetIndicatorHealthStatusQuery>;
+export type GetIndicatorHealthStatusLazyQueryHookResult = ReturnType<typeof useGetIndicatorHealthStatusLazyQuery>;
+export type GetIndicatorHealthStatusSuspenseQueryHookResult = ReturnType<typeof useGetIndicatorHealthStatusSuspenseQuery>;
+export type GetIndicatorHealthStatusQueryResult = Apollo.QueryResult<GetIndicatorHealthStatusQuery, GetIndicatorHealthStatusQueryVariables>;
+export const GetQueueMetricsDocument = gql`
+    query GetQueueMetrics($queueName: String!, $timeRange: QueueMetricsTimeRange) {
+  getQueueMetrics(queueName: $queueName, timeRange: $timeRange) {
+    queueName
+    timeRange
+    workers
+    details {
+      failed
+      completed
+      waiting
+      active
+      delayed
+      failureRate
+    }
+    data {
+      id
+      data {
+        x
+        y
+      }
+    }
+  }
+}
+    `;
+
+/**
+ * __useGetQueueMetricsQuery__
+ *
+ * To run a query within a React component, call `useGetQueueMetricsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetQueueMetricsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetQueueMetricsQuery({
+ *   variables: {
+ *      queueName: // value for 'queueName'
+ *      timeRange: // value for 'timeRange'
+ *   },
+ * });
+ */
+export function useGetQueueMetricsQuery(baseOptions: Apollo.QueryHookOptions<GetQueueMetricsQuery, GetQueueMetricsQueryVariables> & ({ variables: GetQueueMetricsQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetQueueMetricsQuery, GetQueueMetricsQueryVariables>(GetQueueMetricsDocument, options);
+      }
+export function useGetQueueMetricsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetQueueMetricsQuery, GetQueueMetricsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetQueueMetricsQuery, GetQueueMetricsQueryVariables>(GetQueueMetricsDocument, options);
+        }
+export function useGetQueueMetricsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetQueueMetricsQuery, GetQueueMetricsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetQueueMetricsQuery, GetQueueMetricsQueryVariables>(GetQueueMetricsDocument, options);
+        }
+export type GetQueueMetricsQueryHookResult = ReturnType<typeof useGetQueueMetricsQuery>;
+export type GetQueueMetricsLazyQueryHookResult = ReturnType<typeof useGetQueueMetricsLazyQuery>;
+export type GetQueueMetricsSuspenseQueryHookResult = ReturnType<typeof useGetQueueMetricsSuspenseQuery>;
+export type GetQueueMetricsQueryResult = Apollo.QueryResult<GetQueueMetricsQuery, GetQueueMetricsQueryVariables>;
+export const GetSystemHealthStatusDocument = gql`
+    query GetSystemHealthStatus {
+  getSystemHealthStatus {
+    services {
+      id
+      label
+      status
+    }
+  }
+}
+    `;
+
+/**
+ * __useGetSystemHealthStatusQuery__
+ *
+ * To run a query within a React component, call `useGetSystemHealthStatusQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetSystemHealthStatusQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetSystemHealthStatusQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useGetSystemHealthStatusQuery(baseOptions?: Apollo.QueryHookOptions<GetSystemHealthStatusQuery, GetSystemHealthStatusQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetSystemHealthStatusQuery, GetSystemHealthStatusQueryVariables>(GetSystemHealthStatusDocument, options);
+      }
+export function useGetSystemHealthStatusLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetSystemHealthStatusQuery, GetSystemHealthStatusQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetSystemHealthStatusQuery, GetSystemHealthStatusQueryVariables>(GetSystemHealthStatusDocument, options);
+        }
+export function useGetSystemHealthStatusSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetSystemHealthStatusQuery, GetSystemHealthStatusQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetSystemHealthStatusQuery, GetSystemHealthStatusQueryVariables>(GetSystemHealthStatusDocument, options);
+        }
+export type GetSystemHealthStatusQueryHookResult = ReturnType<typeof useGetSystemHealthStatusQuery>;
+export type GetSystemHealthStatusLazyQueryHookResult = ReturnType<typeof useGetSystemHealthStatusLazyQuery>;
+export type GetSystemHealthStatusSuspenseQueryHookResult = ReturnType<typeof useGetSystemHealthStatusSuspenseQuery>;
+export type GetSystemHealthStatusQueryResult = Apollo.QueryResult<GetSystemHealthStatusQuery, GetSystemHealthStatusQueryVariables>;
+export const UpdateLabPublicFeatureFlagDocument = gql`
+    mutation UpdateLabPublicFeatureFlag($input: UpdateLabPublicFeatureFlagInput!) {
+  updateLabPublicFeatureFlag(input: $input) {
+    key
+    value
+  }
+}
+    `;
+export type UpdateLabPublicFeatureFlagMutationFn = Apollo.MutationFunction<UpdateLabPublicFeatureFlagMutation, UpdateLabPublicFeatureFlagMutationVariables>;
+
+/**
+ * __useUpdateLabPublicFeatureFlagMutation__
+ *
+ * To run a mutation, you first call `useUpdateLabPublicFeatureFlagMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateLabPublicFeatureFlagMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateLabPublicFeatureFlagMutation, { data, loading, error }] = useUpdateLabPublicFeatureFlagMutation({
+ *   variables: {
+ *      input: // value for 'input'
+ *   },
+ * });
+ */
+export function useUpdateLabPublicFeatureFlagMutation(baseOptions?: Apollo.MutationHookOptions<UpdateLabPublicFeatureFlagMutation, UpdateLabPublicFeatureFlagMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<UpdateLabPublicFeatureFlagMutation, UpdateLabPublicFeatureFlagMutationVariables>(UpdateLabPublicFeatureFlagDocument, options);
+      }
+export type UpdateLabPublicFeatureFlagMutationHookResult = ReturnType<typeof useUpdateLabPublicFeatureFlagMutation>;
+export type UpdateLabPublicFeatureFlagMutationResult = Apollo.MutationResult<UpdateLabPublicFeatureFlagMutation>;
+export type UpdateLabPublicFeatureFlagMutationOptions = Apollo.BaseMutationOptions<UpdateLabPublicFeatureFlagMutation, UpdateLabPublicFeatureFlagMutationVariables>;
+export const CreateOneLeadDocument = gql`
+    mutation createOneLead($createOneLeadArgs: CreateOneLeadReq!) {
+  _createOneLead(createOneLeadArgs: $createOneLeadArgs) {
+    id
+  }
+}
+    `;
+export type CreateOneLeadMutationFn = Apollo.MutationFunction<CreateOneLeadMutation, CreateOneLeadMutationVariables>;
+
+/**
+ * __useCreateOneLeadMutation__
+ *
+ * To run a mutation, you first call `useCreateOneLeadMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useCreateOneLeadMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [createOneLeadMutation, { data, loading, error }] = useCreateOneLeadMutation({
+ *   variables: {
+ *      createOneLeadArgs: // value for 'createOneLeadArgs'
+ *   },
+ * });
+ */
+export function useCreateOneLeadMutation(baseOptions?: Apollo.MutationHookOptions<CreateOneLeadMutation, CreateOneLeadMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<CreateOneLeadMutation, CreateOneLeadMutationVariables>(CreateOneLeadDocument, options);
+      }
+export type CreateOneLeadMutationHookResult = ReturnType<typeof useCreateOneLeadMutation>;
+export type CreateOneLeadMutationResult = Apollo.MutationResult<CreateOneLeadMutation>;
+export type CreateOneLeadMutationOptions = Apollo.BaseMutationOptions<CreateOneLeadMutation, CreateOneLeadMutationVariables>;
+export const CreateLeadsDocument = gql`
+    mutation CreateLeads($data: [LeadCreateInput!]) {
+  createLeads(data: $data) {
+    id
+  }
+}
+    `;
+export type CreateLeadsMutationFn = Apollo.MutationFunction<CreateLeadsMutation, CreateLeadsMutationVariables>;
+
+/**
+ * __useCreateLeadsMutation__
+ *
+ * To run a mutation, you first call `useCreateLeadsMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useCreateLeadsMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [createLeadsMutation, { data, loading, error }] = useCreateLeadsMutation({
+ *   variables: {
+ *      data: // value for 'data'
+ *   },
+ * });
+ */
+export function useCreateLeadsMutation(baseOptions?: Apollo.MutationHookOptions<CreateLeadsMutation, CreateLeadsMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<CreateLeadsMutation, CreateLeadsMutationVariables>(CreateLeadsDocument, options);
+      }
+export type CreateLeadsMutationHookResult = ReturnType<typeof useCreateLeadsMutation>;
+export type CreateLeadsMutationResult = Apollo.MutationResult<CreateLeadsMutation>;
+export type CreateLeadsMutationOptions = Apollo.BaseMutationOptions<CreateLeadsMutation, CreateLeadsMutationVariables>;
+export const CreateProvinceDocument = gql`
+    mutation CreateProvince($data: ProvinceCreateInput) {
+  createProvince(data: $data) {
+    name
+    code
+    id
+    createdAt
+    updatedAt
+    deletedAt
+  }
+}
+    `;
+export type CreateProvinceMutationFn = Apollo.MutationFunction<CreateProvinceMutation, CreateProvinceMutationVariables>;
+
+/**
+ * __useCreateProvinceMutation__
+ *
+ * To run a mutation, you first call `useCreateProvinceMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useCreateProvinceMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [createProvinceMutation, { data, loading, error }] = useCreateProvinceMutation({
+ *   variables: {
+ *      data: // value for 'data'
+ *   },
+ * });
+ */
+export function useCreateProvinceMutation(baseOptions?: Apollo.MutationHookOptions<CreateProvinceMutation, CreateProvinceMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<CreateProvinceMutation, CreateProvinceMutationVariables>(CreateProvinceDocument, options);
+      }
+export type CreateProvinceMutationHookResult = ReturnType<typeof useCreateProvinceMutation>;
+export type CreateProvinceMutationResult = Apollo.MutationResult<CreateProvinceMutation>;
+export type CreateProvinceMutationOptions = Apollo.BaseMutationOptions<CreateProvinceMutation, CreateProvinceMutationVariables>;
+export const DeleteLeadDocument = gql`
+    mutation DeleteLead($deleteLeadId: UUID) {
+  deleteLead(id: $deleteLeadId) {
+    id
+  }
+}
+    `;
+export type DeleteLeadMutationFn = Apollo.MutationFunction<DeleteLeadMutation, DeleteLeadMutationVariables>;
+
+/**
+ * __useDeleteLeadMutation__
+ *
+ * To run a mutation, you first call `useDeleteLeadMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useDeleteLeadMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [deleteLeadMutation, { data, loading, error }] = useDeleteLeadMutation({
+ *   variables: {
+ *      deleteLeadId: // value for 'deleteLeadId'
+ *   },
+ * });
+ */
+export function useDeleteLeadMutation(baseOptions?: Apollo.MutationHookOptions<DeleteLeadMutation, DeleteLeadMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<DeleteLeadMutation, DeleteLeadMutationVariables>(DeleteLeadDocument, options);
+      }
+export type DeleteLeadMutationHookResult = ReturnType<typeof useDeleteLeadMutation>;
+export type DeleteLeadMutationResult = Apollo.MutationResult<DeleteLeadMutation>;
+export type DeleteLeadMutationOptions = Apollo.BaseMutationOptions<DeleteLeadMutation, DeleteLeadMutationVariables>;
+export const DeleteProvinceDocument = gql`
+    mutation DeleteProvince($deleteProvinceId: UUID) {
+  deleteProvince(id: $deleteProvinceId) {
+    name
+    code
+    id
+    createdAt
+    updatedAt
+    deletedAt
+  }
+}
+    `;
+export type DeleteProvinceMutationFn = Apollo.MutationFunction<DeleteProvinceMutation, DeleteProvinceMutationVariables>;
+
+/**
+ * __useDeleteProvinceMutation__
+ *
+ * To run a mutation, you first call `useDeleteProvinceMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useDeleteProvinceMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [deleteProvinceMutation, { data, loading, error }] = useDeleteProvinceMutation({
+ *   variables: {
+ *      deleteProvinceId: // value for 'deleteProvinceId'
+ *   },
+ * });
+ */
+export function useDeleteProvinceMutation(baseOptions?: Apollo.MutationHookOptions<DeleteProvinceMutation, DeleteProvinceMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<DeleteProvinceMutation, DeleteProvinceMutationVariables>(DeleteProvinceDocument, options);
+      }
+export type DeleteProvinceMutationHookResult = ReturnType<typeof useDeleteProvinceMutation>;
+export type DeleteProvinceMutationResult = Apollo.MutationResult<DeleteProvinceMutation>;
+export type DeleteProvinceMutationOptions = Apollo.BaseMutationOptions<DeleteProvinceMutation, DeleteProvinceMutationVariables>;
+export const TransferLeadDocument = gql`
+    mutation TransferLead($input: TransferLeadDto!) {
+  transferLead(input: $input) {
+    orderId
+    customerId
+  }
+}
+    `;
+export type TransferLeadMutationFn = Apollo.MutationFunction<TransferLeadMutation, TransferLeadMutationVariables>;
+
+/**
+ * __useTransferLeadMutation__
+ *
+ * To run a mutation, you first call `useTransferLeadMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useTransferLeadMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [transferLeadMutation, { data, loading, error }] = useTransferLeadMutation({
+ *   variables: {
+ *      input: // value for 'input'
+ *   },
+ * });
+ */
+export function useTransferLeadMutation(baseOptions?: Apollo.MutationHookOptions<TransferLeadMutation, TransferLeadMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<TransferLeadMutation, TransferLeadMutationVariables>(TransferLeadDocument, options);
+      }
+export type TransferLeadMutationHookResult = ReturnType<typeof useTransferLeadMutation>;
+export type TransferLeadMutationResult = Apollo.MutationResult<TransferLeadMutation>;
+export type TransferLeadMutationOptions = Apollo.BaseMutationOptions<TransferLeadMutation, TransferLeadMutationVariables>;
+export const UpdateOneLeadDocument = gql`
+    mutation UpdateOneLead($input: UpdateLeadReqDto!) {
+  updateOneLead(input: $input)
+}
+    `;
+export type UpdateOneLeadMutationFn = Apollo.MutationFunction<UpdateOneLeadMutation, UpdateOneLeadMutationVariables>;
+
+/**
+ * __useUpdateOneLeadMutation__
+ *
+ * To run a mutation, you first call `useUpdateOneLeadMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateOneLeadMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateOneLeadMutation, { data, loading, error }] = useUpdateOneLeadMutation({
+ *   variables: {
+ *      input: // value for 'input'
+ *   },
+ * });
+ */
+export function useUpdateOneLeadMutation(baseOptions?: Apollo.MutationHookOptions<UpdateOneLeadMutation, UpdateOneLeadMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<UpdateOneLeadMutation, UpdateOneLeadMutationVariables>(UpdateOneLeadDocument, options);
+      }
+export type UpdateOneLeadMutationHookResult = ReturnType<typeof useUpdateOneLeadMutation>;
+export type UpdateOneLeadMutationResult = Apollo.MutationResult<UpdateOneLeadMutation>;
+export type UpdateOneLeadMutationOptions = Apollo.BaseMutationOptions<UpdateOneLeadMutation, UpdateOneLeadMutationVariables>;
+export const UpdateProvinceDocument = gql`
+    mutation UpdateProvince($updateProvinceId: UUID, $data: ProvinceUpdateInput) {
+  updateProvince(id: $updateProvinceId, data: $data) {
+    name
+    code
+    id
+    createdAt
+    updatedAt
+    deletedAt
+  }
+}
+    `;
+export type UpdateProvinceMutationFn = Apollo.MutationFunction<UpdateProvinceMutation, UpdateProvinceMutationVariables>;
+
+/**
+ * __useUpdateProvinceMutation__
+ *
+ * To run a mutation, you first call `useUpdateProvinceMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateProvinceMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateProvinceMutation, { data, loading, error }] = useUpdateProvinceMutation({
+ *   variables: {
+ *      updateProvinceId: // value for 'updateProvinceId'
+ *      data: // value for 'data'
+ *   },
+ * });
+ */
+export function useUpdateProvinceMutation(baseOptions?: Apollo.MutationHookOptions<UpdateProvinceMutation, UpdateProvinceMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<UpdateProvinceMutation, UpdateProvinceMutationVariables>(UpdateProvinceDocument, options);
+      }
+export type UpdateProvinceMutationHookResult = ReturnType<typeof useUpdateProvinceMutation>;
+export type UpdateProvinceMutationResult = Apollo.MutationResult<UpdateProvinceMutation>;
+export type UpdateProvinceMutationOptions = Apollo.BaseMutationOptions<UpdateProvinceMutation, UpdateProvinceMutationVariables>;
+export const FindManyLeadDocument = gql`
+    query FindManyLead($lastCursor: String, $limit: Int, $filter: LeadFilterInput, $orderBy: [LeadOrderByInput], $first: Int) {
+  leads(
+    filter: $filter
+    orderBy: $orderBy
+    limit: $limit
+    after: $lastCursor
+    first: $first
+  ) {
+    pageInfo {
+      hasNextPage
+      hasPreviousPage
+      startCursor
+      endCursor
+    }
+    edges {
+      node {
+        interactionLevel
+        notes
+        collectedAt
+        lastContactedAt
+        assignedAt
+        leadScore
+        createdAt
+        updatedAt
+        deletedAt
+        tags
+        avatarUrl
+        position
+        id
+        name
+        description
+        email
+        jobTitle
+        phone
+        expectedValue
+        contactId
+        source
+        productsOfInterest
+        status
+        priority
+        region
+        content
+        provinceId
+        province {
+          name
+          code
+          id
+        }
+        assigneeId
+        assignee {
+          id
+          name {
+            firstName
+            lastName
+          }
+        }
+        productLeads {
+          edges {
+            node {
+              id
+              quantity
+              product {
+                id
+                name
+                description
+                price
+                sku
+                category
+                imageUrl
+              }
+            }
+          }
+        }
+        tagLeads {
+          edges {
+            node {
+              tag {
+                id
+                name
+                color
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+    `;
+
+/**
+ * __useFindManyLeadQuery__
+ *
+ * To run a query within a React component, call `useFindManyLeadQuery` and pass it any options that fit your needs.
+ * When your component renders, `useFindManyLeadQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useFindManyLeadQuery({
+ *   variables: {
+ *      lastCursor: // value for 'lastCursor'
+ *      limit: // value for 'limit'
+ *      filter: // value for 'filter'
+ *      orderBy: // value for 'orderBy'
+ *      first: // value for 'first'
+ *   },
+ * });
+ */
+export function useFindManyLeadQuery(baseOptions?: Apollo.QueryHookOptions<FindManyLeadQuery, FindManyLeadQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<FindManyLeadQuery, FindManyLeadQueryVariables>(FindManyLeadDocument, options);
+      }
+export function useFindManyLeadLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<FindManyLeadQuery, FindManyLeadQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<FindManyLeadQuery, FindManyLeadQueryVariables>(FindManyLeadDocument, options);
+        }
+export function useFindManyLeadSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<FindManyLeadQuery, FindManyLeadQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<FindManyLeadQuery, FindManyLeadQueryVariables>(FindManyLeadDocument, options);
+        }
+export type FindManyLeadQueryHookResult = ReturnType<typeof useFindManyLeadQuery>;
+export type FindManyLeadLazyQueryHookResult = ReturnType<typeof useFindManyLeadLazyQuery>;
+export type FindManyLeadSuspenseQueryHookResult = ReturnType<typeof useFindManyLeadSuspenseQuery>;
+export type FindManyLeadQueryResult = Apollo.QueryResult<FindManyLeadQuery, FindManyLeadQueryVariables>;
+export const FindManyProvincesDocument = gql`
+    query FindManyProvinces($filter: ProvinceFilterInput) {
+  provinces(filter: $filter) {
+    pageInfo {
+      hasNextPage
+      hasPreviousPage
+      startCursor
+      endCursor
+    }
+    edges {
+      node {
+        name
+        code
+        id
+        createdAt
+        updatedAt
+        deletedAt
+      }
+    }
+  }
+}
+    `;
+
+/**
+ * __useFindManyProvincesQuery__
+ *
+ * To run a query within a React component, call `useFindManyProvincesQuery` and pass it any options that fit your needs.
+ * When your component renders, `useFindManyProvincesQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useFindManyProvincesQuery({
+ *   variables: {
+ *      filter: // value for 'filter'
+ *   },
+ * });
+ */
+export function useFindManyProvincesQuery(baseOptions?: Apollo.QueryHookOptions<FindManyProvincesQuery, FindManyProvincesQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<FindManyProvincesQuery, FindManyProvincesQueryVariables>(FindManyProvincesDocument, options);
+      }
+export function useFindManyProvincesLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<FindManyProvincesQuery, FindManyProvincesQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<FindManyProvincesQuery, FindManyProvincesQueryVariables>(FindManyProvincesDocument, options);
+        }
+export function useFindManyProvincesSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<FindManyProvincesQuery, FindManyProvincesQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<FindManyProvincesQuery, FindManyProvincesQueryVariables>(FindManyProvincesDocument, options);
+        }
+export type FindManyProvincesQueryHookResult = ReturnType<typeof useFindManyProvincesQuery>;
+export type FindManyProvincesLazyQueryHookResult = ReturnType<typeof useFindManyProvincesLazyQuery>;
+export type FindManyProvincesSuspenseQueryHookResult = ReturnType<typeof useFindManyProvincesSuspenseQuery>;
+export type FindManyProvincesQueryResult = Apollo.QueryResult<FindManyProvincesQuery, FindManyProvincesQueryVariables>;
+export const FindManyWorkspaceMembersDocument = gql`
+    query FindManyWorkspaceMembers($filter: WorkspaceMemberFilterInput) {
+  workspaceMembers(filter: $filter) {
+    edges {
+      node {
+        id
+        name {
+          firstName
+          lastName
+        }
+      }
+    }
+    pageInfo {
+      hasNextPage
+      hasPreviousPage
+      startCursor
+      endCursor
+    }
+  }
+}
+    `;
+
+/**
+ * __useFindManyWorkspaceMembersQuery__
+ *
+ * To run a query within a React component, call `useFindManyWorkspaceMembersQuery` and pass it any options that fit your needs.
+ * When your component renders, `useFindManyWorkspaceMembersQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useFindManyWorkspaceMembersQuery({
+ *   variables: {
+ *      filter: // value for 'filter'
+ *   },
+ * });
+ */
+export function useFindManyWorkspaceMembersQuery(baseOptions?: Apollo.QueryHookOptions<FindManyWorkspaceMembersQuery, FindManyWorkspaceMembersQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<FindManyWorkspaceMembersQuery, FindManyWorkspaceMembersQueryVariables>(FindManyWorkspaceMembersDocument, options);
+      }
+export function useFindManyWorkspaceMembersLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<FindManyWorkspaceMembersQuery, FindManyWorkspaceMembersQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<FindManyWorkspaceMembersQuery, FindManyWorkspaceMembersQueryVariables>(FindManyWorkspaceMembersDocument, options);
+        }
+export function useFindManyWorkspaceMembersSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<FindManyWorkspaceMembersQuery, FindManyWorkspaceMembersQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<FindManyWorkspaceMembersQuery, FindManyWorkspaceMembersQueryVariables>(FindManyWorkspaceMembersDocument, options);
+        }
+export type FindManyWorkspaceMembersQueryHookResult = ReturnType<typeof useFindManyWorkspaceMembersQuery>;
+export type FindManyWorkspaceMembersLazyQueryHookResult = ReturnType<typeof useFindManyWorkspaceMembersLazyQuery>;
+export type FindManyWorkspaceMembersSuspenseQueryHookResult = ReturnType<typeof useFindManyWorkspaceMembersSuspenseQuery>;
+export type FindManyWorkspaceMembersQueryResult = Apollo.QueryResult<FindManyWorkspaceMembersQuery, FindManyWorkspaceMembersQueryVariables>;
+export const AiSuggestionsDocument = gql`
+    query AiSuggestions($first: Int, $last: Int, $before: String, $after: String, $limit: Int, $filter: AiSuggestionFilterInput, $orderBy: [AiSuggestionOrderByInput]) {
+  aiSuggestions(
+    first: $first
+    last: $last
+    before: $before
+    after: $after
+    limit: $limit
+    filter: $filter
+    orderBy: $orderBy
+  ) {
+    edges {
+      cursor
+      node {
+        title
+        description
+        suggestionType
+        priority
+        type
+        actionType
+        actionData
+        actionUrl
+        actionParameters
+        estimatedTime
+        expectedImpact
+        confidenceScore
+        aiModel
+        generationPrompt
+        relatedLeadIds
+        relatedCustomerIds
+        relatedDealIds
+        status
+        expiresAt
+        viewedAt
+        actedUponAt
+        dismissedAt
+        dismissalReason
+        userFeedback
+        feedbackComment
+        feedbackRating
+        position
+        createdBy {
+          source
+          workspaceMemberId
+          name
+        }
+        id
+        createdAt
+        updatedAt
+        deletedAt
+      }
+    }
+    pageInfo {
+      hasNextPage
+      hasPreviousPage
+      startCursor
+      endCursor
+    }
+  }
+}
+    `;
+
+/**
+ * __useAiSuggestionsQuery__
+ *
+ * To run a query within a React component, call `useAiSuggestionsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useAiSuggestionsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useAiSuggestionsQuery({
+ *   variables: {
+ *      first: // value for 'first'
+ *      last: // value for 'last'
+ *      before: // value for 'before'
+ *      after: // value for 'after'
+ *      limit: // value for 'limit'
+ *      filter: // value for 'filter'
+ *      orderBy: // value for 'orderBy'
+ *   },
+ * });
+ */
+export function useAiSuggestionsQuery(baseOptions?: Apollo.QueryHookOptions<AiSuggestionsQuery, AiSuggestionsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<AiSuggestionsQuery, AiSuggestionsQueryVariables>(AiSuggestionsDocument, options);
+      }
+export function useAiSuggestionsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<AiSuggestionsQuery, AiSuggestionsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<AiSuggestionsQuery, AiSuggestionsQueryVariables>(AiSuggestionsDocument, options);
+        }
+export function useAiSuggestionsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<AiSuggestionsQuery, AiSuggestionsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<AiSuggestionsQuery, AiSuggestionsQueryVariables>(AiSuggestionsDocument, options);
+        }
+export type AiSuggestionsQueryHookResult = ReturnType<typeof useAiSuggestionsQuery>;
+export type AiSuggestionsLazyQueryHookResult = ReturnType<typeof useAiSuggestionsLazyQuery>;
+export type AiSuggestionsSuspenseQueryHookResult = ReturnType<typeof useAiSuggestionsSuspenseQuery>;
+export type AiSuggestionsQueryResult = Apollo.QueryResult<AiSuggestionsQuery, AiSuggestionsQueryVariables>;
+export const GetComprehensiveInsightsDocument = gql`
+    query GetComprehensiveInsights {
+  getComprehensiveInsights {
+    highPriorityLeads {
+      id
+      name
+      company
+      label
+      status
+      lastContactTime
+      priority
+      leadScore
+      source
+      urgencyReason
+    }
+    optimalActions {
+      icon
+      title
+      description
+      relatedLeadsCount
+      actionType
+      estimatedImpact
+      timeframe
+    }
+    performanceInsights {
+      icon
+      title
+      description
+      metric
+      category
+      recommendation
+    }
+    metadata {
+      generatedAt
+      dataFreshness
+      totalLeadsAnalyzed
+      workspaceId
+    }
+  }
+}
+    `;
+
+/**
+ * __useGetComprehensiveInsightsQuery__
+ *
+ * To run a query within a React component, call `useGetComprehensiveInsightsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetComprehensiveInsightsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetComprehensiveInsightsQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useGetComprehensiveInsightsQuery(baseOptions?: Apollo.QueryHookOptions<GetComprehensiveInsightsQuery, GetComprehensiveInsightsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetComprehensiveInsightsQuery, GetComprehensiveInsightsQueryVariables>(GetComprehensiveInsightsDocument, options);
+      }
+export function useGetComprehensiveInsightsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetComprehensiveInsightsQuery, GetComprehensiveInsightsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetComprehensiveInsightsQuery, GetComprehensiveInsightsQueryVariables>(GetComprehensiveInsightsDocument, options);
+        }
+export function useGetComprehensiveInsightsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetComprehensiveInsightsQuery, GetComprehensiveInsightsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetComprehensiveInsightsQuery, GetComprehensiveInsightsQueryVariables>(GetComprehensiveInsightsDocument, options);
+        }
+export type GetComprehensiveInsightsQueryHookResult = ReturnType<typeof useGetComprehensiveInsightsQuery>;
+export type GetComprehensiveInsightsLazyQueryHookResult = ReturnType<typeof useGetComprehensiveInsightsLazyQuery>;
+export type GetComprehensiveInsightsSuspenseQueryHookResult = ReturnType<typeof useGetComprehensiveInsightsSuspenseQuery>;
+export type GetComprehensiveInsightsQueryResult = Apollo.QueryResult<GetComprehensiveInsightsQuery, GetComprehensiveInsightsQueryVariables>;
+export const GetConversionBySourceDocument = gql`
+    query GetConversionBySource {
+  getConversionBySource {
+    sources {
+      source
+      totalLeads
+      convertedLeads
+      conversionRate
+      averageConversionTime
+      revenue
+      insights
+    }
+    conversionByTime {
+      within24h {
+        count
+        rate
+      }
+      within3days {
+        count
+        rate
+      }
+      within1week {
+        count
+        rate
+      }
+      after1week {
+        count
+        rate
+      }
+    }
+    recommendations
+    bestPerformingSource
+    worstPerformingSource
+  }
+}
+    `;
+
+/**
+ * __useGetConversionBySourceQuery__
+ *
+ * To run a query within a React component, call `useGetConversionBySourceQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetConversionBySourceQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetConversionBySourceQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useGetConversionBySourceQuery(baseOptions?: Apollo.QueryHookOptions<GetConversionBySourceQuery, GetConversionBySourceQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetConversionBySourceQuery, GetConversionBySourceQueryVariables>(GetConversionBySourceDocument, options);
+      }
+export function useGetConversionBySourceLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetConversionBySourceQuery, GetConversionBySourceQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetConversionBySourceQuery, GetConversionBySourceQueryVariables>(GetConversionBySourceDocument, options);
+        }
+export function useGetConversionBySourceSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetConversionBySourceQuery, GetConversionBySourceQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetConversionBySourceQuery, GetConversionBySourceQueryVariables>(GetConversionBySourceDocument, options);
+        }
+export type GetConversionBySourceQueryHookResult = ReturnType<typeof useGetConversionBySourceQuery>;
+export type GetConversionBySourceLazyQueryHookResult = ReturnType<typeof useGetConversionBySourceLazyQuery>;
+export type GetConversionBySourceSuspenseQueryHookResult = ReturnType<typeof useGetConversionBySourceSuspenseQuery>;
+export type GetConversionBySourceQueryResult = Apollo.QueryResult<GetConversionBySourceQuery, GetConversionBySourceQueryVariables>;
+export const GetHotLeadsDocument = gql`
+    query GetHotLeads {
+  getHotLeads {
+    id
+    firstName
+    lastName
+    priority
+    status
+    leadScore
+    createdAt
+    expectedValue
+    assignedAt
+    source
+    phone
+    email
+  }
+}
+    `;
+
+/**
+ * __useGetHotLeadsQuery__
+ *
+ * To run a query within a React component, call `useGetHotLeadsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetHotLeadsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetHotLeadsQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useGetHotLeadsQuery(baseOptions?: Apollo.QueryHookOptions<GetHotLeadsQuery, GetHotLeadsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetHotLeadsQuery, GetHotLeadsQueryVariables>(GetHotLeadsDocument, options);
+      }
+export function useGetHotLeadsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetHotLeadsQuery, GetHotLeadsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetHotLeadsQuery, GetHotLeadsQueryVariables>(GetHotLeadsDocument, options);
+        }
+export function useGetHotLeadsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetHotLeadsQuery, GetHotLeadsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetHotLeadsQuery, GetHotLeadsQueryVariables>(GetHotLeadsDocument, options);
+        }
+export type GetHotLeadsQueryHookResult = ReturnType<typeof useGetHotLeadsQuery>;
+export type GetHotLeadsLazyQueryHookResult = ReturnType<typeof useGetHotLeadsLazyQuery>;
+export type GetHotLeadsSuspenseQueryHookResult = ReturnType<typeof useGetHotLeadsSuspenseQuery>;
+export type GetHotLeadsQueryResult = Apollo.QueryResult<GetHotLeadsQuery, GetHotLeadsQueryVariables>;
+export const GetLeadOverviewStatsDocument = gql`
+    query GetLeadOverviewStats {
+  getLeadOverviewStats {
+    totalLead {
+      cuurentValue
+      prevValue
+      percentChange
+    }
+    conversionRate {
+      cuurentValue
+      prevValue
+      percentChange
+    }
+    expectedValue {
+      cuurentValue
+      prevValue
+      percentChange
+    }
+    ai {
+      cuurentValue
+      prevValue
+      percentChange
+    }
+  }
+}
+    `;
+
+/**
+ * __useGetLeadOverviewStatsQuery__
+ *
+ * To run a query within a React component, call `useGetLeadOverviewStatsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetLeadOverviewStatsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetLeadOverviewStatsQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useGetLeadOverviewStatsQuery(baseOptions?: Apollo.QueryHookOptions<GetLeadOverviewStatsQuery, GetLeadOverviewStatsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetLeadOverviewStatsQuery, GetLeadOverviewStatsQueryVariables>(GetLeadOverviewStatsDocument, options);
+      }
+export function useGetLeadOverviewStatsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetLeadOverviewStatsQuery, GetLeadOverviewStatsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetLeadOverviewStatsQuery, GetLeadOverviewStatsQueryVariables>(GetLeadOverviewStatsDocument, options);
+        }
+export function useGetLeadOverviewStatsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetLeadOverviewStatsQuery, GetLeadOverviewStatsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetLeadOverviewStatsQuery, GetLeadOverviewStatsQueryVariables>(GetLeadOverviewStatsDocument, options);
+        }
+export type GetLeadOverviewStatsQueryHookResult = ReturnType<typeof useGetLeadOverviewStatsQuery>;
+export type GetLeadOverviewStatsLazyQueryHookResult = ReturnType<typeof useGetLeadOverviewStatsLazyQuery>;
+export type GetLeadOverviewStatsSuspenseQueryHookResult = ReturnType<typeof useGetLeadOverviewStatsSuspenseQuery>;
+export type GetLeadOverviewStatsQueryResult = Apollo.QueryResult<GetLeadOverviewStatsQuery, GetLeadOverviewStatsQueryVariables>;
+export const GetLeadPinelineDocument = gql`
+    query GetLeadPineline {
+  getLeadPineline {
+    status
+    currentCount
+    prevCount
+    changePercent
+  }
+}
+    `;
+
+/**
+ * __useGetLeadPinelineQuery__
+ *
+ * To run a query within a React component, call `useGetLeadPinelineQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetLeadPinelineQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetLeadPinelineQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useGetLeadPinelineQuery(baseOptions?: Apollo.QueryHookOptions<GetLeadPinelineQuery, GetLeadPinelineQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetLeadPinelineQuery, GetLeadPinelineQueryVariables>(GetLeadPinelineDocument, options);
+      }
+export function useGetLeadPinelineLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetLeadPinelineQuery, GetLeadPinelineQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetLeadPinelineQuery, GetLeadPinelineQueryVariables>(GetLeadPinelineDocument, options);
+        }
+export function useGetLeadPinelineSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetLeadPinelineQuery, GetLeadPinelineQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetLeadPinelineQuery, GetLeadPinelineQueryVariables>(GetLeadPinelineDocument, options);
+        }
+export type GetLeadPinelineQueryHookResult = ReturnType<typeof useGetLeadPinelineQuery>;
+export type GetLeadPinelineLazyQueryHookResult = ReturnType<typeof useGetLeadPinelineLazyQuery>;
+export type GetLeadPinelineSuspenseQueryHookResult = ReturnType<typeof useGetLeadPinelineSuspenseQuery>;
+export type GetLeadPinelineQueryResult = Apollo.QueryResult<GetLeadPinelineQuery, GetLeadPinelineQueryVariables>;
+export const _CreateOneOrderDocument = gql`
+    mutation _createOneOrder($data: CreateOneOrderDto!) {
+  _createOneOrder(data: $data) {
+    id
+  }
+}
+    `;
+export type _CreateOneOrderMutationFn = Apollo.MutationFunction<_CreateOneOrderMutation, _CreateOneOrderMutationVariables>;
+
+/**
+ * __use_CreateOneOrderMutation__
+ *
+ * To run a mutation, you first call `use_CreateOneOrderMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `use_CreateOneOrderMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [createOneOrderMutation, { data, loading, error }] = use_CreateOneOrderMutation({
+ *   variables: {
+ *      data: // value for 'data'
+ *   },
+ * });
+ */
+export function use_CreateOneOrderMutation(baseOptions?: Apollo.MutationHookOptions<_CreateOneOrderMutation, _CreateOneOrderMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<_CreateOneOrderMutation, _CreateOneOrderMutationVariables>(_CreateOneOrderDocument, options);
+      }
+export type _CreateOneOrderMutationHookResult = ReturnType<typeof use_CreateOneOrderMutation>;
+export type _CreateOneOrderMutationResult = Apollo.MutationResult<_CreateOneOrderMutation>;
+export type _CreateOneOrderMutationOptions = Apollo.BaseMutationOptions<_CreateOneOrderMutation, _CreateOneOrderMutationVariables>;
+export const UpdateOrderDocument = gql`
+    mutation UpdateOrder($updateOrderId: UUID, $data: OrderUpdateInput) {
+  updateOrder(id: $updateOrderId, data: $data) {
+    id
+  }
+}
+    `;
+export type UpdateOrderMutationFn = Apollo.MutationFunction<UpdateOrderMutation, UpdateOrderMutationVariables>;
+
+/**
+ * __useUpdateOrderMutation__
+ *
+ * To run a mutation, you first call `useUpdateOrderMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateOrderMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateOrderMutation, { data, loading, error }] = useUpdateOrderMutation({
+ *   variables: {
+ *      updateOrderId: // value for 'updateOrderId'
+ *      data: // value for 'data'
+ *   },
+ * });
+ */
+export function useUpdateOrderMutation(baseOptions?: Apollo.MutationHookOptions<UpdateOrderMutation, UpdateOrderMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<UpdateOrderMutation, UpdateOrderMutationVariables>(UpdateOrderDocument, options);
+      }
+export type UpdateOrderMutationHookResult = ReturnType<typeof useUpdateOrderMutation>;
+export type UpdateOrderMutationResult = Apollo.MutationResult<UpdateOrderMutation>;
+export type UpdateOrderMutationOptions = Apollo.BaseMutationOptions<UpdateOrderMutation, UpdateOrderMutationVariables>;
+export const FetchOrderOverviewDocument = gql`
+    query FetchOrderOverview {
+  fetchOrderOverview {
+    totalOrders
+    totalRevenue
+    unpaidOrders
+    vipCustomers
+  }
+}
+    `;
+
+/**
+ * __useFetchOrderOverviewQuery__
+ *
+ * To run a query within a React component, call `useFetchOrderOverviewQuery` and pass it any options that fit your needs.
+ * When your component renders, `useFetchOrderOverviewQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useFetchOrderOverviewQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useFetchOrderOverviewQuery(baseOptions?: Apollo.QueryHookOptions<FetchOrderOverviewQuery, FetchOrderOverviewQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<FetchOrderOverviewQuery, FetchOrderOverviewQueryVariables>(FetchOrderOverviewDocument, options);
+      }
+export function useFetchOrderOverviewLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<FetchOrderOverviewQuery, FetchOrderOverviewQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<FetchOrderOverviewQuery, FetchOrderOverviewQueryVariables>(FetchOrderOverviewDocument, options);
+        }
+export function useFetchOrderOverviewSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<FetchOrderOverviewQuery, FetchOrderOverviewQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<FetchOrderOverviewQuery, FetchOrderOverviewQueryVariables>(FetchOrderOverviewDocument, options);
+        }
+export type FetchOrderOverviewQueryHookResult = ReturnType<typeof useFetchOrderOverviewQuery>;
+export type FetchOrderOverviewLazyQueryHookResult = ReturnType<typeof useFetchOrderOverviewLazyQuery>;
+export type FetchOrderOverviewSuspenseQueryHookResult = ReturnType<typeof useFetchOrderOverviewSuspenseQuery>;
+export type FetchOrderOverviewQueryResult = Apollo.QueryResult<FetchOrderOverviewQuery, FetchOrderOverviewQueryVariables>;
+export const FindHistoryDocument = gql`
+    query FindHistory {
+  orderHistories {
+    edges {
+      node {
+        order {
+          orderNumber
+        }
+        note
+        id
+        type
+        createdAt
+      }
+    }
+  }
+}
+    `;
+
+/**
+ * __useFindHistoryQuery__
+ *
+ * To run a query within a React component, call `useFindHistoryQuery` and pass it any options that fit your needs.
+ * When your component renders, `useFindHistoryQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useFindHistoryQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useFindHistoryQuery(baseOptions?: Apollo.QueryHookOptions<FindHistoryQuery, FindHistoryQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<FindHistoryQuery, FindHistoryQueryVariables>(FindHistoryDocument, options);
+      }
+export function useFindHistoryLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<FindHistoryQuery, FindHistoryQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<FindHistoryQuery, FindHistoryQueryVariables>(FindHistoryDocument, options);
+        }
+export function useFindHistorySuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<FindHistoryQuery, FindHistoryQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<FindHistoryQuery, FindHistoryQueryVariables>(FindHistoryDocument, options);
+        }
+export type FindHistoryQueryHookResult = ReturnType<typeof useFindHistoryQuery>;
+export type FindHistoryLazyQueryHookResult = ReturnType<typeof useFindHistoryLazyQuery>;
+export type FindHistorySuspenseQueryHookResult = ReturnType<typeof useFindHistorySuspenseQuery>;
+export type FindHistoryQueryResult = Apollo.QueryResult<FindHistoryQuery, FindHistoryQueryVariables>;
+export const FindManyOrderDocument = gql`
+    query findManyOrder($filter: OrderFilterInput, $limit: Int, $orderBy: [OrderOrderByInput]) {
+  orders(filter: $filter, limit: $limit, orderBy: $orderBy) {
+    pageInfo {
+      hasNextPage
+      hasPreviousPage
+      startCursor
+      endCursor
+    }
+    edges {
+      node {
+        histories {
+          edges {
+            node {
+              type
+              note
+              id
+            }
+          }
+        }
+        orderNumber
+        orderDate
+        totalAmount
+        note
+        id
+        dueDate
+        state
+        paymentMethod
+        createdAt
+        updatedAt
+        deletedAt
+        personId
+        person {
+          name {
+            firstName
+            lastName
+          }
+          emails {
+            primaryEmail
+            additionalEmails
+          }
+          avatarUrl
+          phones {
+            primaryPhoneNumber
+            primaryPhoneCountryCode
+            primaryPhoneCallingCode
+            additionalPhones
+          }
+          id
+        }
+        productOrders {
+          edges {
+            node {
+              name
+              quantity
+              unitPrice
+              id
+              productId
+              product {
+                name
+                price
+                sku
+                id
+                imageUrl
+                variants {
+                  edges {
+                    node {
+                      name
+                      price
+                      id
+                      createdAt
+                      updatedAt
+                      deletedAt
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+    `;
+
+/**
+ * __useFindManyOrderQuery__
+ *
+ * To run a query within a React component, call `useFindManyOrderQuery` and pass it any options that fit your needs.
+ * When your component renders, `useFindManyOrderQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useFindManyOrderQuery({
+ *   variables: {
+ *      filter: // value for 'filter'
+ *      limit: // value for 'limit'
+ *      orderBy: // value for 'orderBy'
+ *   },
+ * });
+ */
+export function useFindManyOrderQuery(baseOptions?: Apollo.QueryHookOptions<FindManyOrderQuery, FindManyOrderQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<FindManyOrderQuery, FindManyOrderQueryVariables>(FindManyOrderDocument, options);
+      }
+export function useFindManyOrderLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<FindManyOrderQuery, FindManyOrderQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<FindManyOrderQuery, FindManyOrderQueryVariables>(FindManyOrderDocument, options);
+        }
+export function useFindManyOrderSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<FindManyOrderQuery, FindManyOrderQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<FindManyOrderQuery, FindManyOrderQueryVariables>(FindManyOrderDocument, options);
+        }
+export type FindManyOrderQueryHookResult = ReturnType<typeof useFindManyOrderQuery>;
+export type FindManyOrderLazyQueryHookResult = ReturnType<typeof useFindManyOrderLazyQuery>;
+export type FindManyOrderSuspenseQueryHookResult = ReturnType<typeof useFindManyOrderSuspenseQuery>;
+export type FindManyOrderQueryResult = Apollo.QueryResult<FindManyOrderQuery, FindManyOrderQueryVariables>;
+export const GetOrderRemindersStatsDocument = gql`
+    query GetOrderRemindersStats {
+  getOrderRemindersStats {
+    overdueCount
+    upcomingCount
+    manyRemindersCount
+    totalReminders
+  }
+}
+    `;
+
+/**
+ * __useGetOrderRemindersStatsQuery__
+ *
+ * To run a query within a React component, call `useGetOrderRemindersStatsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetOrderRemindersStatsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetOrderRemindersStatsQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useGetOrderRemindersStatsQuery(baseOptions?: Apollo.QueryHookOptions<GetOrderRemindersStatsQuery, GetOrderRemindersStatsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetOrderRemindersStatsQuery, GetOrderRemindersStatsQueryVariables>(GetOrderRemindersStatsDocument, options);
+      }
+export function useGetOrderRemindersStatsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetOrderRemindersStatsQuery, GetOrderRemindersStatsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetOrderRemindersStatsQuery, GetOrderRemindersStatsQueryVariables>(GetOrderRemindersStatsDocument, options);
+        }
+export function useGetOrderRemindersStatsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetOrderRemindersStatsQuery, GetOrderRemindersStatsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetOrderRemindersStatsQuery, GetOrderRemindersStatsQueryVariables>(GetOrderRemindersStatsDocument, options);
+        }
+export type GetOrderRemindersStatsQueryHookResult = ReturnType<typeof useGetOrderRemindersStatsQuery>;
+export type GetOrderRemindersStatsLazyQueryHookResult = ReturnType<typeof useGetOrderRemindersStatsLazyQuery>;
+export type GetOrderRemindersStatsSuspenseQueryHookResult = ReturnType<typeof useGetOrderRemindersStatsSuspenseQuery>;
+export type GetOrderRemindersStatsQueryResult = Apollo.QueryResult<GetOrderRemindersStatsQuery, GetOrderRemindersStatsQueryVariables>;
+export const FetchOverdueOrdersDocument = gql`
+    query FetchOverdueOrders {
+  fetchOverdueOrders {
+    orderNumber
+    totalAmount
+    firstName
+    lastName
+    phone
+    dueDate
+  }
+}
+    `;
+
+/**
+ * __useFetchOverdueOrdersQuery__
+ *
+ * To run a query within a React component, call `useFetchOverdueOrdersQuery` and pass it any options that fit your needs.
+ * When your component renders, `useFetchOverdueOrdersQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useFetchOverdueOrdersQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useFetchOverdueOrdersQuery(baseOptions?: Apollo.QueryHookOptions<FetchOverdueOrdersQuery, FetchOverdueOrdersQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<FetchOverdueOrdersQuery, FetchOverdueOrdersQueryVariables>(FetchOverdueOrdersDocument, options);
+      }
+export function useFetchOverdueOrdersLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<FetchOverdueOrdersQuery, FetchOverdueOrdersQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<FetchOverdueOrdersQuery, FetchOverdueOrdersQueryVariables>(FetchOverdueOrdersDocument, options);
+        }
+export function useFetchOverdueOrdersSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<FetchOverdueOrdersQuery, FetchOverdueOrdersQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<FetchOverdueOrdersQuery, FetchOverdueOrdersQueryVariables>(FetchOverdueOrdersDocument, options);
+        }
+export type FetchOverdueOrdersQueryHookResult = ReturnType<typeof useFetchOverdueOrdersQuery>;
+export type FetchOverdueOrdersLazyQueryHookResult = ReturnType<typeof useFetchOverdueOrdersLazyQuery>;
+export type FetchOverdueOrdersSuspenseQueryHookResult = ReturnType<typeof useFetchOverdueOrdersSuspenseQuery>;
+export type FetchOverdueOrdersQueryResult = Apollo.QueryResult<FetchOverdueOrdersQuery, FetchOverdueOrdersQueryVariables>;
+export const GetProductDashboardStatsDocument = gql`
+    query GetProductDashboardStats {
+  getProductDashboardStats {
+    totalProduct
+    totalRevenue
+    averageConversionRate
+    bestSellingProduct {
+      productId
+      productName
+    }
+  }
+}
+    `;
+
+/**
+ * __useGetProductDashboardStatsQuery__
+ *
+ * To run a query within a React component, call `useGetProductDashboardStatsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetProductDashboardStatsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetProductDashboardStatsQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useGetProductDashboardStatsQuery(baseOptions?: Apollo.QueryHookOptions<GetProductDashboardStatsQuery, GetProductDashboardStatsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetProductDashboardStatsQuery, GetProductDashboardStatsQueryVariables>(GetProductDashboardStatsDocument, options);
+      }
+export function useGetProductDashboardStatsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetProductDashboardStatsQuery, GetProductDashboardStatsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetProductDashboardStatsQuery, GetProductDashboardStatsQueryVariables>(GetProductDashboardStatsDocument, options);
+        }
+export function useGetProductDashboardStatsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetProductDashboardStatsQuery, GetProductDashboardStatsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetProductDashboardStatsQuery, GetProductDashboardStatsQueryVariables>(GetProductDashboardStatsDocument, options);
+        }
+export type GetProductDashboardStatsQueryHookResult = ReturnType<typeof useGetProductDashboardStatsQuery>;
+export type GetProductDashboardStatsLazyQueryHookResult = ReturnType<typeof useGetProductDashboardStatsLazyQuery>;
+export type GetProductDashboardStatsSuspenseQueryHookResult = ReturnType<typeof useGetProductDashboardStatsSuspenseQuery>;
+export type GetProductDashboardStatsQueryResult = Apollo.QueryResult<GetProductDashboardStatsQuery, GetProductDashboardStatsQueryVariables>;
+export const GetProductsPerformanceDocument = gql`
+    query GetProductsPerformance {
+  getProductsPerformance {
+    productId
+    productName
+    sku
+    category
+    sold
+    ordersCount
+    totalRevenue
+  }
+}
+    `;
+
+/**
+ * __useGetProductsPerformanceQuery__
+ *
+ * To run a query within a React component, call `useGetProductsPerformanceQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetProductsPerformanceQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetProductsPerformanceQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useGetProductsPerformanceQuery(baseOptions?: Apollo.QueryHookOptions<GetProductsPerformanceQuery, GetProductsPerformanceQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetProductsPerformanceQuery, GetProductsPerformanceQueryVariables>(GetProductsPerformanceDocument, options);
+      }
+export function useGetProductsPerformanceLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetProductsPerformanceQuery, GetProductsPerformanceQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetProductsPerformanceQuery, GetProductsPerformanceQueryVariables>(GetProductsPerformanceDocument, options);
+        }
+export function useGetProductsPerformanceSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetProductsPerformanceQuery, GetProductsPerformanceQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetProductsPerformanceQuery, GetProductsPerformanceQueryVariables>(GetProductsPerformanceDocument, options);
+        }
+export type GetProductsPerformanceQueryHookResult = ReturnType<typeof useGetProductsPerformanceQuery>;
+export type GetProductsPerformanceLazyQueryHookResult = ReturnType<typeof useGetProductsPerformanceLazyQuery>;
+export type GetProductsPerformanceSuspenseQueryHookResult = ReturnType<typeof useGetProductsPerformanceSuspenseQuery>;
+export type GetProductsPerformanceQueryResult = Apollo.QueryResult<GetProductsPerformanceQuery, GetProductsPerformanceQueryVariables>;
+export const GetProductVersionPerformanceDocument = gql`
+    query GetProductVersionPerformance {
+  getProductVersionPerformance {
+    productId
+    productName
+    productSku
+    variants {
+      variantId
+      variantName
+      variantPrice
+      productOrderCount
+    }
+  }
+}
+    `;
+
+/**
+ * __useGetProductVersionPerformanceQuery__
+ *
+ * To run a query within a React component, call `useGetProductVersionPerformanceQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetProductVersionPerformanceQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetProductVersionPerformanceQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useGetProductVersionPerformanceQuery(baseOptions?: Apollo.QueryHookOptions<GetProductVersionPerformanceQuery, GetProductVersionPerformanceQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetProductVersionPerformanceQuery, GetProductVersionPerformanceQueryVariables>(GetProductVersionPerformanceDocument, options);
+      }
+export function useGetProductVersionPerformanceLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetProductVersionPerformanceQuery, GetProductVersionPerformanceQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetProductVersionPerformanceQuery, GetProductVersionPerformanceQueryVariables>(GetProductVersionPerformanceDocument, options);
+        }
+export function useGetProductVersionPerformanceSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetProductVersionPerformanceQuery, GetProductVersionPerformanceQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetProductVersionPerformanceQuery, GetProductVersionPerformanceQueryVariables>(GetProductVersionPerformanceDocument, options);
+        }
+export type GetProductVersionPerformanceQueryHookResult = ReturnType<typeof useGetProductVersionPerformanceQuery>;
+export type GetProductVersionPerformanceLazyQueryHookResult = ReturnType<typeof useGetProductVersionPerformanceLazyQuery>;
+export type GetProductVersionPerformanceSuspenseQueryHookResult = ReturnType<typeof useGetProductVersionPerformanceSuspenseQuery>;
+export type GetProductVersionPerformanceQueryResult = Apollo.QueryResult<GetProductVersionPerformanceQuery, GetProductVersionPerformanceQueryVariables>;
+export const FetchUpcomingDueOrdersDocument = gql`
+    query FetchUpcomingDueOrders {
+  fetchUpcomingDueOrders {
+    orderNumber
+    totalAmount
+    firstName
+    lastName
+    phone
+    dueDate
+  }
+}
+    `;
+
+/**
+ * __useFetchUpcomingDueOrdersQuery__
+ *
+ * To run a query within a React component, call `useFetchUpcomingDueOrdersQuery` and pass it any options that fit your needs.
+ * When your component renders, `useFetchUpcomingDueOrdersQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useFetchUpcomingDueOrdersQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useFetchUpcomingDueOrdersQuery(baseOptions?: Apollo.QueryHookOptions<FetchUpcomingDueOrdersQuery, FetchUpcomingDueOrdersQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<FetchUpcomingDueOrdersQuery, FetchUpcomingDueOrdersQueryVariables>(FetchUpcomingDueOrdersDocument, options);
+      }
+export function useFetchUpcomingDueOrdersLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<FetchUpcomingDueOrdersQuery, FetchUpcomingDueOrdersQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<FetchUpcomingDueOrdersQuery, FetchUpcomingDueOrdersQueryVariables>(FetchUpcomingDueOrdersDocument, options);
+        }
+export function useFetchUpcomingDueOrdersSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<FetchUpcomingDueOrdersQuery, FetchUpcomingDueOrdersQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<FetchUpcomingDueOrdersQuery, FetchUpcomingDueOrdersQueryVariables>(FetchUpcomingDueOrdersDocument, options);
+        }
+export type FetchUpcomingDueOrdersQueryHookResult = ReturnType<typeof useFetchUpcomingDueOrdersQuery>;
+export type FetchUpcomingDueOrdersLazyQueryHookResult = ReturnType<typeof useFetchUpcomingDueOrdersLazyQuery>;
+export type FetchUpcomingDueOrdersSuspenseQueryHookResult = ReturnType<typeof useFetchUpcomingDueOrdersSuspenseQuery>;
+export type FetchUpcomingDueOrdersQueryResult = Apollo.QueryResult<FetchUpcomingDueOrdersQuery, FetchUpcomingDueOrdersQueryVariables>;
+export const CreateOnePackageDocument = gql`
+    mutation CreateOnePackage($input: CreateOnePackageDto!) {
+  createOnePackage(input: $input)
+}
+    `;
+export type CreateOnePackageMutationFn = Apollo.MutationFunction<CreateOnePackageMutation, CreateOnePackageMutationVariables>;
+
+/**
+ * __useCreateOnePackageMutation__
+ *
+ * To run a mutation, you first call `useCreateOnePackageMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useCreateOnePackageMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [createOnePackageMutation, { data, loading, error }] = useCreateOnePackageMutation({
+ *   variables: {
+ *      input: // value for 'input'
+ *   },
+ * });
+ */
+export function useCreateOnePackageMutation(baseOptions?: Apollo.MutationHookOptions<CreateOnePackageMutation, CreateOnePackageMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<CreateOnePackageMutation, CreateOnePackageMutationVariables>(CreateOnePackageDocument, options);
+      }
+export type CreateOnePackageMutationHookResult = ReturnType<typeof useCreateOnePackageMutation>;
+export type CreateOnePackageMutationResult = Apollo.MutationResult<CreateOnePackageMutation>;
+export type CreateOnePackageMutationOptions = Apollo.BaseMutationOptions<CreateOnePackageMutation, CreateOnePackageMutationVariables>;
+export const CreateOneProductDocument = gql`
+    mutation CreateOneProduct($createOneProductArgs: CreateProductReq!) {
+  _createOneProduct(createOneProductArgs: $createOneProductArgs) {
+    name
+    description
+    price
+    sku
+    category
+    imageUrl
+  }
+}
+    `;
+export type CreateOneProductMutationFn = Apollo.MutationFunction<CreateOneProductMutation, CreateOneProductMutationVariables>;
+
+/**
+ * __useCreateOneProductMutation__
+ *
+ * To run a mutation, you first call `useCreateOneProductMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useCreateOneProductMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [createOneProductMutation, { data, loading, error }] = useCreateOneProductMutation({
+ *   variables: {
+ *      createOneProductArgs: // value for 'createOneProductArgs'
+ *   },
+ * });
+ */
+export function useCreateOneProductMutation(baseOptions?: Apollo.MutationHookOptions<CreateOneProductMutation, CreateOneProductMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<CreateOneProductMutation, CreateOneProductMutationVariables>(CreateOneProductDocument, options);
+      }
+export type CreateOneProductMutationHookResult = ReturnType<typeof useCreateOneProductMutation>;
+export type CreateOneProductMutationResult = Apollo.MutationResult<CreateOneProductMutation>;
+export type CreateOneProductMutationOptions = Apollo.BaseMutationOptions<CreateOneProductMutation, CreateOneProductMutationVariables>;
+export const DeleteProductDocument = gql`
+    mutation DeleteProduct($deleteProductId: UUID) {
+  deleteProduct(id: $deleteProductId) {
+    name
+    description
+    price
+    sku
+    category
+    imageUrl
+    id
+    createdAt
+    updatedAt
+    deletedAt
+  }
+}
+    `;
+export type DeleteProductMutationFn = Apollo.MutationFunction<DeleteProductMutation, DeleteProductMutationVariables>;
+
+/**
+ * __useDeleteProductMutation__
+ *
+ * To run a mutation, you first call `useDeleteProductMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useDeleteProductMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [deleteProductMutation, { data, loading, error }] = useDeleteProductMutation({
+ *   variables: {
+ *      deleteProductId: // value for 'deleteProductId'
+ *   },
+ * });
+ */
+export function useDeleteProductMutation(baseOptions?: Apollo.MutationHookOptions<DeleteProductMutation, DeleteProductMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<DeleteProductMutation, DeleteProductMutationVariables>(DeleteProductDocument, options);
+      }
+export type DeleteProductMutationHookResult = ReturnType<typeof useDeleteProductMutation>;
+export type DeleteProductMutationResult = Apollo.MutationResult<DeleteProductMutation>;
+export type DeleteProductMutationOptions = Apollo.BaseMutationOptions<DeleteProductMutation, DeleteProductMutationVariables>;
+export const UpdateProductDocument = gql`
+    mutation UpdateProduct($updateProductId: UUID, $data: ProductUpdateInput) {
+  updateProduct(id: $updateProductId, data: $data) {
+    name
+    description
+    price
+    sku
+    category
+    imageUrl
+    id
+    createdAt
+    updatedAt
+    deletedAt
+  }
+}
+    `;
+export type UpdateProductMutationFn = Apollo.MutationFunction<UpdateProductMutation, UpdateProductMutationVariables>;
+
+/**
+ * __useUpdateProductMutation__
+ *
+ * To run a mutation, you first call `useUpdateProductMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateProductMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateProductMutation, { data, loading, error }] = useUpdateProductMutation({
+ *   variables: {
+ *      updateProductId: // value for 'updateProductId'
+ *      data: // value for 'data'
+ *   },
+ * });
+ */
+export function useUpdateProductMutation(baseOptions?: Apollo.MutationHookOptions<UpdateProductMutation, UpdateProductMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<UpdateProductMutation, UpdateProductMutationVariables>(UpdateProductDocument, options);
+      }
+export type UpdateProductMutationHookResult = ReturnType<typeof useUpdateProductMutation>;
+export type UpdateProductMutationResult = Apollo.MutationResult<UpdateProductMutation>;
+export type UpdateProductMutationOptions = Apollo.BaseMutationOptions<UpdateProductMutation, UpdateProductMutationVariables>;
+export const FindManyProductDocument = gql`
+    query FindManyProduct($productFilterInput: ProductFilterInput!) {
+  _findManyProduct(productFilterInput: $productFilterInput) {
+    id
+    name
+    description
+    price
+    sku
+    category
+    imageUrl
+  }
+}
+    `;
+
+/**
+ * __useFindManyProductQuery__
+ *
+ * To run a query within a React component, call `useFindManyProductQuery` and pass it any options that fit your needs.
+ * When your component renders, `useFindManyProductQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useFindManyProductQuery({
+ *   variables: {
+ *      productFilterInput: // value for 'productFilterInput'
+ *   },
+ * });
+ */
+export function useFindManyProductQuery(baseOptions: Apollo.QueryHookOptions<FindManyProductQuery, FindManyProductQueryVariables> & ({ variables: FindManyProductQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<FindManyProductQuery, FindManyProductQueryVariables>(FindManyProductDocument, options);
+      }
+export function useFindManyProductLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<FindManyProductQuery, FindManyProductQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<FindManyProductQuery, FindManyProductQueryVariables>(FindManyProductDocument, options);
+        }
+export function useFindManyProductSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<FindManyProductQuery, FindManyProductQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<FindManyProductQuery, FindManyProductQueryVariables>(FindManyProductDocument, options);
+        }
+export type FindManyProductQueryHookResult = ReturnType<typeof useFindManyProductQuery>;
+export type FindManyProductLazyQueryHookResult = ReturnType<typeof useFindManyProductLazyQuery>;
+export type FindManyProductSuspenseQueryHookResult = ReturnType<typeof useFindManyProductSuspenseQuery>;
+export type FindManyProductQueryResult = Apollo.QueryResult<FindManyProductQuery, FindManyProductQueryVariables>;
+export const _CreateKpiDocument = gql`
+    mutation _createKpi($input: CreateKpiInput!) {
+  _createKpi(input: $input)
+}
+    `;
+export type _CreateKpiMutationFn = Apollo.MutationFunction<_CreateKpiMutation, _CreateKpiMutationVariables>;
+
+/**
+ * __use_CreateKpiMutation__
+ *
+ * To run a mutation, you first call `use_CreateKpiMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `use_CreateKpiMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [createKpiMutation, { data, loading, error }] = use_CreateKpiMutation({
+ *   variables: {
+ *      input: // value for 'input'
+ *   },
+ * });
+ */
+export function use_CreateKpiMutation(baseOptions?: Apollo.MutationHookOptions<_CreateKpiMutation, _CreateKpiMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<_CreateKpiMutation, _CreateKpiMutationVariables>(_CreateKpiDocument, options);
+      }
+export type _CreateKpiMutationHookResult = ReturnType<typeof use_CreateKpiMutation>;
+export type _CreateKpiMutationResult = Apollo.MutationResult<_CreateKpiMutation>;
+export type _CreateKpiMutationOptions = Apollo.BaseMutationOptions<_CreateKpiMutation, _CreateKpiMutationVariables>;
+export const DeleteKpiDocument = gql`
+    mutation DeleteKpi($deleteKpiId: UUID) {
+  deleteKpi(id: $deleteKpiId) {
+    id
+  }
+}
+    `;
+export type DeleteKpiMutationFn = Apollo.MutationFunction<DeleteKpiMutation, DeleteKpiMutationVariables>;
+
+/**
+ * __useDeleteKpiMutation__
+ *
+ * To run a mutation, you first call `useDeleteKpiMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useDeleteKpiMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [deleteKpiMutation, { data, loading, error }] 

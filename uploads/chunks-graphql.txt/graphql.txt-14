@@ -1,0 +1,2846 @@
+string | null } | null };
+
+export type UpdateOneTeamMutationVariables = Exact<{
+  input: UpdateTeamInput;
+  updateOneTeamId: Scalars['String']['input'];
+}>;
+
+
+export type UpdateOneTeamMutation = { __typename?: 'Mutation', _updateOneTeam: boolean };
+
+export type FindManyTeamQueryVariables = Exact<{
+  filter?: InputMaybe<TeamFilterInput>;
+}>;
+
+
+export type FindManyTeamQuery = { __typename?: 'Query', teams?: { __typename?: 'TeamConnection', pageInfo?: { __typename?: 'PageInfo', hasNextPage: boolean, hasPreviousPage: boolean, startCursor?: any | null, endCursor?: any | null } | null, edges?: Array<{ __typename?: 'TeamEdge', node?: { __typename?: 'Team', name?: string | null, description?: string | null, status?: TeamStatusEnum | null, region?: string | null, memberCount?: number | null, location?: string | null, id?: any | null, createdAt?: string | null, updatedAt?: string | null, deletedAt?: string | null, teamLead?: { __typename?: 'Employee', employeeCode?: string | null, email?: string | null, phone?: string | null, firstName?: string | null, lastName?: string | null, id?: any | null } | null, department?: { __typename?: 'Department', id?: any | null, name?: string | null } | null } | null }> | null } | null };
+
+export type CreateCalendarEventMutationVariables = Exact<{
+  data?: InputMaybe<CalendarEventCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+}>;
+
+
+export type CreateCalendarEventMutation = { __typename?: 'Mutation', createCalendarEvent?: { __typename?: 'CalendarEvent', id?: any | null } | null };
+
+export type CalendarEventsQueryVariables = Exact<{
+  first?: InputMaybe<Scalars['Int']['input']>;
+  last?: InputMaybe<Scalars['Int']['input']>;
+  before?: InputMaybe<Scalars['String']['input']>;
+  after?: InputMaybe<Scalars['String']['input']>;
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  filter?: InputMaybe<CalendarEventFilterInput>;
+  orderBy?: InputMaybe<Array<InputMaybe<CalendarEventOrderByInput>> | InputMaybe<CalendarEventOrderByInput>>;
+}>;
+
+
+export type CalendarEventsQuery = { __typename?: 'Query', calendarEvents?: { __typename?: 'CalendarEventConnection', totalCount?: number | null, edges?: Array<{ __typename?: 'CalendarEventEdge', cursor?: any | null, node?: { __typename?: 'CalendarEvent', title?: string | null, isCanceled?: boolean | null, isFullDay?: boolean | null, startsAt?: string | null, endsAt?: string | null, externalCreatedAt?: string | null, externalUpdatedAt?: string | null, description?: string | null, location?: string | null, iCalUID?: string | null, conferenceSolution?: string | null, id?: any | null, createdAt?: string | null, updatedAt?: string | null, deletedAt?: string | null } | null }> | null, pageInfo?: { __typename?: 'PageInfo', hasNextPage: boolean, hasPreviousPage: boolean, startCursor?: any | null, endCursor?: any | null } | null } | null };
+
+export type GetTimelineCalendarEventsFromPersonIdQueryVariables = Exact<{
+  personId: Scalars['UUID']['input'];
+  page: Scalars['Int']['input'];
+  pageSize: Scalars['Int']['input'];
+}>;
+
+
+export type GetTimelineCalendarEventsFromPersonIdQuery = { __typename?: 'Query', getTimelineCalendarEventsFromPersonId: { __typename?: 'TimelineCalendarEventsWithTotal', totalNumberOfCalendarEvents: number, timelineCalendarEvents: Array<{ __typename?: 'TimelineCalendarEvent', id: any, title: string, isCanceled: boolean, isFullDay: boolean, startsAt: string, endsAt: string, description: string, location: string, conferenceSolution: string, visibility: CalendarChannelVisibility, conferenceLink: { __typename?: 'LinksMetadata', primaryLinkLabel: string, primaryLinkUrl: string, secondaryLinks?: Array<{ __typename?: 'LinkMetadata', label: string, url: string }> | null }, participants: Array<{ __typename?: 'TimelineCalendarEventParticipant', personId?: any | null, workspaceMemberId?: any | null, firstName: string, lastName: string, displayName: string, avatarUrl: string, handle: string }> }> } };
+
+export type UserQueryFragmentFragment = { __typename?: 'User', id: any, firstName: string, lastName: string, email: string, canAccessFullAdminPanel: boolean, canImpersonate: boolean, supportUserHash?: string | null, onboardingStatus?: OnboardingStatus | null, userVars?: any | null, workspaceMember?: { __typename?: 'WorkspaceMember', id: any, colorScheme: string, avatarUrl?: string | null, locale?: string | null, userEmail: string, timeZone?: string | null, dateFormat?: WorkspaceMemberDateFormatEnum | null, timeFormat?: WorkspaceMemberTimeFormatEnum | null, name: { __typename?: 'FullName', firstName: string, lastName: string } } | null, workspaceMembers?: Array<{ __typename?: 'WorkspaceMember', id: any, colorScheme: string, avatarUrl?: string | null, locale?: string | null, userEmail: string, timeZone?: string | null, dateFormat?: WorkspaceMemberDateFormatEnum | null, timeFormat?: WorkspaceMemberTimeFormatEnum | null, name: { __typename?: 'FullName', firstName: string, lastName: string } }> | null, deletedWorkspaceMembers?: Array<{ __typename?: 'DeletedWorkspaceMember', id: any, avatarUrl?: string | null, userEmail: string, name: { __typename?: 'FullName', firstName: string, lastName: string } }> | null, currentUserWorkspace?: { __typename?: 'UserWorkspace', settingsPermissions?: Array<SettingPermissionType> | null, objectRecordsPermissions?: Array<PermissionsOnAllObjectRecords> | null, objectPermissions?: Array<{ __typename?: 'ObjectPermission', objectMetadataId: string, canReadObjectRecords?: boolean | null, canUpdateObjectRecords?: boolean | null, canSoftDeleteObjectRecords?: boolean | null, canDestroyObjectRecords?: boolean | null }> | null } | null, currentWorkspace?: { __typename?: 'Workspace', id: any, displayName?: string | null, logo?: string | null, inviteHash?: string | null, allowImpersonation: boolean, activationStatus: WorkspaceActivationStatus, isPublicInviteLinkEnabled: boolean, isGoogleAuthEnabled: boolean, isMicrosoftAuthEnabled: boolean, isPasswordAuthEnabled: boolean, subdomain: string, hasValidEnterpriseKey: boolean, customDomain?: string | null, isCustomDomainEnabled: boolean, metadataVersion: number, workspaceMembersCount?: number | null, workspaceUrls: { __typename?: 'WorkspaceUrls', subdomainUrl: string, customUrl?: string | null }, featureFlags?: Array<{ __typename?: 'FeatureFlagDTO', key: FeatureFlagKey, value: boolean }> | null, currentBillingSubscription?: { __typename?: 'BillingSubscription', id: any, status: SubscriptionStatus, interval?: SubscriptionInterval | null, metadata: any, billingSubscriptionItems?: Array<{ __typename?: 'BillingSubscriptionItem', id: any, hasReachedCurrentPeriodCap: boolean, quantity?: number | null, billingProduct?: { __typename?: 'BillingProduct', name: string, description: string, metadata: { __typename?: 'BillingProductMetadata', planKey: BillingPlanKey, priceUsageBased: BillingUsageType, productKey: BillingProductKey } } | null }> | null } | null, billingSubscriptions: Array<{ __typename?: 'BillingSubscription', id: any, status: SubscriptionStatus, metadata: any }>, defaultRole?: { __typename?: 'Role', id: string, label: string, description?: string | null, icon?: string | null, isEditable: boolean, canUpdateAllSettings: boolean, canReadAllObjectRecords: boolean, canUpdateAllObjectRecords: boolean, canSoftDeleteAllObjectRecords: boolean, canDestroyAllObjectRecords: boolean } | null } | null, availableWorkspaces: { __typename?: 'AvailableWorkspaces', availableWorkspacesForSignIn: Array<{ __typename?: 'AvailableWorkspace', id: string, displayName?: string | null, loginToken?: string | null, inviteHash?: string | null, personalInviteToken?: string | null, logo?: string | null, workspaceUrls: { __typename?: 'WorkspaceUrls', subdomainUrl: string, customUrl?: string | null }, sso: Array<{ __typename?: 'SSOConnection', type: IdentityProviderType, id: string, issuer: string, name: string, status: SsoIdentityProviderStatus }> }>, availableWorkspacesForSignUp: Array<{ __typename?: 'AvailableWorkspace', id: string, displayName?: string | null, loginToken?: string | null, inviteHash?: string | null, personalInviteToken?: string | null, logo?: string | null, workspaceUrls: { __typename?: 'WorkspaceUrls', subdomainUrl: string, customUrl?: string | null }, sso: Array<{ __typename?: 'SSOConnection', type: IdentityProviderType, id: string, issuer: string, name: string, status: SsoIdentityProviderStatus }> }> } };
+
+export type WorkspaceUrlsFragmentFragment = { __typename?: 'WorkspaceUrls', subdomainUrl: string, customUrl?: string | null };
+
+export type DeleteUserAccountMutationVariables = Exact<{ [key: string]: never; }>;
+
+
+export type DeleteUserAccountMutation = { __typename?: 'Mutation', deleteUser: { __typename?: 'User', id: any } };
+
+export type UploadProfilePictureMutationVariables = Exact<{
+  file: Scalars['Upload']['input'];
+}>;
+
+
+export type UploadProfilePictureMutation = { __typename?: 'Mutation', uploadProfilePicture: { __typename?: 'SignedFileDTO', path: string, token: string } };
+
+export type GetCurrentUserQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetCurrentUserQuery = { __typename?: 'Query', currentUser: { __typename?: 'User', id: any, firstName: string, lastName: string, email: string, canAccessFullAdminPanel: boolean, canImpersonate: boolean, supportUserHash?: string | null, onboardingStatus?: OnboardingStatus | null, userVars?: any | null, workspaceMember?: { __typename?: 'WorkspaceMember', id: any, colorScheme: string, avatarUrl?: string | null, locale?: string | null, userEmail: string, timeZone?: string | null, dateFormat?: WorkspaceMemberDateFormatEnum | null, timeFormat?: WorkspaceMemberTimeFormatEnum | null, name: { __typename?: 'FullName', firstName: string, lastName: string } } | null, workspaceMembers?: Array<{ __typename?: 'WorkspaceMember', id: any, colorScheme: string, avatarUrl?: string | null, locale?: string | null, userEmail: string, timeZone?: string | null, dateFormat?: WorkspaceMemberDateFormatEnum | null, timeFormat?: WorkspaceMemberTimeFormatEnum | null, name: { __typename?: 'FullName', firstName: string, lastName: string } }> | null, deletedWorkspaceMembers?: Array<{ __typename?: 'DeletedWorkspaceMember', id: any, avatarUrl?: string | null, userEmail: string, name: { __typename?: 'FullName', firstName: string, lastName: string } }> | null, currentUserWorkspace?: { __typename?: 'UserWorkspace', settingsPermissions?: Array<SettingPermissionType> | null, objectRecordsPermissions?: Array<PermissionsOnAllObjectRecords> | null, objectPermissions?: Array<{ __typename?: 'ObjectPermission', objectMetadataId: string, canReadObjectRecords?: boolean | null, canUpdateObjectRecords?: boolean | null, canSoftDeleteObjectRecords?: boolean | null, canDestroyObjectRecords?: boolean | null }> | null } | null, currentWorkspace?: { __typename?: 'Workspace', id: any, displayName?: string | null, logo?: string | null, inviteHash?: string | null, allowImpersonation: boolean, activationStatus: WorkspaceActivationStatus, isPublicInviteLinkEnabled: boolean, isGoogleAuthEnabled: boolean, isMicrosoftAuthEnabled: boolean, isPasswordAuthEnabled: boolean, subdomain: string, hasValidEnterpriseKey: boolean, customDomain?: string | null, isCustomDomainEnabled: boolean, metadataVersion: number, workspaceMembersCount?: number | null, workspaceUrls: { __typename?: 'WorkspaceUrls', subdomainUrl: string, customUrl?: string | null }, featureFlags?: Array<{ __typename?: 'FeatureFlagDTO', key: FeatureFlagKey, value: boolean }> | null, currentBillingSubscription?: { __typename?: 'BillingSubscription', id: any, status: SubscriptionStatus, interval?: SubscriptionInterval | null, metadata: any, billingSubscriptionItems?: Array<{ __typename?: 'BillingSubscriptionItem', id: any, hasReachedCurrentPeriodCap: boolean, quantity?: number | null, billingProduct?: { __typename?: 'BillingProduct', name: string, description: string, metadata: { __typename?: 'BillingProductMetadata', planKey: BillingPlanKey, priceUsageBased: BillingUsageType, productKey: BillingProductKey } } | null }> | null } | null, billingSubscriptions: Array<{ __typename?: 'BillingSubscription', id: any, status: SubscriptionStatus, metadata: any }>, defaultRole?: { __typename?: 'Role', id: string, label: string, description?: string | null, icon?: string | null, isEditable: boolean, canUpdateAllSettings: boolean, canReadAllObjectRecords: boolean, canUpdateAllObjectRecords: boolean, canSoftDeleteAllObjectRecords: boolean, canDestroyAllObjectRecords: boolean } | null } | null, availableWorkspaces: { __typename?: 'AvailableWorkspaces', availableWorkspacesForSignIn: Array<{ __typename?: 'AvailableWorkspace', id: string, displayName?: string | null, loginToken?: string | null, inviteHash?: string | null, personalInviteToken?: string | null, logo?: string | null, workspaceUrls: { __typename?: 'WorkspaceUrls', subdomainUrl: string, customUrl?: string | null }, sso: Array<{ __typename?: 'SSOConnection', type: IdentityProviderType, id: string, issuer: string, name: string, status: SsoIdentityProviderStatus }> }>, availableWorkspacesForSignUp: Array<{ __typename?: 'AvailableWorkspace', id: string, displayName?: string | null, loginToken?: string | null, inviteHash?: string | null, personalInviteToken?: string | null, logo?: string | null, workspaceUrls: { __typename?: 'WorkspaceUrls', subdomainUrl: string, customUrl?: string | null }, sso: Array<{ __typename?: 'SSOConnection', type: IdentityProviderType, id: string, issuer: string, name: string, status: SsoIdentityProviderStatus }> }> } } };
+
+export type DeleteWorkspaceInvitationMutationVariables = Exact<{
+  appTokenId: Scalars['String']['input'];
+}>;
+
+
+export type DeleteWorkspaceInvitationMutation = { __typename?: 'Mutation', deleteWorkspaceInvitation: string };
+
+export type ResendWorkspaceInvitationMutationVariables = Exact<{
+  appTokenId: Scalars['String']['input'];
+}>;
+
+
+export type ResendWorkspaceInvitationMutation = { __typename?: 'Mutation', resendWorkspaceInvitation: { __typename?: 'SendInvitationsOutput', success: boolean, errors: Array<string>, result: Array<{ __typename?: 'WorkspaceInvitation', id: any, email: string, expiresAt: string }> } };
+
+export type SendInvitationsMutationVariables = Exact<{
+  emails: Array<Scalars['String']['input']> | Scalars['String']['input'];
+}>;
+
+
+export type SendInvitationsMutation = { __typename?: 'Mutation', sendInvitations: { __typename?: 'SendInvitationsOutput', success: boolean, errors: Array<string>, result: Array<{ __typename?: 'WorkspaceInvitation', id: any, email: string, expiresAt: string }> } };
+
+export type GetWorkspaceInvitationsQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetWorkspaceInvitationsQuery = { __typename?: 'Query', findWorkspaceInvitations: Array<{ __typename?: 'WorkspaceInvitation', id: any, email: string, expiresAt: string }> };
+
+export type DeletedWorkspaceMemberQueryFragmentFragment = { __typename?: 'DeletedWorkspaceMember', id: any, avatarUrl?: string | null, userEmail: string, name: { __typename?: 'FullName', firstName: string, lastName: string } };
+
+export type WorkspaceMemberQueryFragmentFragment = { __typename?: 'WorkspaceMember', id: any, colorScheme: string, avatarUrl?: string | null, locale?: string | null, userEmail: string, timeZone?: string | null, dateFormat?: WorkspaceMemberDateFormatEnum | null, timeFormat?: WorkspaceMemberTimeFormatEnum | null, name: { __typename?: 'FullName', firstName: string, lastName: string } };
+
+export type WorkspaceMemberRoleQueryFragmentFragment = { __typename?: 'WorkspaceMember', id: any, team?: { __typename?: 'Team', id?: any | null, name?: string | null, department?: { __typename?: 'Department', name?: string | null, id?: any | null } | null } | null, name: { __typename?: 'FullName', firstName: string, lastName: string } };
+
+export type ActivateWorkspaceMutationVariables = Exact<{
+  input: ActivateWorkspaceInput;
+}>;
+
+
+export type ActivateWorkspaceMutation = { __typename?: 'Mutation', activateWorkspace: { __typename?: 'Workspace', id: any } };
+
+export type DeleteCurrentWorkspaceMutationVariables = Exact<{ [key: string]: never; }>;
+
+
+export type DeleteCurrentWorkspaceMutation = { __typename?: 'Mutation', deleteCurrentWorkspace: { __typename?: 'Workspace', id: any } };
+
+export type UpdateWorkspaceMutationVariables = Exact<{
+  input: UpdateWorkspaceInput;
+}>;
+
+
+export type UpdateWorkspaceMutation = { __typename?: 'Mutation', updateWorkspace: { __typename?: 'Workspace', id: any, customDomain?: string | null, subdomain: string, displayName?: string | null, logo?: string | null, allowImpersonation: boolean, isPublicInviteLinkEnabled: boolean, isGoogleAuthEnabled: boolean, isMicrosoftAuthEnabled: boolean, isPasswordAuthEnabled: boolean, defaultRole?: { __typename?: 'Role', id: string, label: string, description?: string | null, icon?: string | null, isEditable: boolean, canUpdateAllSettings: boolean, canReadAllObjectRecords: boolean, canUpdateAllObjectRecords: boolean, canSoftDeleteAllObjectRecords: boolean, canDestroyAllObjectRecords: boolean } | null } };
+
+export type UploadWorkspaceLogoMutationVariables = Exact<{
+  file: Scalars['Upload']['input'];
+}>;
+
+
+export type UploadWorkspaceLogoMutation = { __typename?: 'Mutation', uploadWorkspaceLogo: { __typename?: 'SignedFileDTO', path: string, token: string } };
+
+export type CheckCustomDomainValidRecordsMutationVariables = Exact<{ [key: string]: never; }>;
+
+
+export type CheckCustomDomainValidRecordsMutation = { __typename?: 'Mutation', checkCustomDomainValidRecords?: { __typename?: 'CustomDomainValidRecords', id: string, customDomain: string, records: Array<{ __typename?: 'CustomDomainRecord', type: string, key: string, value: string, validationType: string, status: string }> } | null };
+
+export type GetWorkspaceFromInviteHashQueryVariables = Exact<{
+  inviteHash: Scalars['String']['input'];
+}>;
+
+
+export type GetWorkspaceFromInviteHashQuery = { __typename?: 'Query', findWorkspaceFromInviteHash: { __typename?: 'Workspace', id: any, displayName?: string | null, logo?: string | null, allowImpersonation: boolean } };
+
+export const AuthTokenFragmentFragmentDoc = gql`
+    fragment AuthTokenFragment on AuthToken {
+  token
+  expiresAt
+}
+    `;
+export const AuthTokensFragmentFragmentDoc = gql`
+    fragment AuthTokensFragment on AuthTokenPair {
+  accessToken {
+    ...AuthTokenFragment
+  }
+  refreshToken {
+    ...AuthTokenFragment
+  }
+}
+    ${AuthTokenFragmentFragmentDoc}`;
+export const AvailableSsoIdentityProvidersFragmentFragmentDoc = gql`
+    fragment AvailableSSOIdentityProvidersFragment on FindAvailableSSOIDPOutput {
+  id
+  issuer
+  name
+  status
+  workspace {
+    id
+    displayName
+  }
+}
+    `;
+export const SettingPermissionFragmentFragmentDoc = gql`
+    fragment SettingPermissionFragment on SettingPermission {
+  id
+  setting
+  roleId
+}
+    `;
+export const WorkspaceMemberQueryFragmentFragmentDoc = gql`
+    fragment WorkspaceMemberQueryFragment on WorkspaceMember {
+  id
+  name {
+    firstName
+    lastName
+  }
+  colorScheme
+  avatarUrl
+  locale
+  userEmail
+  timeZone
+  dateFormat
+  timeFormat
+  avatarUrl
+}
+    `;
+export const DeletedWorkspaceMemberQueryFragmentFragmentDoc = gql`
+    fragment DeletedWorkspaceMemberQueryFragment on DeletedWorkspaceMember {
+  id
+  name {
+    firstName
+    lastName
+  }
+  avatarUrl
+  userEmail
+}
+    `;
+export const ObjectPermissionFragmentFragmentDoc = gql`
+    fragment ObjectPermissionFragment on ObjectPermission {
+  objectMetadataId
+  canReadObjectRecords
+  canUpdateObjectRecords
+  canSoftDeleteObjectRecords
+  canDestroyObjectRecords
+}
+    `;
+export const WorkspaceUrlsFragmentFragmentDoc = gql`
+    fragment WorkspaceUrlsFragment on WorkspaceUrls {
+  subdomainUrl
+  customUrl
+}
+    `;
+export const RoleFragmentFragmentDoc = gql`
+    fragment RoleFragment on Role {
+  id
+  label
+  description
+  icon
+  isEditable
+  canUpdateAllSettings
+  canReadAllObjectRecords
+  canUpdateAllObjectRecords
+  canSoftDeleteAllObjectRecords
+  canDestroyAllObjectRecords
+}
+    `;
+export const AvailableWorkspaceFragmentFragmentDoc = gql`
+    fragment AvailableWorkspaceFragment on AvailableWorkspace {
+  id
+  displayName
+  loginToken
+  inviteHash
+  personalInviteToken
+  workspaceUrls {
+    subdomainUrl
+    customUrl
+  }
+  logo
+  sso {
+    type
+    id
+    issuer
+    name
+    status
+  }
+}
+    `;
+export const AvailableWorkspacesFragmentFragmentDoc = gql`
+    fragment AvailableWorkspacesFragment on AvailableWorkspaces {
+  availableWorkspacesForSignIn {
+    ...AvailableWorkspaceFragment
+  }
+  availableWorkspacesForSignUp {
+    ...AvailableWorkspaceFragment
+  }
+}
+    ${AvailableWorkspaceFragmentFragmentDoc}`;
+export const UserQueryFragmentFragmentDoc = gql`
+    fragment UserQueryFragment on User {
+  id
+  firstName
+  lastName
+  email
+  canAccessFullAdminPanel
+  canImpersonate
+  supportUserHash
+  onboardingStatus
+  workspaceMember {
+    ...WorkspaceMemberQueryFragment
+  }
+  workspaceMembers {
+    ...WorkspaceMemberQueryFragment
+  }
+  deletedWorkspaceMembers {
+    ...DeletedWorkspaceMemberQueryFragment
+  }
+  currentUserWorkspace {
+    settingsPermissions
+    objectRecordsPermissions
+    objectPermissions {
+      ...ObjectPermissionFragment
+    }
+  }
+  currentWorkspace {
+    id
+    displayName
+    logo
+    inviteHash
+    allowImpersonation
+    activationStatus
+    isPublicInviteLinkEnabled
+    isGoogleAuthEnabled
+    isMicrosoftAuthEnabled
+    isPasswordAuthEnabled
+    subdomain
+    hasValidEnterpriseKey
+    customDomain
+    isCustomDomainEnabled
+    workspaceUrls {
+      ...WorkspaceUrlsFragment
+    }
+    featureFlags {
+      key
+      value
+    }
+    metadataVersion
+    currentBillingSubscription {
+      id
+      status
+      interval
+      metadata
+      billingSubscriptionItems {
+        id
+        hasReachedCurrentPeriodCap
+        quantity
+        billingProduct {
+          name
+          description
+          metadata {
+            planKey
+            priceUsageBased
+            productKey
+          }
+        }
+      }
+    }
+    billingSubscriptions {
+      id
+      status
+      metadata
+    }
+    workspaceMembersCount
+    defaultRole {
+      ...RoleFragment
+    }
+  }
+  availableWorkspaces {
+    ...AvailableWorkspacesFragment
+  }
+  userVars
+}
+    ${WorkspaceMemberQueryFragmentFragmentDoc}
+${DeletedWorkspaceMemberQueryFragmentFragmentDoc}
+${ObjectPermissionFragmentFragmentDoc}
+${WorkspaceUrlsFragmentFragmentDoc}
+${RoleFragmentFragmentDoc}
+${AvailableWorkspacesFragmentFragmentDoc}`;
+export const WorkspaceMemberRoleQueryFragmentFragmentDoc = gql`
+    fragment WorkspaceMemberRoleQueryFragment on WorkspaceMember {
+  id
+  team {
+    id
+    name
+    department {
+      name
+      id
+    }
+  }
+  name {
+    firstName
+    lastName
+  }
+}
+    `;
+export const UpdateWorkspaceFeatureFlagDocument = gql`
+    mutation UpdateWorkspaceFeatureFlag($workspaceId: String!, $featureFlag: String!, $value: Boolean!) {
+  updateWorkspaceFeatureFlag(
+    workspaceId: $workspaceId
+    featureFlag: $featureFlag
+    value: $value
+  )
+}
+    `;
+export type UpdateWorkspaceFeatureFlagMutationFn = Apollo.MutationFunction<UpdateWorkspaceFeatureFlagMutation, UpdateWorkspaceFeatureFlagMutationVariables>;
+
+/**
+ * __useUpdateWorkspaceFeatureFlagMutation__
+ *
+ * To run a mutation, you first call `useUpdateWorkspaceFeatureFlagMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateWorkspaceFeatureFlagMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateWorkspaceFeatureFlagMutation, { data, loading, error }] = useUpdateWorkspaceFeatureFlagMutation({
+ *   variables: {
+ *      workspaceId: // value for 'workspaceId'
+ *      featureFlag: // value for 'featureFlag'
+ *      value: // value for 'value'
+ *   },
+ * });
+ */
+export function useUpdateWorkspaceFeatureFlagMutation(baseOptions?: Apollo.MutationHookOptions<UpdateWorkspaceFeatureFlagMutation, UpdateWorkspaceFeatureFlagMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<UpdateWorkspaceFeatureFlagMutation, UpdateWorkspaceFeatureFlagMutationVariables>(UpdateWorkspaceFeatureFlagDocument, options);
+      }
+export type UpdateWorkspaceFeatureFlagMutationHookResult = ReturnType<typeof useUpdateWorkspaceFeatureFlagMutation>;
+export type UpdateWorkspaceFeatureFlagMutationResult = Apollo.MutationResult<UpdateWorkspaceFeatureFlagMutation>;
+export type UpdateWorkspaceFeatureFlagMutationOptions = Apollo.BaseMutationOptions<UpdateWorkspaceFeatureFlagMutation, UpdateWorkspaceFeatureFlagMutationVariables>;
+export const UserLookupAdminPanelDocument = gql`
+    mutation UserLookupAdminPanel($userIdentifier: String!) {
+  userLookupAdminPanel(userIdentifier: $userIdentifier) {
+    user {
+      id
+      email
+      firstName
+      lastName
+    }
+    workspaces {
+      id
+      name
+      logo
+      totalUsers
+      allowImpersonation
+      users {
+        id
+        email
+        firstName
+        lastName
+      }
+      featureFlags {
+        key
+        value
+      }
+    }
+  }
+}
+    `;
+export type UserLookupAdminPanelMutationFn = Apollo.MutationFunction<UserLookupAdminPanelMutation, UserLookupAdminPanelMutationVariables>;
+
+/**
+ * __useUserLookupAdminPanelMutation__
+ *
+ * To run a mutation, you first call `useUserLookupAdminPanelMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUserLookupAdminPanelMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [userLookupAdminPanelMutation, { data, loading, error }] = useUserLookupAdminPanelMutation({
+ *   variables: {
+ *      userIdentifier: // value for 'userIdentifier'
+ *   },
+ * });
+ */
+export function useUserLookupAdminPanelMutation(baseOptions?: Apollo.MutationHookOptions<UserLookupAdminPanelMutation, UserLookupAdminPanelMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<UserLookupAdminPanelMutation, UserLookupAdminPanelMutationVariables>(UserLookupAdminPanelDocument, options);
+      }
+export type UserLookupAdminPanelMutationHookResult = ReturnType<typeof useUserLookupAdminPanelMutation>;
+export type UserLookupAdminPanelMutationResult = Apollo.MutationResult<UserLookupAdminPanelMutation>;
+export type UserLookupAdminPanelMutationOptions = Apollo.BaseMutationOptions<UserLookupAdminPanelMutation, UserLookupAdminPanelMutationVariables>;
+export const GetConfigVariablesGroupedDocument = gql`
+    query GetConfigVariablesGrouped {
+  getConfigVariablesGrouped {
+    groups {
+      name
+      description
+      isHiddenOnLoad
+      variables {
+        name
+        description
+        value
+        isSensitive
+      }
+    }
+  }
+}
+    `;
+
+/**
+ * __useGetConfigVariablesGroupedQuery__
+ *
+ * To run a query within a React component, call `useGetConfigVariablesGroupedQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetConfigVariablesGroupedQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetConfigVariablesGroupedQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useGetConfigVariablesGroupedQuery(baseOptions?: Apollo.QueryHookOptions<GetConfigVariablesGroupedQuery, GetConfigVariablesGroupedQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetConfigVariablesGroupedQuery, GetConfigVariablesGroupedQueryVariables>(GetConfigVariablesGroupedDocument, options);
+      }
+export function useGetConfigVariablesGroupedLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetConfigVariablesGroupedQuery, GetConfigVariablesGroupedQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetConfigVariablesGroupedQuery, GetConfigVariablesGroupedQueryVariables>(GetConfigVariablesGroupedDocument, options);
+        }
+export function useGetConfigVariablesGroupedSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetConfigVariablesGroupedQuery, GetConfigVariablesGroupedQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetConfigVariablesGroupedQuery, GetConfigVariablesGroupedQueryVariables>(GetConfigVariablesGroupedDocument, options);
+        }
+export type GetConfigVariablesGroupedQueryHookResult = ReturnType<typeof useGetConfigVariablesGroupedQuery>;
+export type GetConfigVariablesGroupedLazyQueryHookResult = ReturnType<typeof useGetConfigVariablesGroupedLazyQuery>;
+export type GetConfigVariablesGroupedSuspenseQueryHookResult = ReturnType<typeof useGetConfigVariablesGroupedSuspenseQuery>;
+export type GetConfigVariablesGroupedQueryResult = Apollo.QueryResult<GetConfigVariablesGroupedQuery, GetConfigVariablesGroupedQueryVariables>;
+export const GetVersionInfoDocument = gql`
+    query GetVersionInfo {
+  versionInfo {
+    currentVersion
+    latestVersion
+  }
+}
+    `;
+
+/**
+ * __useGetVersionInfoQuery__
+ *
+ * To run a query within a React component, call `useGetVersionInfoQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetVersionInfoQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetVersionInfoQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useGetVersionInfoQuery(baseOptions?: Apollo.QueryHookOptions<GetVersionInfoQuery, GetVersionInfoQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetVersionInfoQuery, GetVersionInfoQueryVariables>(GetVersionInfoDocument, options);
+      }
+export function useGetVersionInfoLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetVersionInfoQuery, GetVersionInfoQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetVersionInfoQuery, GetVersionInfoQueryVariables>(GetVersionInfoDocument, options);
+        }
+export function useGetVersionInfoSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetVersionInfoQuery, GetVersionInfoQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetVersionInfoQuery, GetVersionInfoQueryVariables>(GetVersionInfoDocument, options);
+        }
+export type GetVersionInfoQueryHookResult = ReturnType<typeof useGetVersionInfoQuery>;
+export type GetVersionInfoLazyQueryHookResult = ReturnType<typeof useGetVersionInfoLazyQuery>;
+export type GetVersionInfoSuspenseQueryHookResult = ReturnType<typeof useGetVersionInfoSuspenseQuery>;
+export type GetVersionInfoQueryResult = Apollo.QueryResult<GetVersionInfoQuery, GetVersionInfoQueryVariables>;
+export const CreateAssignmentRuleDocument = gql`
+    mutation CreateAssignmentRule($input: CreateAssignmentRuleInput!) {
+  createAssignmentRule(input: $input) {
+    id
+  }
+}
+    `;
+export type CreateAssignmentRuleMutationFn = Apollo.MutationFunction<CreateAssignmentRuleMutation, CreateAssignmentRuleMutationVariables>;
+
+/**
+ * __useCreateAssignmentRuleMutation__
+ *
+ * To run a mutation, you first call `useCreateAssignmentRuleMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useCreateAssignmentRuleMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [createAssignmentRuleMutation, { data, loading, error }] = useCreateAssignmentRuleMutation({
+ *   variables: {
+ *      input: // value for 'input'
+ *   },
+ * });
+ */
+export function useCreateAssignmentRuleMutation(baseOptions?: Apollo.MutationHookOptions<CreateAssignmentRuleMutation, CreateAssignmentRuleMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<CreateAssignmentRuleMutation, CreateAssignmentRuleMutationVariables>(CreateAssignmentRuleDocument, options);
+      }
+export type CreateAssignmentRuleMutationHookResult = ReturnType<typeof useCreateAssignmentRuleMutation>;
+export type CreateAssignmentRuleMutationResult = Apollo.MutationResult<CreateAssignmentRuleMutation>;
+export type CreateAssignmentRuleMutationOptions = Apollo.BaseMutationOptions<CreateAssignmentRuleMutation, CreateAssignmentRuleMutationVariables>;
+export const DeleteAssignmentRuleDocument = gql`
+    mutation DeleteAssignmentRule($ruleId: String!) {
+  deleteAssignmentRule(ruleId: $ruleId)
+}
+    `;
+export type DeleteAssignmentRuleMutationFn = Apollo.MutationFunction<DeleteAssignmentRuleMutation, DeleteAssignmentRuleMutationVariables>;
+
+/**
+ * __useDeleteAssignmentRuleMutation__
+ *
+ * To run a mutation, you first call `useDeleteAssignmentRuleMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useDeleteAssignmentRuleMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [deleteAssignmentRuleMutation, { data, loading, error }] = useDeleteAssignmentRuleMutation({
+ *   variables: {
+ *      ruleId: // value for 'ruleId'
+ *   },
+ * });
+ */
+export function useDeleteAssignmentRuleMutation(baseOptions?: Apollo.MutationHookOptions<DeleteAssignmentRuleMutation, DeleteAssignmentRuleMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<DeleteAssignmentRuleMutation, DeleteAssignmentRuleMutationVariables>(DeleteAssignmentRuleDocument, options);
+      }
+export type DeleteAssignmentRuleMutationHookResult = ReturnType<typeof useDeleteAssignmentRuleMutation>;
+export type DeleteAssignmentRuleMutationResult = Apollo.MutationResult<DeleteAssignmentRuleMutation>;
+export type DeleteAssignmentRuleMutationOptions = Apollo.BaseMutationOptions<DeleteAssignmentRuleMutation, DeleteAssignmentRuleMutationVariables>;
+export const ExecuteBatchAssignmentDocument = gql`
+    mutation ExecuteBatchAssignment($input: BatchAssignmentInput!) {
+  executeBatchAssignment(input: $input) {
+    success
+  }
+}
+    `;
+export type ExecuteBatchAssignmentMutationFn = Apollo.MutationFunction<ExecuteBatchAssignmentMutation, ExecuteBatchAssignmentMutationVariables>;
+
+/**
+ * __useExecuteBatchAssignmentMutation__
+ *
+ * To run a mutation, you first call `useExecuteBatchAssignmentMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useExecuteBatchAssignmentMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [executeBatchAssignmentMutation, { data, loading, error }] = useExecuteBatchAssignmentMutation({
+ *   variables: {
+ *      input: // value for 'input'
+ *   },
+ * });
+ */
+export function useExecuteBatchAssignmentMutation(baseOptions?: Apollo.MutationHookOptions<ExecuteBatchAssignmentMutation, ExecuteBatchAssignmentMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<ExecuteBatchAssignmentMutation, ExecuteBatchAssignmentMutationVariables>(ExecuteBatchAssignmentDocument, options);
+      }
+export type ExecuteBatchAssignmentMutationHookResult = ReturnType<typeof useExecuteBatchAssignmentMutation>;
+export type ExecuteBatchAssignmentMutationResult = Apollo.MutationResult<ExecuteBatchAssignmentMutation>;
+export type ExecuteBatchAssignmentMutationOptions = Apollo.BaseMutationOptions<ExecuteBatchAssignmentMutation, ExecuteBatchAssignmentMutationVariables>;
+export const UpdateAssignmentRuleDocument = gql`
+    mutation UpdateAssignmentRule($input: UpdateAssignmentRuleInput!) {
+  updateAssignmentRule(input: $input) {
+    name
+    id
+  }
+}
+    `;
+export type UpdateAssignmentRuleMutationFn = Apollo.MutationFunction<UpdateAssignmentRuleMutation, UpdateAssignmentRuleMutationVariables>;
+
+/**
+ * __useUpdateAssignmentRuleMutation__
+ *
+ * To run a mutation, you first call `useUpdateAssignmentRuleMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateAssignmentRuleMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateAssignmentRuleMutation, { data, loading, error }] = useUpdateAssignmentRuleMutation({
+ *   variables: {
+ *      input: // value for 'input'
+ *   },
+ * });
+ */
+export function useUpdateAssignmentRuleMutation(baseOptions?: Apollo.MutationHookOptions<UpdateAssignmentRuleMutation, UpdateAssignmentRuleMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<UpdateAssignmentRuleMutation, UpdateAssignmentRuleMutationVariables>(UpdateAssignmentRuleDocument, options);
+      }
+export type UpdateAssignmentRuleMutationHookResult = ReturnType<typeof useUpdateAssignmentRuleMutation>;
+export type UpdateAssignmentRuleMutationResult = Apollo.MutationResult<UpdateAssignmentRuleMutation>;
+export type UpdateAssignmentRuleMutationOptions = Apollo.BaseMutationOptions<UpdateAssignmentRuleMutation, UpdateAssignmentRuleMutationVariables>;
+export const GetAllAssignmentRulesDocument = gql`
+    query getAllAssignmentRules($isActive: Boolean) {
+  getAssignmentRules(isActive: $isActive) {
+    id
+    name
+    description
+    assignmentType
+    conditions
+    targetMembers
+    isActive
+    priority
+    maxLeadsPerDay
+    maxLeadsPerWeek
+    maxLeadsPerMonth
+    workingHours
+    scoreWeights
+    fallbackRule
+    excludeMembers
+    requiredSkills
+    aiSettings
+    rotationIndex
+    executionCount
+    lastExecutedAt
+    sendNotifications
+    createFollowUpTasks
+    workloadThreshold
+    validFrom
+    validUntil
+    createdAt
+    updatedAt
+    deletedAt
+    targetDepartment
+    targetTeam
+    memberFilter
+  }
+}
+    `;
+
+/**
+ * __useGetAllAssignmentRulesQuery__
+ *
+ * To run a query within a React component, call `useGetAllAssignmentRulesQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetAllAssignmentRulesQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetAllAssignmentRulesQuery({
+ *   variables: {
+ *      isActive: // value for 'isActive'
+ *   },
+ * });
+ */
+export function useGetAllAssignmentRulesQuery(baseOptions?: Apollo.QueryHookOptions<GetAllAssignmentRulesQuery, GetAllAssignmentRulesQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetAllAssignmentRulesQuery, GetAllAssignmentRulesQueryVariables>(GetAllAssignmentRulesDocument, options);
+      }
+export function useGetAllAssignmentRulesLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetAllAssignmentRulesQuery, GetAllAssignmentRulesQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetAllAssignmentRulesQuery, GetAllAssignmentRulesQueryVariables>(GetAllAssignmentRulesDocument, options);
+        }
+export function useGetAllAssignmentRulesSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetAllAssignmentRulesQuery, GetAllAssignmentRulesQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetAllAssignmentRulesQuery, GetAllAssignmentRulesQueryVariables>(GetAllAssignmentRulesDocument, options);
+        }
+export type GetAllAssignmentRulesQueryHookResult = ReturnType<typeof useGetAllAssignmentRulesQuery>;
+export type GetAllAssignmentRulesLazyQueryHookResult = ReturnType<typeof useGetAllAssignmentRulesLazyQuery>;
+export type GetAllAssignmentRulesSuspenseQueryHookResult = ReturnType<typeof useGetAllAssignmentRulesSuspenseQuery>;
+export type GetAllAssignmentRulesQueryResult = Apollo.QueryResult<GetAllAssignmentRulesQuery, GetAllAssignmentRulesQueryVariables>;
+export const AuthorizeAppDocument = gql`
+    mutation authorizeApp($clientId: String!, $codeChallenge: String!, $redirectUrl: String!) {
+  authorizeApp(
+    clientId: $clientId
+    codeChallenge: $codeChallenge
+    redirectUrl: $redirectUrl
+  ) {
+    redirectUrl
+  }
+}
+    `;
+export type AuthorizeAppMutationFn = Apollo.MutationFunction<AuthorizeAppMutation, AuthorizeAppMutationVariables>;
+
+/**
+ * __useAuthorizeAppMutation__
+ *
+ * To run a mutation, you first call `useAuthorizeAppMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useAuthorizeAppMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [authorizeAppMutation, { data, loading, error }] = useAuthorizeAppMutation({
+ *   variables: {
+ *      clientId: // value for 'clientId'
+ *      codeChallenge: // value for 'codeChallenge'
+ *      redirectUrl: // value for 'redirectUrl'
+ *   },
+ * });
+ */
+export function useAuthorizeAppMutation(baseOptions?: Apollo.MutationHookOptions<AuthorizeAppMutation, AuthorizeAppMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<AuthorizeAppMutation, AuthorizeAppMutationVariables>(AuthorizeAppDocument, options);
+      }
+export type AuthorizeAppMutationHookResult = ReturnType<typeof useAuthorizeAppMutation>;
+export type AuthorizeAppMutationResult = Apollo.MutationResult<AuthorizeAppMutation>;
+export type AuthorizeAppMutationOptions = Apollo.BaseMutationOptions<AuthorizeAppMutation, AuthorizeAppMutationVariables>;
+export const EmailPasswordResetLinkDocument = gql`
+    mutation EmailPasswordResetLink($email: String!, $workspaceId: String!) {
+  emailPasswordResetLink(email: $email, workspaceId: $workspaceId) {
+    success
+  }
+}
+    `;
+export type EmailPasswordResetLinkMutationFn = Apollo.MutationFunction<EmailPasswordResetLinkMutation, EmailPasswordResetLinkMutationVariables>;
+
+/**
+ * __useEmailPasswordResetLinkMutation__
+ *
+ * To run a mutation, you first call `useEmailPasswordResetLinkMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useEmailPasswordResetLinkMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [emailPasswordResetLinkMutation, { data, loading, error }] = useEmailPasswordResetLinkMutation({
+ *   variables: {
+ *      email: // value for 'email'
+ *      workspaceId: // value for 'workspaceId'
+ *   },
+ * });
+ */
+export function useEmailPasswordResetLinkMutation(baseOptions?: Apollo.MutationHookOptions<EmailPasswordResetLinkMutation, EmailPasswordResetLinkMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<EmailPasswordResetLinkMutation, EmailPasswordResetLinkMutationVariables>(EmailPasswordResetLinkDocument, options);
+      }
+export type EmailPasswordResetLinkMutationHookResult = ReturnType<typeof useEmailPasswordResetLinkMutation>;
+export type EmailPasswordResetLinkMutationResult = Apollo.MutationResult<EmailPasswordResetLinkMutation>;
+export type EmailPasswordResetLinkMutationOptions = Apollo.BaseMutationOptions<EmailPasswordResetLinkMutation, EmailPasswordResetLinkMutationVariables>;
+export const GenerateApiKeyTokenDocument = gql`
+    mutation GenerateApiKeyToken($apiKeyId: String!, $expiresAt: String!) {
+  generateApiKeyToken(apiKeyId: $apiKeyId, expiresAt: $expiresAt) {
+    token
+  }
+}
+    `;
+export type GenerateApiKeyTokenMutationFn = Apollo.MutationFunction<GenerateApiKeyTokenMutation, GenerateApiKeyTokenMutationVariables>;
+
+/**
+ * __useGenerateApiKeyTokenMutation__
+ *
+ * To run a mutation, you first call `useGenerateApiKeyTokenMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useGenerateApiKeyTokenMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [generateApiKeyTokenMutation, { data, loading, error }] = useGenerateApiKeyTokenMutation({
+ *   variables: {
+ *      apiKeyId: // value for 'apiKeyId'
+ *      expiresAt: // value for 'expiresAt'
+ *   },
+ * });
+ */
+export function useGenerateApiKeyTokenMutation(baseOptions?: Apollo.MutationHookOptions<GenerateApiKeyTokenMutation, GenerateApiKeyTokenMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<GenerateApiKeyTokenMutation, GenerateApiKeyTokenMutationVariables>(GenerateApiKeyTokenDocument, options);
+      }
+export type GenerateApiKeyTokenMutationHookResult = ReturnType<typeof useGenerateApiKeyTokenMutation>;
+export type GenerateApiKeyTokenMutationResult = Apollo.MutationResult<GenerateApiKeyTokenMutation>;
+export type GenerateApiKeyTokenMutationOptions = Apollo.BaseMutationOptions<GenerateApiKeyTokenMutation, GenerateApiKeyTokenMutationVariables>;
+export const GenerateTransientTokenDocument = gql`
+    mutation generateTransientToken {
+  generateTransientToken {
+    transientToken {
+      token
+    }
+  }
+}
+    `;
+export type GenerateTransientTokenMutationFn = Apollo.MutationFunction<GenerateTransientTokenMutation, GenerateTransientTokenMutationVariables>;
+
+/**
+ * __useGenerateTransientTokenMutation__
+ *
+ * To run a mutation, you first call `useGenerateTransientTokenMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useGenerateTransientTokenMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [generateTransientTokenMutation, { data, loading, error }] = useGenerateTransientTokenMutation({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useGenerateTransientTokenMutation(baseOptions?: Apollo.MutationHookOptions<GenerateTransientTokenMutation, GenerateTransientTokenMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<GenerateTransientTokenMutation, GenerateTransientTokenMutationVariables>(GenerateTransientTokenDocument, options);
+      }
+export type GenerateTransientTokenMutationHookResult = ReturnType<typeof useGenerateTransientTokenMutation>;
+export type GenerateTransientTokenMutationResult = Apollo.MutationResult<GenerateTransientTokenMutation>;
+export type GenerateTransientTokenMutationOptions = Apollo.BaseMutationOptions<GenerateTransientTokenMutation, GenerateTransientTokenMutationVariables>;
+export const GetAuthTokensFromLoginTokenDocument = gql`
+    mutation GetAuthTokensFromLoginToken($loginToken: String!, $origin: String!) {
+  getAuthTokensFromLoginToken(loginToken: $loginToken, origin: $origin) {
+    tokens {
+      ...AuthTokensFragment
+    }
+  }
+}
+    ${AuthTokensFragmentFragmentDoc}`;
+export type GetAuthTokensFromLoginTokenMutationFn = Apollo.MutationFunction<GetAuthTokensFromLoginTokenMutation, GetAuthTokensFromLoginTokenMutationVariables>;
+
+/**
+ * __useGetAuthTokensFromLoginTokenMutation__
+ *
+ * To run a mutation, you first call `useGetAuthTokensFromLoginTokenMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useGetAuthTokensFromLoginTokenMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [getAuthTokensFromLoginTokenMutation, { data, loading, error }] = useGetAuthTokensFromLoginTokenMutation({
+ *   variables: {
+ *      loginToken: // value for 'loginToken'
+ *      origin: // value for 'origin'
+ *   },
+ * });
+ */
+export function useGetAuthTokensFromLoginTokenMutation(baseOptions?: Apollo.MutationHookOptions<GetAuthTokensFromLoginTokenMutation, GetAuthTokensFromLoginTokenMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<GetAuthTokensFromLoginTokenMutation, GetAuthTokensFromLoginTokenMutationVariables>(GetAuthTokensFromLoginTokenDocument, options);
+      }
+export type GetAuthTokensFromLoginTokenMutationHookResult = ReturnType<typeof useGetAuthTokensFromLoginTokenMutation>;
+export type GetAuthTokensFromLoginTokenMutationResult = Apollo.MutationResult<GetAuthTokensFromLoginTokenMutation>;
+export type GetAuthTokensFromLoginTokenMutationOptions = Apollo.BaseMutationOptions<GetAuthTokensFromLoginTokenMutation, GetAuthTokensFromLoginTokenMutationVariables>;
+export const GetAuthorizationUrlForSsoDocument = gql`
+    mutation GetAuthorizationUrlForSSO($input: GetAuthorizationUrlForSSOInput!) {
+  getAuthorizationUrlForSSO(input: $input) {
+    id
+    type
+    authorizationURL
+  }
+}
+    `;
+export type GetAuthorizationUrlForSsoMutationFn = Apollo.MutationFunction<GetAuthorizationUrlForSsoMutation, GetAuthorizationUrlForSsoMutationVariables>;
+
+/**
+ * __useGetAuthorizationUrlForSsoMutation__
+ *
+ * To run a mutation, you first call `useGetAuthorizationUrlForSsoMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useGetAuthorizationUrlForSsoMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [getAuthorizationUrlForSsoMutation, { data, loading, error }] = useGetAuthorizationUrlForSsoMutation({
+ *   variables: {
+ *      input: // value for 'input'
+ *   },
+ * });
+ */
+export function useGetAuthorizationUrlForSsoMutation(baseOptions?: Apollo.MutationHookOptions<GetAuthorizationUrlForSsoMutation, GetAuthorizationUrlForSsoMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<GetAuthorizationUrlForSsoMutation, GetAuthorizationUrlForSsoMutationVariables>(GetAuthorizationUrlForSsoDocument, options);
+      }
+export type GetAuthorizationUrlForSsoMutationHookResult = ReturnType<typeof useGetAuthorizationUrlForSsoMutation>;
+export type GetAuthorizationUrlForSsoMutationResult = Apollo.MutationResult<GetAuthorizationUrlForSsoMutation>;
+export type GetAuthorizationUrlForSsoMutationOptions = Apollo.BaseMutationOptions<GetAuthorizationUrlForSsoMutation, GetAuthorizationUrlForSsoMutationVariables>;
+export const GetLoginTokenFromCredentialsDocument = gql`
+    mutation GetLoginTokenFromCredentials($email: String!, $password: String!, $captchaToken: String, $origin: String!) {
+  getLoginTokenFromCredentials(
+    email: $email
+    password: $password
+    captchaToken: $captchaToken
+    origin: $origin
+  ) {
+    loginToken {
+      ...AuthTokenFragment
+    }
+  }
+}
+    ${AuthTokenFragmentFragmentDoc}`;
+export type GetLoginTokenFromCredentialsMutationFn = Apollo.MutationFunction<GetLoginTokenFromCredentialsMutation, GetLoginTokenFromCredentialsMutationVariables>;
+
+/**
+ * __useGetLoginTokenFromCredentialsMutation__
+ *
+ * To run a mutation, you first call `useGetLoginTokenFromCredentialsMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useGetLoginTokenFromCredentialsMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [getLoginTokenFromCredentialsMutation, { data, loading, error }] = useGetLoginTokenFromCredentialsMutation({
+ *   variables: {
+ *      email: // value for 'email'
+ *      password: // value for 'password'
+ *      captchaToken: // value for 'captchaToken'
+ *      origin: // value for 'origin'
+ *   },
+ * });
+ */
+export function useGetLoginTokenFromCredentialsMutation(baseOptions?: Apollo.MutationHookOptions<GetLoginTokenFromCredentialsMutation, GetLoginTokenFromCredentialsMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<GetLoginTokenFromCredentialsMutation, GetLoginTokenFromCredentialsMutationVariables>(GetLoginTokenFromCredentialsDocument, options);
+      }
+export type GetLoginTokenFromCredentialsMutationHookResult = ReturnType<typeof useGetLoginTokenFromCredentialsMutation>;
+export type GetLoginTokenFromCredentialsMutationResult = Apollo.MutationResult<GetLoginTokenFromCredentialsMutation>;
+export type GetLoginTokenFromCredentialsMutationOptions = Apollo.BaseMutationOptions<GetLoginTokenFromCredentialsMutation, GetLoginTokenFromCredentialsMutationVariables>;
+export const GetLoginTokenFromEmailVerificationTokenDocument = gql`
+    mutation GetLoginTokenFromEmailVerificationToken($emailVerificationToken: String!, $email: String!, $captchaToken: String, $origin: String!) {
+  getLoginTokenFromEmailVerificationToken(
+    emailVerificationToken: $emailVerificationToken
+    email: $email
+    captchaToken: $captchaToken
+    origin: $origin
+  ) {
+    loginToken {
+      ...AuthTokenFragment
+    }
+    workspaceUrls {
+      subdomainUrl
+      customUrl
+    }
+  }
+}
+    ${AuthTokenFragmentFragmentDoc}`;
+export type GetLoginTokenFromEmailVerificationTokenMutationFn = Apollo.MutationFunction<GetLoginTokenFromEmailVerificationTokenMutation, GetLoginTokenFromEmailVerificationTokenMutationVariables>;
+
+/**
+ * __useGetLoginTokenFromEmailVerificationTokenMutation__
+ *
+ * To run a mutation, you first call `useGetLoginTokenFromEmailVerificationTokenMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useGetLoginTokenFromEmailVerificationTokenMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [getLoginTokenFromEmailVerificationTokenMutation, { data, loading, error }] = useGetLoginTokenFromEmailVerificationTokenMutation({
+ *   variables: {
+ *      emailVerificationToken: // value for 'emailVerificationToken'
+ *      email: // value for 'email'
+ *      captchaToken: // value for 'captchaToken'
+ *      origin: // value for 'origin'
+ *   },
+ * });
+ */
+export function useGetLoginTokenFromEmailVerificationTokenMutation(baseOptions?: Apollo.MutationHookOptions<GetLoginTokenFromEmailVerificationTokenMutation, GetLoginTokenFromEmailVerificationTokenMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<GetLoginTokenFromEmailVerificationTokenMutation, GetLoginTokenFromEmailVerificationTokenMutationVariables>(GetLoginTokenFromEmailVerificationTokenDocument, options);
+      }
+export type GetLoginTokenFromEmailVerificationTokenMutationHookResult = ReturnType<typeof useGetLoginTokenFromEmailVerificationTokenMutation>;
+export type GetLoginTokenFromEmailVerificationTokenMutationResult = Apollo.MutationResult<GetLoginTokenFromEmailVerificationTokenMutation>;
+export type GetLoginTokenFromEmailVerificationTokenMutationOptions = Apollo.BaseMutationOptions<GetLoginTokenFromEmailVerificationTokenMutation, GetLoginTokenFromEmailVerificationTokenMutationVariables>;
+export const ImpersonateDocument = gql`
+    mutation Impersonate($userId: String!, $workspaceId: String!) {
+  impersonate(userId: $userId, workspaceId: $workspaceId) {
+    workspace {
+      workspaceUrls {
+        subdomainUrl
+        customUrl
+      }
+      id
+    }
+    loginToken {
+      ...AuthTokenFragment
+    }
+  }
+}
+    ${AuthTokenFragmentFragmentDoc}`;
+export type ImpersonateMutationFn = Apollo.MutationFunction<ImpersonateMutation, ImpersonateMutationVariables>;
+
+/**
+ * __useImpersonateMutation__
+ *
+ * To run a mutation, you first call `useImpersonateMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useImpersonateMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [impersonateMutation, { data, loading, error }] = useImpersonateMutation({
+ *   variables: {
+ *      userId: // value for 'userId'
+ *      workspaceId: // value for 'workspaceId'
+ *   },
+ * });
+ */
+export function useImpersonateMutation(baseOptions?: Apollo.MutationHookOptions<ImpersonateMutation, ImpersonateMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<ImpersonateMutation, ImpersonateMutationVariables>(ImpersonateDocument, options);
+      }
+export type ImpersonateMutationHookResult = ReturnType<typeof useImpersonateMutation>;
+export type ImpersonateMutationResult = Apollo.MutationResult<ImpersonateMutation>;
+export type ImpersonateMutationOptions = Apollo.BaseMutationOptions<ImpersonateMutation, ImpersonateMutationVariables>;
+export const RenewTokenDocument = gql`
+    mutation RenewToken($appToken: String!) {
+  renewToken(appToken: $appToken) {
+    tokens {
+      ...AuthTokensFragment
+    }
+  }
+}
+    ${AuthTokensFragmentFragmentDoc}`;
+export type RenewTokenMutationFn = Apollo.MutationFunction<RenewTokenMutation, RenewTokenMutationVariables>;
+
+/**
+ * __useRenewTokenMutation__
+ *
+ * To run a mutation, you first call `useRenewTokenMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useRenewTokenMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [renewTokenMutation, { data, loading, error }] = useRenewTokenMutation({
+ *   variables: {
+ *      appToken: // value for 'appToken'
+ *   },
+ * });
+ */
+export function useRenewTokenMutation(baseOptions?: Apollo.MutationHookOptions<RenewTokenMutation, RenewTokenMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<RenewTokenMutation, RenewTokenMutationVariables>(RenewTokenDocument, options);
+      }
+export type RenewTokenMutationHookResult = ReturnType<typeof useRenewTokenMutation>;
+export type RenewTokenMutationResult = Apollo.MutationResult<RenewTokenMutation>;
+export type RenewTokenMutationOptions = Apollo.BaseMutationOptions<RenewTokenMutation, RenewTokenMutationVariables>;
+export const ResendEmailVerificationTokenDocument = gql`
+    mutation ResendEmailVerificationToken($email: String!, $origin: String!) {
+  resendEmailVerificationToken(email: $email, origin: $origin) {
+    success
+  }
+}
+    `;
+export type ResendEmailVerificationTokenMutationFn = Apollo.MutationFunction<ResendEmailVerificationTokenMutation, ResendEmailVerificationTokenMutationVariables>;
+
+/**
+ * __useResendEmailVerificationTokenMutation__
+ *
+ * To run a mutation, you first call `useResendEmailVerificationTokenMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useResendEmailVerificationTokenMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [resendEmailVerificationTokenMutation, { data, loading, error }] = useResendEmailVerificationTokenMutation({
+ *   variables: {
+ *      email: // value for 'email'
+ *      origin: // value for 'origin'
+ *   },
+ * });
+ */
+export function useResendEmailVerificationTokenMutation(baseOptions?: Apollo.MutationHookOptions<ResendEmailVerificationTokenMutation, ResendEmailVerificationTokenMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<ResendEmailVerificationTokenMutation, ResendEmailVerificationTokenMutationVariables>(ResendEmailVerificationTokenDocument, options);
+      }
+export type ResendEmailVerificationTokenMutationHookResult = ReturnType<typeof useResendEmailVerificationTokenMutation>;
+export type ResendEmailVerificationTokenMutationResult = Apollo.MutationResult<ResendEmailVerificationTokenMutation>;
+export type ResendEmailVerificationTokenMutationOptions = Apollo.BaseMutationOptions<ResendEmailVerificationTokenMutation, ResendEmailVerificationTokenMutationVariables>;
+export const SignUpInNewWorkspaceDocument = gql`
+    mutation SignUpInNewWorkspace {
+  signUpInNewWorkspace {
+    loginToken {
+      ...AuthTokenFragment
+    }
+    workspace {
+      id
+      workspaceUrls {
+        subdomainUrl
+        customUrl
+      }
+    }
+  }
+}
+    ${AuthTokenFragmentFragmentDoc}`;
+export type SignUpInNewWorkspaceMutationFn = Apollo.MutationFunction<SignUpInNewWorkspaceMutation, SignUpInNewWorkspaceMutationVariables>;
+
+/**
+ * __useSignUpInNewWorkspaceMutation__
+ *
+ * To run a mutation, you first call `useSignUpInNewWorkspaceMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useSignUpInNewWorkspaceMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [signUpInNewWorkspaceMutation, { data, loading, error }] = useSignUpInNewWorkspaceMutation({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useSignUpInNewWorkspaceMutation(baseOptions?: Apollo.MutationHookOptions<SignUpInNewWorkspaceMutation, SignUpInNewWorkspaceMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<SignUpInNewWorkspaceMutation, SignUpInNewWorkspaceMutationVariables>(SignUpInNewWorkspaceDocument, options);
+      }
+export type SignUpInNewWorkspaceMutationHookResult = ReturnType<typeof useSignUpInNewWorkspaceMutation>;
+export type SignUpInNewWorkspaceMutationResult = Apollo.MutationResult<SignUpInNewWorkspaceMutation>;
+export type SignUpInNewWorkspaceMutationOptions = Apollo.BaseMutationOptions<SignUpInNewWorkspaceMutation, SignUpInNewWorkspaceMutationVariables>;
+export const SignUpDocument = gql`
+    mutation SignUp($email: String!, $password: String!, $workspaceInviteHash: String, $workspacePersonalInviteToken: String = null, $captchaToken: String, $workspaceId: String, $locale: String, $verifyEmailNextPath: String) {
+  signUpInWorkspace(
+    email: $email
+    password: $password
+    workspaceInviteHash: $workspaceInviteHash
+    workspacePersonalInviteToken: $workspacePersonalInviteToken
+    captchaToken: $captchaToken
+    workspaceId: $workspaceId
+    locale: $locale
+    verifyEmailNextPath: $verifyEmailNextPath
+  ) {
+    loginToken {
+      ...AuthTokenFragment
+    }
+    workspace {
+      id
+      workspaceUrls {
+        subdomainUrl
+        customUrl
+      }
+    }
+  }
+}
+    ${AuthTokenFragmentFragmentDoc}`;
+export type SignUpMutationFn = Apollo.MutationFunction<SignUpMutation, SignUpMutationVariables>;
+
+/**
+ * __useSignUpMutation__
+ *
+ * To run a mutation, you first call `useSignUpMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useSignUpMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [signUpMutation, { data, loading, error }] = useSignUpMutation({
+ *   variables: {
+ *      email: // value for 'email'
+ *      password: // value for 'password'
+ *      workspaceInviteHash: // value for 'workspaceInviteHash'
+ *      workspacePersonalInviteToken: // value for 'workspacePersonalInviteToken'
+ *      captchaToken: // value for 'captchaToken'
+ *      workspaceId: // value for 'workspaceId'
+ *      locale: // value for 'locale'
+ *      verifyEmailNextPath: // value for 'verifyEmailNextPath'
+ *   },
+ * });
+ */
+export function useSignUpMutation(baseOptions?: Apollo.MutationHookOptions<SignUpMutation, SignUpMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<SignUpMutation, SignUpMutationVariables>(SignUpDocument, options);
+      }
+export type SignUpMutationHookResult = ReturnType<typeof useSignUpMutation>;
+export type SignUpMutationResult = Apollo.MutationResult<SignUpMutation>;
+export type SignUpMutationOptions = Apollo.BaseMutationOptions<SignUpMutation, SignUpMutationVariables>;
+export const UpdatePasswordViaResetTokenDocument = gql`
+    mutation UpdatePasswordViaResetToken($token: String!, $newPassword: String!) {
+  updatePasswordViaResetToken(
+    passwordResetToken: $token
+    newPassword: $newPassword
+  ) {
+    success
+  }
+}
+    `;
+export type UpdatePasswordViaResetTokenMutationFn = Apollo.MutationFunction<UpdatePasswordViaResetTokenMutation, UpdatePasswordViaResetTokenMutationVariables>;
+
+/**
+ * __useUpdatePasswordViaResetTokenMutation__
+ *
+ * To run a mutation, you first call `useUpdatePasswordViaResetTokenMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdatePasswordViaResetTokenMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updatePasswordViaResetTokenMutation, { data, loading, error }] = useUpdatePasswordViaResetTokenMutation({
+ *   variables: {
+ *      token: // value for 'token'
+ *      newPassword: // value for 'newPassword'
+ *   },
+ * });
+ */
+export function useUpdatePasswordViaResetTokenMutation(baseOptions?: Apollo.MutationHookOptions<UpdatePasswordViaResetTokenMutation, UpdatePasswordViaResetTokenMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<UpdatePasswordViaResetTokenMutation, UpdatePasswordViaResetTokenMutationVariables>(UpdatePasswordViaResetTokenDocument, options);
+      }
+export type UpdatePasswordViaResetTokenMutationHookResult = ReturnType<typeof useUpdatePasswordViaResetTokenMutation>;
+export type UpdatePasswordViaResetTokenMutationResult = Apollo.MutationResult<UpdatePasswordViaResetTokenMutation>;
+export type UpdatePasswordViaResetTokenMutationOptions = Apollo.BaseMutationOptions<UpdatePasswordViaResetTokenMutation, UpdatePasswordViaResetTokenMutationVariables>;
+export const CheckUserExistsDocument = gql`
+    query CheckUserExists($email: String!, $captchaToken: String) {
+  checkUserExists(email: $email, captchaToken: $captchaToken) {
+    exists
+    availableWorkspacesCount
+    isEmailVerified
+  }
+}
+    `;
+
+/**
+ * __useCheckUserExistsQuery__
+ *
+ * To run a query within a React component, call `useCheckUserExistsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useCheckUserExistsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useCheckUserExistsQuery({
+ *   variables: {
+ *      email: // value for 'email'
+ *      captchaToken: // value for 'captchaToken'
+ *   },
+ * });
+ */
+export function useCheckUserExistsQuery(baseOptions: Apollo.QueryHookOptions<CheckUserExistsQuery, CheckUserExistsQueryVariables> & ({ variables: CheckUserExistsQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<CheckUserExistsQuery, CheckUserExistsQueryVariables>(CheckUserExistsDocument, options);
+      }
+export function useCheckUserExistsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<CheckUserExistsQuery, CheckUserExistsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<CheckUserExistsQuery, CheckUserExistsQueryVariables>(CheckUserExistsDocument, options);
+        }
+export function useCheckUserExistsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<CheckUserExistsQuery, CheckUserExistsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<CheckUserExistsQuery, CheckUserExistsQueryVariables>(CheckUserExistsDocument, options);
+        }
+export type CheckUserExistsQueryHookResult = ReturnType<typeof useCheckUserExistsQuery>;
+export type CheckUserExistsLazyQueryHookResult = ReturnType<typeof useCheckUserExistsLazyQuery>;
+export type CheckUserExistsSuspenseQueryHookResult = ReturnType<typeof useCheckUserExistsSuspenseQuery>;
+export type CheckUserExistsQueryResult = Apollo.QueryResult<CheckUserExistsQuery, CheckUserExistsQueryVariables>;
+export const GetPublicWorkspaceDataByDomainDocument = gql`
+    query GetPublicWorkspaceDataByDomain {
+  getPublicWorkspaceDataByDomain {
+    id
+    logo
+    displayName
+    workspaceUrls {
+      subdomainUrl
+      customUrl
+    }
+    authProviders {
+      sso {
+        id
+        name
+        type
+        status
+        issuer
+      }
+      google
+      magicLink
+      password
+      microsoft
+    }
+  }
+}
+    `;
+
+/**
+ * __useGetPublicWorkspaceDataByDomainQuery__
+ *
+ * To run a query within a React component, call `useGetPublicWorkspaceDataByDomainQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetPublicWorkspaceDataByDomainQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetPublicWorkspaceDataByDomainQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useGetPublicWorkspaceDataByDomainQuery(baseOptions?: Apollo.QueryHookOptions<GetPublicWorkspaceDataByDomainQuery, GetPublicWorkspaceDataByDomainQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetPublicWorkspaceDataByDomainQuery, GetPublicWorkspaceDataByDomainQueryVariables>(GetPublicWorkspaceDataByDomainDocument, options);
+      }
+export function useGetPublicWorkspaceDataByDomainLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetPublicWorkspaceDataByDomainQuery, GetPublicWorkspaceDataByDomainQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetPublicWorkspaceDataByDomainQuery, GetPublicWorkspaceDataByDomainQueryVariables>(GetPublicWorkspaceDataByDomainDocument, options);
+        }
+export function useGetPublicWorkspaceDataByDomainSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetPublicWorkspaceDataByDomainQuery, GetPublicWorkspaceDataByDomainQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetPublicWorkspaceDataByDomainQuery, GetPublicWorkspaceDataByDomainQueryVariables>(GetPublicWorkspaceDataByDomainDocument, options);
+        }
+export type GetPublicWorkspaceDataByDomainQueryHookResult = ReturnType<typeof useGetPublicWorkspaceDataByDomainQuery>;
+export type GetPublicWorkspaceDataByDomainLazyQueryHookResult = ReturnType<typeof useGetPublicWorkspaceDataByDomainLazyQuery>;
+export type GetPublicWorkspaceDataByDomainSuspenseQueryHookResult = ReturnType<typeof useGetPublicWorkspaceDataByDomainSuspenseQuery>;
+export type GetPublicWorkspaceDataByDomainQueryResult = Apollo.QueryResult<GetPublicWorkspaceDataByDomainQuery, GetPublicWorkspaceDataByDomainQueryVariables>;
+export const ValidatePasswordResetTokenDocument = gql`
+    query ValidatePasswordResetToken($token: String!) {
+  validatePasswordResetToken(passwordResetToken: $token) {
+    id
+    email
+  }
+}
+    `;
+
+/**
+ * __useValidatePasswordResetTokenQuery__
+ *
+ * To run a query within a React component, call `useValidatePasswordResetTokenQuery` and pass it any options that fit your needs.
+ * When your component renders, `useValidatePasswordResetTokenQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useValidatePasswordResetTokenQuery({
+ *   variables: {
+ *      token: // value for 'token'
+ *   },
+ * });
+ */
+export function useValidatePasswordResetTokenQuery(baseOptions: Apollo.QueryHookOptions<ValidatePasswordResetTokenQuery, ValidatePasswordResetTokenQueryVariables> & ({ variables: ValidatePasswordResetTokenQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<ValidatePasswordResetTokenQuery, ValidatePasswordResetTokenQueryVariables>(ValidatePasswordResetTokenDocument, options);
+      }
+export function useValidatePasswordResetTokenLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<ValidatePasswordResetTokenQuery, ValidatePasswordResetTokenQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<ValidatePasswordResetTokenQuery, ValidatePasswordResetTokenQueryVariables>(ValidatePasswordResetTokenDocument, options);
+        }
+export function useValidatePasswordResetTokenSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<ValidatePasswordResetTokenQuery, ValidatePasswordResetTokenQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<ValidatePasswordResetTokenQuery, ValidatePasswordResetTokenQueryVariables>(ValidatePasswordResetTokenDocument, options);
+        }
+export type ValidatePasswordResetTokenQueryHookResult = ReturnType<typeof useValidatePasswordResetTokenQuery>;
+export type ValidatePasswordResetTokenLazyQueryHookResult = ReturnType<typeof useValidatePasswordResetTokenLazyQuery>;
+export type ValidatePasswordResetTokenSuspenseQueryHookResult = ReturnType<typeof useValidatePasswordResetTokenSuspenseQuery>;
+export type ValidatePasswordResetTokenQueryResult = Apollo.QueryResult<ValidatePasswordResetTokenQuery, ValidatePasswordResetTokenQueryVariables>;
+export const AutoFetchAndSaveModelsDocument = gql`
+    mutation AutoFetchAndSaveModels($providerId: String!) {
+  autoFetchAndSaveModels(providerId: $providerId) {
+    success
+    error
+    modelsAdded
+    modelsUpdated
+  }
+}
+    `;
+export type AutoFetchAndSaveModelsMutationFn = Apollo.MutationFunction<AutoFetchAndSaveModelsMutation, AutoFetchAndSaveModelsMutationVariables>;
+
+/**
+ * __useAutoFetchAndSaveModelsMutation__
+ *
+ * To run a mutation, you first call `useAutoFetchAndSaveModelsMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useAutoFetchAndSaveModelsMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [autoFetchAndSaveModelsMutation, { data, loading, error }] = useAutoFetchAndSaveModelsMutation({
+ *   variables: {
+ *      providerId: // value for 'providerId'
+ *   },
+ * });
+ */
+export function useAutoFetchAndSaveModelsMutation(baseOptions?: Apollo.MutationHookOptions<AutoFetchAndSaveModelsMutation, AutoFetchAndSaveModelsMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<AutoFetchAndSaveModelsMutation, AutoFetchAndSaveModelsMutationVariables>(AutoFetchAndSaveModelsDocument, options);
+      }
+export type AutoFetchAndSaveModelsMutationHookResult = ReturnType<typeof useAutoFetchAndSaveModelsMutation>;
+export type AutoFetchAndSaveModelsMutationResult = Apollo.MutationResult<AutoFetchAndSaveModelsMutation>;
+export type AutoFetchAndSaveModelsMutationOptions = Apollo.BaseMutationOptions<AutoFetchAndSaveModelsMutation, AutoFetchAndSaveModelsMutationVariables>;
+export const ChatWithAgentDocument = gql`
+    mutation ChatWithAgent($request: ChatRequestInput!) {
+  chatWithAgent(request: $request) {
+    sessionId
+    messageId
+    content
+    role
+    reasoning
+    toolCalls
+    metadata
+    tokenCount
+    processingTime
+  }
+}
+    `;
+export type ChatWithAgentMutationFn = Apollo.MutationFunction<ChatWithAgentMutation, ChatWithAgentMutationVariables>;
+
+/**
+ * __useChatWithAgentMutation__
+ *
+ * To run a mutation, you first call `useChatWithAgentMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useChatWithAgentMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [chatWithAgentMutation, { data, loading, error }] = useChatWithAgentMutation({
+ *   variables: {
+ *      request: // value for 'request'
+ *   },
+ * });
+ */
+export function useChatWithAgentMutation(baseOptions?: Apollo.MutationHookOptions<ChatWithAgentMutation, ChatWithAgentMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<ChatWithAgentMutation, ChatWithAgentMutationVariables>(ChatWithAgentDocument, options);
+      }
+export type ChatWithAgentMutationHookResult = ReturnType<typeof useChatWithAgentMutation>;
+export type ChatWithAgentMutationResult = Apollo.MutationResult<ChatWithAgentMutation>;
+export type ChatWithAgentMutationOptions = Apollo.BaseMutationOptions<ChatWithAgentMutation, ChatWithAgentMutationVariables>;
+export const CreateAgentDocument = gql`
+    mutation CreateAgent($config: AgentConfigInput!) {
+  createAgent(config: $config) {
+    id
+    name
+    description
+    systemPrompt
+    creativity
+    maxTokens
+    enableRAG
+    enableInternet
+    enableFunctionCalling
+    metadata
+    isActive
+    isDefault
+    createdAt
+    updatedAt
+  }
+}
+    `;
+export type CreateAgentMutationFn = Apollo.MutationFunction<CreateAgentMutation, CreateAgentMutationVariables>;
+
+/**
+ * __useCreateAgentMutation__
+ *
+ * To run a mutation, you first call `useCreateAgentMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useCreateAgentMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [createAgentMutation, { data, loading, error }] = useCreateAgentMutation({
+ *   variables: {
+ *      config: // value for 'config'
+ *   },
+ * });
+ */
+export function useCreateAgentMutation(baseOptions?: Apollo.MutationHookOptions<CreateAgentMutation, CreateAgentMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<CreateAgentMutation, CreateAgentMutationVariables>(CreateAgentDocument, options);
+      }
+export type CreateAgentMutationHookResult = ReturnType<typeof useCreateAgentMutation>;
+export type CreateAgentMutationResult = Apollo.MutationResult<CreateAgentMutation>;
+export type CreateAgentMutationOptions = Apollo.BaseMutationOptions<CreateAgentMutation, CreateAgentMutationVariables>;
+export const CreateAiModelDocument = gql`
+    mutation CreateAiModel($data: AiModelCreateInput) {
+  createAiModel(data: $data) {
+    name
+    id
+    createdAt
+    updatedAt
+    deletedAt
+  }
+}
+    `;
+export type CreateAiModelMutationFn = Apollo.MutationFunction<CreateAiModelMutation, CreateAiModelMutationVariables>;
+
+/**
+ * __useCreateAiModelMutation__
+ *
+ * To run a mutation, you first call `useCreateAiModelMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useCreateAiModelMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [createAiModelMutation, { data, loading, error }] = useCreateAiModelMutation({
+ *   variables: {
+ *      data: // value for 'data'
+ *   },
+ * });
+ */
+export function useCreateAiModelMutation(baseOptions?: Apollo.MutationHookOptions<CreateAiModelMutation, CreateAiModelMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<CreateAiModelMutation, CreateAiModelMutationVariables>(CreateAiModelDocument, options);
+      }
+export type CreateAiModelMutationHookResult = ReturnType<typeof useCreateAiModelMutation>;
+export type CreateAiModelMutationResult = Apollo.MutationResult<CreateAiModelMutation>;
+export type CreateAiModelMutationOptions = Apollo.BaseMutationOptions<CreateAiModelMutation, CreateAiModelMutationVariables>;
+export const CreateAiProviderDocument = gql`
+    mutation CreateAiProvider($data: AiProviderCreateInput) {
+  createAiProvider(data: $data) {
+    id
+    name
+    createdAt
+    updatedAt
+    deletedAt
+  }
+}
+    `;
+export type CreateAiProviderMutationFn = Apollo.MutationFunction<CreateAiProviderMutation, CreateAiProviderMutationVariables>;
+
+/**
+ * __useCreateAiProviderMutation__
+ *
+ * To run a mutation, you first call `useCreateAiProviderMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useCreateAiProviderMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [createAiProviderMutation, { data, loading, error }] = useCreateAiProviderMutation({
+ *   variables: {
+ *      data: // value for 'data'
+ *   },
+ * });
+ */
+export function useCreateAiProviderMutation(baseOptions?: Apollo.MutationHookOptions<CreateAiProviderMutation, CreateAiProviderMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<CreateAiProviderMutation, CreateAiProviderMutationVariables>(CreateAiProviderDocument, options);
+      }
+export type CreateAiProviderMutationHookResult = ReturnType<typeof useCreateAiProviderMutation>;
+export type CreateAiProviderMutationResult = Apollo.MutationResult<CreateAiProviderMutation>;
+export type CreateAiProviderMutationOptions = Apollo.BaseMutationOptions<CreateAiProviderMutation, CreateAiProviderMutationVariables>;
+export const CreateKnowledgeBaseDocument = gql`
+    mutation CreateKnowledgeBase($data: KnowledgeBaseCreateInput) {
+  createKnowledgeBase(data: $data) {
+    name
+    description
+    type
+    configuration
+    isPublic
+    tags
+    lastTrainedAt
+    position
+    department
+    accessLevel
+    allowedUserIds
+    id
+    createdAt
+    updatedAt
+    deletedAt
+  }
+}
+    `;
+export type CreateKnowledgeBaseMutationFn = Apollo.MutationFunction<CreateKnowledgeBaseMutation, CreateKnowledgeBaseMutationVariables>;
+
+/**
+ * __useCreateKnowledgeBaseMutation__
+ *
+ * To run a mutation, you first call `useCreateKnowledgeBaseMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useCreateKnowledgeBaseMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [createKnowledgeBaseMutation, { data, loading, error }] = useCreateKnowledgeBaseMutation({
+ *   variables: {
+ *      data: // value for 'data'
+ *   },
+ * });
+ */
+export function useCreateKnowledgeBaseMutation(baseOptions?: Apollo.MutationHookOptions<CreateKnowledgeBaseMutation, CreateKnowledgeBaseMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<CreateKnowledgeBaseMutation, CreateKnowledgeBaseMutationVariables>(CreateKnowledgeBaseDocument, options);
+      }
+export type CreateKnowledgeBaseMutationHookResult = ReturnType<typeof useCreateKnowledgeBaseMutation>;
+export type CreateKnowledgeBaseMutationResult = Apollo.MutationResult<CreateKnowledgeBaseMutation>;
+export type CreateKnowledgeBaseMutationOptions = Apollo.BaseMutationOptions<CreateKnowledgeBaseMutation, CreateKnowledgeBaseMutationVariables>;
+export const DeleteAiAgentDocument = gql`
+    mutation DeleteAiAgent($deleteAiAgentId: UUID) {
+  deleteAiAgent(id: $deleteAiAgentId) {
+    name
+    avatar
+    backgroundColor
+    description
+    tags
+    systemPrompt
+    openingQuestions
+    creativity
+    openness
+    expressionDivergence
+    vocabularyRichness
+    maxTokens
+    chatWindowStyle
+    conversationMode
+    inputPreprocessing
+    autoGenerateTitle
+    messageThreshold
+    historyMessageLimit
+    enableHistorySummary
+    isActive
+    isDefault
+    model
+    enableRAG
+    enableInternet
+    enableFunctionCalling
+    metadata
+    position
+    department
+    id
+    createdAt
+    updatedAt
+    deletedAt
+    aiModelId
+  }
+}
+    `;
+export type DeleteAiAgentMutationFn = Apollo.MutationFunction<DeleteAiAgentMutation, DeleteAiAgentMutationVariables>;
+
+/**
+ * __useDeleteAiAgentMutation__
+ *
+ * To run a mutation, you first call `useDeleteAiAgentMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useDeleteAiAgentMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [deleteAiAgentMutation, { data, loading, error }] = useDeleteAiAgentMutation({
+ *   variables: {
+ *      deleteAiAgentId: // value for 'deleteAiAgentId'
+ *   },
+ * });
+ */
+export function useDeleteAiAgentMutation(baseOptions?: Apollo.MutationHookOptions<DeleteAiAgentMutation, DeleteAiAgentMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<DeleteAiAgentMutation, DeleteAiAgentMutationVariables>(DeleteAiAgentDocument, options);
+      }
+export type DeleteAiAgentMutationHookResult = ReturnType<typeof useDeleteAiAgentMutation>;
+export type DeleteAiAgentMutationResult = Apollo.MutationResult<DeleteAiAgentMutation>;
+export type DeleteAiAgentMutationOptions = Apollo.BaseMutationOptions<DeleteAiAgentMutation, DeleteAiAgentMutationVariables>;
+export const DeleteAiModelDocument = gql`
+    mutation DeleteAiModel($deleteAiModelId: UUID) {
+  deleteAiModel(id: $deleteAiModelId) {
+    name
+    id
+    createdAt
+    updatedAt
+    deletedAt
+  }
+}
+    `;
+export type DeleteAiModelMutationFn = Apollo.MutationFunction<DeleteAiModelMutation, DeleteAiModelMutationVariables>;
+
+/**
+ * __useDeleteAiModelMutation__
+ *
+ * To run a mutation, you first call `useDeleteAiModelMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useDeleteAiModelMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [deleteAiModelMutation, { data, loading, error }] = useDeleteAiModelMutation({
+ *   variables: {
+ *      deleteAiModelId: // value for 'deleteAiModelId'
+ *   },
+ * });
+ */
+export function useDeleteAiModelMutation(baseOptions?: Apollo.MutationHookOptions<DeleteAiModelMutation, DeleteAiModelMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<DeleteAiModelMutation, DeleteAiModelMutationVariables>(DeleteAiModelDocument, options);
+      }
+export type DeleteAiModelMutationHookResult = ReturnType<typeof useDeleteAiModelMutation>;
+export type DeleteAiModelMutationResult = Apollo.MutationResult<DeleteAiModelMutation>;
+export type DeleteAiModelMutationOptions = Apollo.BaseMutationOptions<DeleteAiModelMutation, DeleteAiModelMutationVariables>;
+export const DeleteAiProviderDocument = gql`
+    mutation DeleteAiProvider($deleteAiProviderId: UUID) {
+  deleteAiProvider(id: $deleteAiProviderId) {
+    credentials
+    isEnabled
+    id
+    name
+    createdAt
+    updatedAt
+    deletedAt
+  }
+}
+    `;
+export type DeleteAiProviderMutationFn = Apollo.MutationFunction<DeleteAiProviderMutation, DeleteAiProviderMutationVariables>;
+
+/**
+ * __useDeleteAiProviderMutation__
+ *
+ * To run a mutation, you first call `useDeleteAiProviderMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useDeleteAiProviderMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [deleteAiProviderMutation, { data, loading, error }] = useDeleteAiProviderMutation({
+ *   variables: {
+ *      deleteAiProviderId: // value for 'deleteAiProviderId'
+ *   },
+ * });
+ */
+export function useDeleteAiProviderMutation(baseOptions?: Apollo.MutationHookOptions<DeleteAiProviderMutation, DeleteAiProviderMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<DeleteAiProviderMutation, DeleteAiProviderMutationVariables>(DeleteAiProviderDocument, options);
+      }
+export type DeleteAiProviderMutationHookResult = ReturnType<typeof useDeleteAiProviderMutation>;
+export type DeleteAiProviderMutationResult = Apollo.MutationResult<DeleteAiProviderMutation>;
+export type DeleteAiProviderMutationOptions = Apollo.BaseMutationOptions<DeleteAiProviderMutation, DeleteAiProviderMutationVariables>;
+export const DeleteKnowledgeBaseDocument = gql`
+    mutation DeleteKnowledgeBase($deleteKnowledgeBaseId: UUID) {
+  deleteKnowledgeBase(id: $deleteKnowledgeBaseId) {
+    name
+    description
+    type
+    configuration
+    isPublic
+    tags
+    lastTrainedAt
+    position
+    department
+    accessLevel
+    allowedUserIds
+    id
+    createdAt
+    updatedAt
+    deletedAt
+  }
+}
+    `;
+export type DeleteKnowledgeBaseMutationFn = Apollo.MutationFunction<DeleteKnowledgeBaseMutation, DeleteKnowledgeBaseMutationVariables>;
+
+/**
+ * __useDeleteKnowledgeBaseMutation__
+ *
+ * To run a mutation, you first call `useDeleteKnowledgeBaseMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useDeleteKnowledgeBaseMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [deleteKnowledgeBaseMutation, { data, loading, error }] = useDeleteKnowledgeBaseMutation({
+ *   variables: {
+ *      deleteKnowledgeBaseId: // value for 'deleteKnowledgeBaseId'
+ *   },
+ * });
+ */
+export function useDeleteKnowledgeBaseMutation(baseOptions?: Apollo.MutationHookOptions<DeleteKnowledgeBaseMutation, DeleteKnowledgeBaseMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<DeleteKnowledgeBaseMutation, DeleteKnowledgeBaseMutationVariables>(DeleteKnowledgeBaseDocument, options);
+      }
+export type DeleteKnowledgeBaseMutationHookResult = ReturnType<typeof useDeleteKnowledgeBaseMutation>;
+export type DeleteKnowledgeBaseMutationResult = Apollo.MutationResult<DeleteKnowledgeBaseMutation>;
+export type DeleteKnowledgeBaseMutationOptions = Apollo.BaseMutationOptions<DeleteKnowledgeBaseMutation, DeleteKnowledgeBaseMutationVariables>;
+export const SetWidgetAgentDocument = gql`
+    mutation SetWidgetAgent($input: SetWidgetAgentInput!) {
+  setWidgetAgent(input: $input) {
+    id
+    name
+    avatar
+    backgroundColor
+    description
+    widgetPosition
+    widgetSize
+    widgetTheme
+    widgetAutoOpen
+    widgetGreeting
+    openingMessageBlocknote
+    openingMessageMarkdown
+    openingQuestions
+  }
+}
+    `;
+export type SetWidgetAgentMutationFn = Apollo.MutationFunction<SetWidgetAgentMutation, SetWidgetAgentMutationVariables>;
+
+/**
+ * __useSetWidgetAgentMutation__
+ *
+ * To run a mutation, you first call `useSetWidgetAgentMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useSetWidgetAgentMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [setWidgetAgentMutation, { data, loading, error }] = useSetWidgetAgentMutation({
+ *   variables: {
+ *      input: // value for 'input'
+ *   },
+ * });
+ */
+export function useSetWidgetAgentMutation(baseOptions?: Apollo.MutationHookOptions<SetWidgetAgentMutation, SetWidgetAgentMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<SetWidgetAgentMutation, SetWidgetAgentMutationVariables>(SetWidgetAgentDocument, options);
+      }
+export type SetWidgetAgentMutationHookResult = ReturnType<typeof useSetWidgetAgentMutation>;
+export type SetWidgetAgentMutationResult = Apollo.MutationResult<SetWidgetAgentMutation>;
+export type SetWidgetAgentMutationOptions = Apollo.BaseMutationOptions<SetWidgetAgentMutation, SetWidgetAgentMutationVariables>;
+export const UpdateAgentDocument = gql`
+    mutation UpdateAgent($agentId: String!, $updates: UpdateRagAgentInput!) {
+  updateAgent(agentId: $agentId, updates: $updates) {
+    id
+  }
+}
+    `;
+export type UpdateAgentMutationFn = Apollo.MutationFunction<UpdateAgentMutation, UpdateAgentMutationVariables>;
+
+/**
+ * __useUpdateAgentMutation__
+ *
+ * To run a mutation, you first call `useUpdateAgentMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateAgentMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateAgentMutation, { data, loading, error }] = useUpdateAgentMutation({
+ *   variables: {
+ *      agentId: // value for 'agentId'
+ *      updates: // value for 'updates'
+ *   },
+ * });
+ */
+export function useUpdateAgentMutation(baseOptions?: Apollo.MutationHookOptions<UpdateAgentMutation, UpdateAgentMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<UpdateAgentMutation, UpdateAgentMutationVariables>(UpdateAgentDocument, options);
+      }
+export type UpdateAgentMutationHookResult = ReturnType<typeof useUpdateAgentMutation>;
+export type UpdateAgentMutationResult = Apollo.MutationResult<UpdateAgentMutation>;
+export type UpdateAgentMutationOptions = Apollo.BaseMutationOptions<UpdateAgentMutation, UpdateAgentMutationVariables>;
+export const UpdateAiModelDocument = gql`
+    mutation UpdateAiModel($updateAiModelId: UUID, $data: AiModelUpdateInput) {
+  updateAiModel(id: $updateAiModelId, data: $data) {
+    name
+    id
+    createdAt
+    updatedAt
+    deletedAt
+    provider {
+      id
+    }
+  }
+}
+    `;
+export type UpdateAiModelMutationFn = Apollo.MutationFunction<UpdateAiModelMutation, UpdateAiModelMutationVariables>;
+
+/**
+ * __useUpdateAiModelMutation__
+ *
+ * To run a mutation, you first call `useUpdateAiModelMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateAiModelMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateAiModelMutation, { data, loading, error }] = useUpdateAiModelMutation({
+ *   variables: {
+ *      updateAiModelId: // value for 'updateAiModelId'
+ *      data: // value for 'data'
+ *   },
+ * });
+ */
+export function useUpdateAiModelMutation(baseOptions?: Apollo.MutationHookOptions<UpdateAiModelMutation, UpdateAiModelMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<UpdateAiModelMutation, UpdateAiModelMutationVariables>(UpdateAiModelDocument, options);
+      }
+export type UpdateAiModelMutationHookResult = ReturnType<typeof useUpdateAiModelMutation>;
+export type UpdateAiModelMutationResult = Apollo.MutationResult<UpdateAiModelMutation>;
+export type UpdateAiModelMutationOptions = Apollo.BaseMutationOptions<UpdateAiModelMutation, UpdateAiModelMutationVariables>;
+export const UpdateAiProviderDocument = gql`
+    mutation UpdateAiProvider($updateAiProviderId: UUID, $data: AiProviderUpdateInput) {
+  updateAiProvider(id: $updateAiProviderId, data: $data) {
+    credentials
+    isEnabled
+    id
+    name
+    createdAt
+    updatedAt
+    deletedAt
+  }
+}
+    `;
+export type UpdateAiProviderMutationFn = Apollo.MutationFunction<UpdateAiProviderMutation, UpdateAiProviderMutationVariables>;
+
+/**
+ * __useUpdateAiProviderMutation__
+ *
+ * To run a mutation, you first call `useUpdateAiProviderMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateAiProviderMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateAiProviderMutation, { data, loading, error }] = useUpdateAiProviderMutation({
+ *   variables: {
+ *      updateAiProviderId: // value for 'updateAiProviderId'
+ *      data: // value for 'data'
+ *   },
+ * });
+ */
+export function useUpdateAiProviderMutation(baseOptions?: Apollo.MutationHookOptions<UpdateAiProviderMutation, UpdateAiProviderMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<UpdateAiProviderMutation, UpdateAiProviderMutationVariables>(UpdateAiProviderDocument, options);
+      }
+export type UpdateAiProviderMutationHookResult = ReturnType<typeof useUpdateAiProviderMutation>;
+export type UpdateAiProviderMutationResult = Apollo.MutationResult<UpdateAiProviderMutation>;
+export type UpdateAiProviderMutationOptions = Apollo.BaseMutationOptions<UpdateAiProviderMutation, UpdateAiProviderMutationVariables>;
+export const UpdateKnowledgeBaseDocument = gql`
+    mutation UpdateKnowledgeBase($updateKnowledgeBaseId: UUID, $data: KnowledgeBaseUpdateInput) {
+  updateKnowledgeBase(id: $updateKnowledgeBaseId, data: $data) {
+    name
+    description
+    type
+    configuration
+    isPublic
+    tags
+    lastTrainedAt
+    position
+    department
+    accessLevel
+    allowedUserIds
+    id
+    createdAt
+    updatedAt
+    deletedAt
+  }
+}
+    `;
+export type UpdateKnowledgeBaseMutationFn = Apollo.MutationFunction<UpdateKnowledgeBaseMutation, UpdateKnowledgeBaseMutationVariables>;
+
+/**
+ * __useUpdateKnowledgeBaseMutation__
+ *
+ * To run a mutation, you first call `useUpdateKnowledgeBaseMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUpdateKnowledgeBaseMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [updateKnowledgeBaseMutation, { data, loading, error }] = useUpdateKnowledgeBaseMutation({
+ *   variables: {
+ *      updateKnowledgeBaseId: // value for 'updateKnowledgeBaseId'
+ *      data: // value for 'data'
+ *   },
+ * });
+ */
+export function useUpdateKnowledgeBaseMutation(baseOptions?: Apollo.MutationHookOptions<UpdateKnowledgeBaseMutation, UpdateKnowledgeBaseMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<UpdateKnowledgeBaseMutation, UpdateKnowledgeBaseMutationVariables>(UpdateKnowledgeBaseDocument, options);
+      }
+export type UpdateKnowledgeBaseMutationHookResult = ReturnType<typeof useUpdateKnowledgeBaseMutation>;
+export type UpdateKnowledgeBaseMutationResult = Apollo.MutationResult<UpdateKnowledgeBaseMutation>;
+export type UpdateKnowledgeBaseMutationOptions = Apollo.BaseMutationOptions<UpdateKnowledgeBaseMutation, UpdateKnowledgeBaseMutationVariables>;
+export const UploadMultipleFilesToKnowledgeBaseDocument = gql`
+    mutation UploadMultipleFilesToKnowledgeBase($input: UploadMultipleFilesToKnowledgeBaseInput!) {
+  uploadMultipleFilesToKnowledgeBase(input: $input) {
+    knowledgeBaseId
+    results {
+      id
+      name
+      type
+      size
+      status
+      chunkTaskId
+      embeddingTaskId
+      knowledgeBaseId
+      attachmentId
+      createdAt
+      isDuplicate
+      duplicateType
+      error
+    }
+    totalFiles
+    successfulFiles
+    failedFiles
+    duplicateFiles
+    status
+    createdAt
+  }
+}
+    `;
+export type UploadMultipleFilesToKnowledgeBaseMutationFn = Apollo.MutationFunction<UploadMultipleFilesToKnowledgeBaseMutation, UploadMultipleFilesToKnowledgeBaseMutationVariables>;
+
+/**
+ * __useUploadMultipleFilesToKnowledgeBaseMutation__
+ *
+ * To run a mutation, you first call `useUploadMultipleFilesToKnowledgeBaseMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUploadMultipleFilesToKnowledgeBaseMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [uploadMultipleFilesToKnowledgeBaseMutation, { data, loading, error }] = useUploadMultipleFilesToKnowledgeBaseMutation({
+ *   variables: {
+ *      input: // value for 'input'
+ *   },
+ * });
+ */
+export function useUploadMultipleFilesToKnowledgeBaseMutation(baseOptions?: Apollo.MutationHookOptions<UploadMultipleFilesToKnowledgeBaseMutation, UploadMultipleFilesToKnowledgeBaseMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<UploadMultipleFilesToKnowledgeBaseMutation, UploadMultipleFilesToKnowledgeBaseMutationVariables>(UploadMultipleFilesToKnowledgeBaseDocument, options);
+      }
+export type UploadMultipleFilesToKnowledgeBaseMutationHookResult = ReturnType<typeof useUploadMultipleFilesToKnowledgeBaseMutation>;
+export type UploadMultipleFilesToKnowledgeBaseMutationResult = Apollo.MutationResult<UploadMultipleFilesToKnowledgeBaseMutation>;
+export type UploadMultipleFilesToKnowledgeBaseMutationOptions = Apollo.BaseMutationOptions<UploadMultipleFilesToKnowledgeBaseMutation, UploadMultipleFilesToKnowledgeBaseMutationVariables>;
+export const UploadFileToKnowledgeBaseDocument = gql`
+    mutation UploadFileToKnowledgeBase($file: Upload!, $fileFolder: FileFolder) {
+  uploadFile(file: $file, fileFolder: $fileFolder) {
+    path
+    token
+  }
+}
+    `;
+export type UploadFileToKnowledgeBaseMutationFn = Apollo.MutationFunction<UploadFileToKnowledgeBaseMutation, UploadFileToKnowledgeBaseMutationVariables>;
+
+/**
+ * __useUploadFileToKnowledgeBaseMutation__
+ *
+ * To run a mutation, you first call `useUploadFileToKnowledgeBaseMutation` within a React component and pass it any options that fit your needs.
+ * When your component renders, `useUploadFileToKnowledgeBaseMutation` returns a tuple that includes:
+ * - A mutate function that you can call at any time to execute the mutation
+ * - An object with fields that represent the current status of the mutation's execution
+ *
+ * @param baseOptions options that will be passed into the mutation, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options-2;
+ *
+ * @example
+ * const [uploadFileToKnowledgeBaseMutation, { data, loading, error }] = useUploadFileToKnowledgeBaseMutation({
+ *   variables: {
+ *      file: // value for 'file'
+ *      fileFolder: // value for 'fileFolder'
+ *   },
+ * });
+ */
+export function useUploadFileToKnowledgeBaseMutation(baseOptions?: Apollo.MutationHookOptions<UploadFileToKnowledgeBaseMutation, UploadFileToKnowledgeBaseMutationVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useMutation<UploadFileToKnowledgeBaseMutation, UploadFileToKnowledgeBaseMutationVariables>(UploadFileToKnowledgeBaseDocument, options);
+      }
+export type UploadFileToKnowledgeBaseMutationHookResult = ReturnType<typeof useUploadFileToKnowledgeBaseMutation>;
+export type UploadFileToKnowledgeBaseMutationResult = Apollo.MutationResult<UploadFileToKnowledgeBaseMutation>;
+export type UploadFileToKnowledgeBaseMutationOptions = Apollo.BaseMutationOptions<UploadFileToKnowledgeBaseMutation, UploadFileToKnowledgeBaseMutationVariables>;
+export const ListAllAiAgentsDocument = gql`
+    query ListAllAiAgents {
+  aiAgents {
+    edges {
+      node {
+        id
+        name
+        description
+        systemPrompt
+        aiModel {
+          id
+          name
+        }
+        creativity
+        maxTokens
+        enableRAG
+        enableInternet
+        enableFunctionCalling
+        isActive
+        isDefault
+        metadata
+        createdAt
+        updatedAt
+      }
+    }
+    totalCount
+  }
+}
+    `;
+
+/**
+ * __useListAllAiAgentsQuery__
+ *
+ * To run a query within a React component, call `useListAllAiAgentsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useListAllAiAgentsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useListAllAiAgentsQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useListAllAiAgentsQuery(baseOptions?: Apollo.QueryHookOptions<ListAllAiAgentsQuery, ListAllAiAgentsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<ListAllAiAgentsQuery, ListAllAiAgentsQueryVariables>(ListAllAiAgentsDocument, options);
+      }
+export function useListAllAiAgentsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<ListAllAiAgentsQuery, ListAllAiAgentsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<ListAllAiAgentsQuery, ListAllAiAgentsQueryVariables>(ListAllAiAgentsDocument, options);
+        }
+export function useListAllAiAgentsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<ListAllAiAgentsQuery, ListAllAiAgentsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<ListAllAiAgentsQuery, ListAllAiAgentsQueryVariables>(ListAllAiAgentsDocument, options);
+        }
+export type ListAllAiAgentsQueryHookResult = ReturnType<typeof useListAllAiAgentsQuery>;
+export type ListAllAiAgentsLazyQueryHookResult = ReturnType<typeof useListAllAiAgentsLazyQuery>;
+export type ListAllAiAgentsSuspenseQueryHookResult = ReturnType<typeof useListAllAiAgentsSuspenseQuery>;
+export type ListAllAiAgentsQueryResult = Apollo.QueryResult<ListAllAiAgentsQuery, ListAllAiAgentsQueryVariables>;
+export const GetKnowledgeBaseByIdDetailedDocument = gql`
+    query GetKnowledgeBaseByIdDetailed($id: UUID!) {
+  knowledgeBase(filter: {id: {eq: $id}}) {
+    id
+    name
+    description
+    type
+    configuration
+    isPublic
+    tags
+    lastTrainedAt
+    position
+    createdBy {
+      name
+    }
+    department
+    accessLevel
+    allowedUserIds
+    createdAt
+    updatedAt
+  }
+}
+    `;
+
+/**
+ * __useGetKnowledgeBaseByIdDetailedQuery__
+ *
+ * To run a query within a React component, call `useGetKnowledgeBaseByIdDetailedQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetKnowledgeBaseByIdDetailedQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetKnowledgeBaseByIdDetailedQuery({
+ *   variables: {
+ *      id: // value for 'id'
+ *   },
+ * });
+ */
+export function useGetKnowledgeBaseByIdDetailedQuery(baseOptions: Apollo.QueryHookOptions<GetKnowledgeBaseByIdDetailedQuery, GetKnowledgeBaseByIdDetailedQueryVariables> & ({ variables: GetKnowledgeBaseByIdDetailedQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetKnowledgeBaseByIdDetailedQuery, GetKnowledgeBaseByIdDetailedQueryVariables>(GetKnowledgeBaseByIdDetailedDocument, options);
+      }
+export function useGetKnowledgeBaseByIdDetailedLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetKnowledgeBaseByIdDetailedQuery, GetKnowledgeBaseByIdDetailedQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetKnowledgeBaseByIdDetailedQuery, GetKnowledgeBaseByIdDetailedQueryVariables>(GetKnowledgeBaseByIdDetailedDocument, options);
+        }
+export function useGetKnowledgeBaseByIdDetailedSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetKnowledgeBaseByIdDetailedQuery, GetKnowledgeBaseByIdDetailedQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetKnowledgeBaseByIdDetailedQuery, GetKnowledgeBaseByIdDetailedQueryVariables>(GetKnowledgeBaseByIdDetailedDocument, options);
+        }
+export type GetKnowledgeBaseByIdDetailedQueryHookResult = ReturnType<typeof useGetKnowledgeBaseByIdDetailedQuery>;
+export type GetKnowledgeBaseByIdDetailedLazyQueryHookResult = ReturnType<typeof useGetKnowledgeBaseByIdDetailedLazyQuery>;
+export type GetKnowledgeBaseByIdDetailedSuspenseQueryHookResult = ReturnType<typeof useGetKnowledgeBaseByIdDetailedSuspenseQuery>;
+export type GetKnowledgeBaseByIdDetailedQueryResult = Apollo.QueryResult<GetKnowledgeBaseByIdDetailedQuery, GetKnowledgeBaseByIdDetailedQueryVariables>;
+export const GetAiInsightsDocument = gql`
+    query GetAIInsights($forceRefresh: Boolean) {
+  getAIInsights(forceRefresh: $forceRefresh) {
+    cards {
+      id
+      title
+      description
+      action
+      actionUrl
+      actionType
+      priority
+      icon
+      iconBackgroundColor
+      tagColor
+      priorityBackgroundColor
+      estimatedDuration
+      data {
+        primaryValue
+        primaryUnit
+        confidence
+        impact
+        estimatedTime
+        metrics
+        trend {
+          direction
+          percentage
+          period
+        }
+      }
+      metadata {
+        workspaceId
+        dataSources
+        aiModel
+        generatedAt
+        dataFreshness
+        tags
+      }
+      createdAt
+      expiresAt
+    }
+    smartInsights {
+      channelInsight
+      teamInsight
+      additionalInsights
+    }
+    metadata {
+      lastUpdated
+      nextUpdate
+      dataFreshness
+      cacheHit
+    }
+    analytics {
+      totalCards
+      highPriorityCards
+      estimatedImpact
+    }
+  }
+}
+    `;
+
+/**
+ * __useGetAiInsightsQuery__
+ *
+ * To run a query within a React component, call `useGetAiInsightsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetAiInsightsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetAiInsightsQuery({
+ *   variables: {
+ *      forceRefresh: // value for 'forceRefresh'
+ *   },
+ * });
+ */
+export function useGetAiInsightsQuery(baseOptions?: Apollo.QueryHookOptions<GetAiInsightsQuery, GetAiInsightsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetAiInsightsQuery, GetAiInsightsQueryVariables>(GetAiInsightsDocument, options);
+      }
+export function useGetAiInsightsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetAiInsightsQuery, GetAiInsightsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetAiInsightsQuery, GetAiInsightsQueryVariables>(GetAiInsightsDocument, options);
+        }
+export function useGetAiInsightsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetAiInsightsQuery, GetAiInsightsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetAiInsightsQuery, GetAiInsightsQueryVariables>(GetAiInsightsDocument, options);
+        }
+export type GetAiInsightsQueryHookResult = ReturnType<typeof useGetAiInsightsQuery>;
+export type GetAiInsightsLazyQueryHookResult = ReturnType<typeof useGetAiInsightsLazyQuery>;
+export type GetAiInsightsSuspenseQueryHookResult = ReturnType<typeof useGetAiInsightsSuspenseQuery>;
+export type GetAiInsightsQueryResult = Apollo.QueryResult<GetAiInsightsQuery, GetAiInsightsQueryVariables>;
+export const GetAiModelsDocument = gql`
+    query getAiModels($first: Int, $after: String) {
+  aiModels(first: $first, after: $after) {
+    edges {
+      node {
+        id
+        name
+        createdAt
+        provider {
+          id
+          name
+          isEnabled
+        }
+      }
+      cursor
+    }
+    pageInfo {
+      hasNextPage
+      hasPreviousPage
+      startCursor
+      endCursor
+    }
+    totalCount
+  }
+}
+    `;
+
+/**
+ * __useGetAiModelsQuery__
+ *
+ * To run a query within a React component, call `useGetAiModelsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetAiModelsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetAiModelsQuery({
+ *   variables: {
+ *      first: // value for 'first'
+ *      after: // value for 'after'
+ *   },
+ * });
+ */
+export function useGetAiModelsQuery(baseOptions?: Apollo.QueryHookOptions<GetAiModelsQuery, GetAiModelsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetAiModelsQuery, GetAiModelsQueryVariables>(GetAiModelsDocument, options);
+      }
+export function useGetAiModelsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetAiModelsQuery, GetAiModelsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetAiModelsQuery, GetAiModelsQueryVariables>(GetAiModelsDocument, options);
+        }
+export function useGetAiModelsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetAiModelsQuery, GetAiModelsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetAiModelsQuery, GetAiModelsQueryVariables>(GetAiModelsDocument, options);
+        }
+export type GetAiModelsQueryHookResult = ReturnType<typeof useGetAiModelsQuery>;
+export type GetAiModelsLazyQueryHookResult = ReturnType<typeof useGetAiModelsLazyQuery>;
+export type GetAiModelsSuspenseQueryHookResult = ReturnType<typeof useGetAiModelsSuspenseQuery>;
+export type GetAiModelsQueryResult = Apollo.QueryResult<GetAiModelsQuery, GetAiModelsQueryVariables>;
+export const GetAiProvidersDocument = gql`
+    query GetAIProviders {
+  aiProviders {
+    edges {
+      node {
+        id
+        name
+        isEnabled
+        createdAt
+        credentials
+        providerType
+      }
+    }
+  }
+}
+    `;
+
+/**
+ * __useGetAiProvidersQuery__
+ *
+ * To run a query within a React component, call `useGetAiProvidersQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetAiProvidersQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetAiProvidersQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useGetAiProvidersQuery(baseOptions?: Apollo.QueryHookOptions<GetAiProvidersQuery, GetAiProvidersQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetAiProvidersQuery, GetAiProvidersQueryVariables>(GetAiProvidersDocument, options);
+      }
+export function useGetAiProvidersLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetAiProvidersQuery, GetAiProvidersQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetAiProvidersQuery, GetAiProvidersQueryVariables>(GetAiProvidersDocument, options);
+        }
+export function useGetAiProvidersSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetAiProvidersQuery, GetAiProvidersQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetAiProvidersQuery, GetAiProvidersQueryVariables>(GetAiProvidersDocument, options);
+        }
+export type GetAiProvidersQueryHookResult = ReturnType<typeof useGetAiProvidersQuery>;
+export type GetAiProvidersLazyQueryHookResult = ReturnType<typeof useGetAiProvidersLazyQuery>;
+export type GetAiProvidersSuspenseQueryHookResult = ReturnType<typeof useGetAiProvidersSuspenseQuery>;
+export type GetAiProvidersQueryResult = Apollo.QueryResult<GetAiProvidersQuery, GetAiProvidersQueryVariables>;
+export const GetAllAiModelsDocument = gql`
+    query GetAllAiModels {
+  getAllAiModels {
+    id
+    name
+    displayName
+    aiModelId
+    isActive
+    provider {
+      id
+      name
+      isEnabled
+      createdAt
+      updatedAt
+    }
+    createdAt
+    updatedAt
+  }
+}
+    `;
+
+/**
+ * __useGetAllAiModelsQuery__
+ *
+ * To run a query within a React component, call `useGetAllAiModelsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetAllAiModelsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetAllAiModelsQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useGetAllAiModelsQuery(baseOptions?: Apollo.QueryHookOptions<GetAllAiModelsQuery, GetAllAiModelsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetAllAiModelsQuery, GetAllAiModelsQueryVariables>(GetAllAiModelsDocument, options);
+      }
+export function useGetAllAiModelsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetAllAiModelsQuery, GetAllAiModelsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetAllAiModelsQuery, GetAllAiModelsQueryVariables>(GetAllAiModelsDocument, options);
+        }
+export function useGetAllAiModelsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetAllAiModelsQuery, GetAllAiModelsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetAllAiModelsQuery, GetAllAiModelsQueryVariables>(GetAllAiModelsDocument, options);
+        }
+export type GetAllAiModelsQueryHookResult = ReturnType<typeof useGetAllAiModelsQuery>;
+export type GetAllAiModelsLazyQueryHookResult = ReturnType<typeof useGetAllAiModelsLazyQuery>;
+export type GetAllAiModelsSuspenseQueryHookResult = ReturnType<typeof useGetAllAiModelsSuspenseQuery>;
+export type GetAllAiModelsQueryResult = Apollo.QueryResult<GetAllAiModelsQuery, GetAllAiModelsQueryVariables>;
+export const GetAgentChatHistoryDocument = gql`
+    query GetAgentChatHistory($agentId: String!, $limit: Float, $offset: Float) {
+  getAgentChatHistory(agentId: $agentId, limit: $limit, offset: $offset) {
+    agentId
+    agentName
+    sessions {
+      id
+      title
+      status
+      summary
+      metadata
+      messageCount
+      lastMessageAt
+      createdAt
+      updatedAt
+      messages {
+        messageId: id
+        sessionId
+        role
+        content
+        metadata
+        createdAt
+        updatedAt
+      }
+    }
+    totalSessions
+    totalMessages
+  }
+}
+    `;
+
+/**
+ * __useGetAgentChatHistoryQuery__
+ *
+ * To run a query within a React component, call `useGetAgentChatHistoryQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetAgentChatHistoryQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetAgentChatHistoryQuery({
+ *   variables: {
+ *      agentId: // value for 'agentId'
+ *      limit: // value for 'limit'
+ *      offset: // value for 'offset'
+ *   },
+ * });
+ */
+export function useGetAgentChatHistoryQuery(baseOptions: Apollo.QueryHookOptions<GetAgentChatHistoryQuery, GetAgentChatHistoryQueryVariables> & ({ variables: GetAgentChatHistoryQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetAgentChatHistoryQuery, GetAgentChatHistoryQueryVariables>(GetAgentChatHistoryDocument, options);
+      }
+export function useGetAgentChatHistoryLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetAgentChatHistoryQuery, GetAgentChatHistoryQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetAgentChatHistoryQuery, GetAgentChatHistoryQueryVariables>(GetAgentChatHistoryDocument, options);
+        }
+export function useGetAgentChatHistorySuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetAgentChatHistoryQuery, GetAgentChatHistoryQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetAgentChatHistoryQuery, GetAgentChatHistoryQueryVariables>(GetAgentChatHistoryDocument, options);
+        }
+export type GetAgentChatHistoryQueryHookResult = ReturnType<typeof useGetAgentChatHistoryQuery>;
+export type GetAgentChatHistoryLazyQueryHookResult = ReturnType<typeof useGetAgentChatHistoryLazyQuery>;
+export type GetAgentChatHistorySuspenseQueryHookResult = ReturnType<typeof useGetAgentChatHistorySuspenseQuery>;
+export type GetAgentChatHistoryQueryResult = Apollo.QueryResult<GetAgentChatHistoryQuery, GetAgentChatHistoryQueryVariables>;
+export const GetKnowledgeBasesDocument = gql`
+    query GetKnowledgeBases {
+  knowledgeBases {
+    edges {
+      node {
+        id
+        name
+        description
+        createdAt
+        updatedAt
+      }
+    }
+  }
+}
+    `;
+
+/**
+ * __useGetKnowledgeBasesQuery__
+ *
+ * To run a query within a React component, call `useGetKnowledgeBasesQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetKnowledgeBasesQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetKnowledgeBasesQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useGetKnowledgeBasesQuery(baseOptions?: Apollo.QueryHookOptions<GetKnowledgeBasesQuery, GetKnowledgeBasesQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetKnowledgeBasesQuery, GetKnowledgeBasesQueryVariables>(GetKnowledgeBasesDocument, options);
+      }
+export function useGetKnowledgeBasesLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetKnowledgeBasesQuery, GetKnowledgeBasesQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetKnowledgeBasesQuery, GetKnowledgeBasesQueryVariables>(GetKnowledgeBasesDocument, options);
+        }
+export function useGetKnowledgeBasesSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetKnowledgeBasesQuery, GetKnowledgeBasesQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetKnowledgeBasesQuery, GetKnowledgeBasesQueryVariables>(GetKnowledgeBasesDocument, options);
+        }
+export type GetKnowledgeBasesQueryHookResult = ReturnType<typeof useGetKnowledgeBasesQuery>;
+export type GetKnowledgeBasesLazyQueryHookResult = ReturnType<typeof useGetKnowledgeBasesLazyQuery>;
+export type GetKnowledgeBasesSuspenseQueryHookResult = ReturnType<typeof useGetKnowledgeBasesSuspenseQuery>;
+export type GetKnowledgeBasesQueryResult = Apollo.QueryResult<GetKnowledgeBasesQuery, GetKnowledgeBasesQueryVariables>;
+export const GetChatSessionDocument = gql`
+    query GetChatSession($sessionId: String!, $includeMessages: Boolean) {
+  getChatSession(sessionId: $sessionId, includeMessages: $includeMessages) {
+    id
+    title
+    status
+    messageCount
+    lastMessageAt
+    createdAt
+    messages {
+      id
+      role
+      content
+      createdAt
+    }
+  }
+}
+    `;
+
+/**
+ * __useGetChatSessionQuery__
+ *
+ * To run a query within a React component, call `useGetChatSessionQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetChatSessionQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetChatSessionQuery({
+ *   variables: {
+ *      sessionId: // value for 'sessionId'
+ *      includeMessages: // value for 'includeMessages'
+ *   },
+ * });
+ */
+export function useGetChatSessionQuery(baseOptions: Apollo.QueryHookOptions<GetChatSessionQuery, GetChatSessionQueryVariables> & ({ variables: GetChatSessionQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetChatSessionQuery, GetChatSessionQueryVariables>(GetChatSessionDocument, options);
+      }
+export function useGetChatSessionLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetChatSessionQuery, GetChatSessionQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetChatSessionQuery, GetChatSessionQueryVariables>(GetChatSessionDocument, options);
+        }
+export function useGetChatSessionSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetChatSessionQuery, GetChatSessionQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetChatSessionQuery, GetChatSessionQueryVariables>(GetChatSessionDocument, options);
+        }
+export type GetChatSessionQueryHookResult = ReturnType<typeof useGetChatSessionQuery>;
+export type GetChatSessionLazyQueryHookResult = ReturnType<typeof useGetChatSessionLazyQuery>;
+export type GetChatSessionSuspenseQueryHookResult = ReturnType<typeof useGetChatSessionSuspenseQuery>;
+export type GetChatSessionQueryResult = Apollo.QueryResult<GetChatSessionQuery, GetChatSessionQueryVariables>;
+export const GetAgentDocument = gql`
+    query GetAgent($agentId: String!) {
+  getAgent(agentId: $agentId) {
+    id
+    name
+    description
+    systemPrompt
+    aiModel {
+      id
+      name
+      displayName
+    }
+    creativity
+    maxTokens
+    enableRAG
+    enableInternet
+    enableFunctionCalling
+    metadata
+    isActive
+    isDefault
+    createdAt
+    updatedAt
+  }
+}
+    `;
+
+/**
+ * __useGetAgentQuery__
+ *
+ * To run a query within a React component, call `useGetAgentQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetAgentQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetAgentQuery({
+ *   variables: {
+ *      agentId: // value for 'agentId'
+ *   },
+ * });
+ */
+export function useGetAgentQuery(baseOptions: Apollo.QueryHookOptions<GetAgentQuery, GetAgentQueryVariables> & ({ variables: GetAgentQueryVariables; skip?: boolean; } | { skip: boolean; }) ) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetAgentQuery, GetAgentQueryVariables>(GetAgentDocument, options);
+      }
+export function useGetAgentLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetAgentQuery, GetAgentQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetAgentQuery, GetAgentQueryVariables>(GetAgentDocument, options);
+        }
+export function useGetAgentSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetAgentQuery, GetAgentQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetAgentQuery, GetAgentQueryVariables>(GetAgentDocument, options);
+        }
+export type GetAgentQueryHookResult = ReturnType<typeof useGetAgentQuery>;
+export type GetAgentLazyQueryHookResult = ReturnType<typeof useGetAgentLazyQuery>;
+export type GetAgentSuspenseQueryHookResult = ReturnType<typeof useGetAgentSuspenseQuery>;
+export type GetAgentQueryResult = Apollo.QueryResult<GetAgentQuery, GetAgentQueryVariables>;
+export const GetSmartInsightsDocument = gql`
+    query GetSmartInsights {
+  getAIInsights {
+    smartInsights {
+      channelInsight
+      teamInsight
+      additionalInsights
+    }
+  }
+}
+    `;
+
+/**
+ * __useGetSmartInsightsQuery__
+ *
+ * To run a query within a React component, call `useGetSmartInsightsQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetSmartInsightsQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetSmartInsightsQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useGetSmartInsightsQuery(baseOptions?: Apollo.QueryHookOptions<GetSmartInsightsQuery, GetSmartInsightsQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetSmartInsightsQuery, GetSmartInsightsQueryVariables>(GetSmartInsightsDocument, options);
+      }
+export function useGetSmartInsightsLazyQuery(baseOptions?: Apollo.LazyQueryHookOptions<GetSmartInsightsQuery, GetSmartInsightsQueryVariables>) {
+          const options = {...defaultOptions, ...baseOptions}
+          return Apollo.useLazyQuery<GetSmartInsightsQuery, GetSmartInsightsQueryVariables>(GetSmartInsightsDocument, options);
+        }
+export function useGetSmartInsightsSuspenseQuery(baseOptions?: Apollo.SkipToken | Apollo.SuspenseQueryHookOptions<GetSmartInsightsQuery, GetSmartInsightsQueryVariables>) {
+          const options = baseOptions === Apollo.skipToken ? baseOptions : {...defaultOptions, ...baseOptions}
+          return Apollo.useSuspenseQuery<GetSmartInsightsQuery, GetSmartInsightsQueryVariables>(GetSmartInsightsDocument, options);
+        }
+export type GetSmartInsightsQueryHookResult = ReturnType<typeof useGetSmartInsightsQuery>;
+export type GetSmartInsightsLazyQueryHookResult = ReturnType<typeof useGetSmartInsightsLazyQuery>;
+export type GetSmartInsightsSuspenseQueryHookResult = ReturnType<typeof useGetSmartInsightsSuspenseQuery>;
+export type GetSmartInsightsQueryResult = Apollo.QueryResult<GetSmartInsightsQuery, GetSmartInsightsQueryVariables>;
+export const GetWidgetAgentDocument = gql`
+    query GetWidgetAgent {
+  getWidgetAgent {
+    id
+    name
+    avatar
+    backgroundColor
+    description
+    widgetPosition
+    widgetSize
+    widgetTheme
+    widgetAutoOpen
+    widgetGreeting
+    openingMessageBlocknote
+    openingMessageMarkdown
+    openingQuestions
+    isWidgetEnabled
+  }
+}
+    `;
+
+/**
+ * __useGetWidgetAgentQuery__
+ *
+ * To run a query within a React component, call `useGetWidgetAgentQuery` and pass it any options that fit your needs.
+ * When your component renders, `useGetWidgetAgentQuery` returns an object from Apollo Client that contains loading, error, and data properties
+ * you can use to render your UI.
+ *
+ * @param baseOptions options that will be passed into the query, supported options are listed on: https://www.apollographql.com/docs/react/api/react-hooks/#options;
+ *
+ * @example
+ * const { data, loading, error } = useGetWidgetAgentQuery({
+ *   variables: {
+ *   },
+ * });
+ */
+export function useGetWidgetAgentQuery(baseOptions?: Apollo.QueryHookOptions<GetWidgetAgentQuery, GetWidgetAgentQueryVariables>) {
+        const options = {...defaultOptions, ...baseOptions}
+        return Apollo.useQuery<GetWidgetAgentQuery, GetWidgetAgentQueryVariables>(GetWidgetAgentDocument, options);
+      }
+export function useGetWidgetAgentLazyQu

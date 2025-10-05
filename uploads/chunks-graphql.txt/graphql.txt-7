@@ -1,0 +1,5636 @@
+eateWorkflowAutomatedTriggers?: Maybe<Array<WorkflowAutomatedTrigger>>;
+  createWorkflowRun?: Maybe<WorkflowRun>;
+  createWorkflowRuns?: Maybe<Array<WorkflowRun>>;
+  createWorkflowVersion?: Maybe<WorkflowVersion>;
+  createWorkflowVersionStep: WorkflowAction;
+  createWorkflowVersions?: Maybe<Array<WorkflowVersion>>;
+  createWorkflows?: Maybe<Array<Workflow>>;
+  createWorkspaceMember?: Maybe<WorkspaceMember>;
+  createWorkspaceMembers?: Maybe<Array<WorkspaceMember>>;
+  deactivateWorkflowVersion: Scalars['Boolean']['output'];
+  deleteAgent: Scalars['Boolean']['output'];
+  deleteAiAgent?: Maybe<AiAgent>;
+  deleteAiAgents?: Maybe<Array<AiAgent>>;
+  deleteAiAlert?: Maybe<AiAlert>;
+  deleteAiAlerts?: Maybe<Array<AiAlert>>;
+  deleteAiInsight?: Maybe<AiInsight>;
+  deleteAiInsights?: Maybe<Array<AiInsight>>;
+  deleteAiInsightsConfig?: Maybe<AiInsightsConfig>;
+  deleteAiInsightsConfigs?: Maybe<Array<AiInsightsConfig>>;
+  deleteAiModel?: Maybe<AiModel>;
+  deleteAiModelWithValidation: DeleteAiModelResponse;
+  deleteAiModels?: Maybe<Array<AiModel>>;
+  deleteAiProvider?: Maybe<AiProvider>;
+  deleteAiProviders?: Maybe<Array<AiProvider>>;
+  deleteAiSuggestion?: Maybe<AiSuggestion>;
+  deleteAiSuggestions?: Maybe<Array<AiSuggestion>>;
+  deleteApiKey?: Maybe<ApiKey>;
+  deleteApiKeys?: Maybe<Array<ApiKey>>;
+  deleteApprovedAccessDomain: Scalars['Boolean']['output'];
+  deleteAssignmentRule: Scalars['Boolean']['output'];
+  deleteAsyncTask?: Maybe<AsyncTask>;
+  deleteAsyncTasks?: Maybe<Array<AsyncTask>>;
+  deleteAttachment?: Maybe<Attachment>;
+  deleteAttachmentChunk?: Maybe<AttachmentChunk>;
+  deleteAttachmentChunks?: Maybe<Array<AttachmentChunk>>;
+  deleteAttachments?: Maybe<Array<Attachment>>;
+  deleteBlocklist?: Maybe<Blocklist>;
+  deleteBlocklists?: Maybe<Array<Blocklist>>;
+  deleteCalendarChannel?: Maybe<CalendarChannel>;
+  deleteCalendarChannelEventAssociation?: Maybe<CalendarChannelEventAssociation>;
+  deleteCalendarChannelEventAssociations?: Maybe<Array<CalendarChannelEventAssociation>>;
+  deleteCalendarChannels?: Maybe<Array<CalendarChannel>>;
+  deleteCalendarEvent?: Maybe<CalendarEvent>;
+  deleteCalendarEventParticipant?: Maybe<CalendarEventParticipant>;
+  deleteCalendarEventParticipants?: Maybe<Array<CalendarEventParticipant>>;
+  deleteCalendarEvents?: Maybe<Array<CalendarEvent>>;
+  deleteCategories?: Maybe<Array<Category>>;
+  deleteCategory?: Maybe<Category>;
+  deleteChunk?: Maybe<Chunk>;
+  deleteChunkQualityAnalytics?: Maybe<Array<ChunkQualityAnalytics>>;
+  deleteChunks?: Maybe<Array<Chunk>>;
+  deleteCompanies?: Maybe<Array<Company>>;
+  deleteCompany?: Maybe<Company>;
+  deleteConnectedAccount?: Maybe<ConnectedAccount>;
+  deleteConnectedAccounts?: Maybe<Array<ConnectedAccount>>;
+  deleteCurrentWorkspace: Workspace;
+  deleteCustomSystemPrompt: Scalars['Boolean']['output'];
+  deleteCustomerBehaviorConfig?: Maybe<CustomerBehaviorConfig>;
+  deleteCustomerBehaviorConfigs?: Maybe<Array<CustomerBehaviorConfig>>;
+  deleteCustomerHistories?: Maybe<Array<CustomerHistory>>;
+  deleteCustomerHistory?: Maybe<CustomerHistory>;
+  deleteCustomerTierConfig?: Maybe<CustomerTierConfig>;
+  deleteCustomerTierConfigs?: Maybe<Array<CustomerTierConfig>>;
+  deleteDatabaseConfigVariable: Scalars['Boolean']['output'];
+  deleteDepartment?: Maybe<Department>;
+  deleteDepartments?: Maybe<Array<Department>>;
+  deleteEmbedding?: Maybe<Embedding>;
+  deleteEmbeddings?: Maybe<Array<Embedding>>;
+  deleteEmployee?: Maybe<Employee>;
+  deleteEmployeeFromDepartment: Scalars['Boolean']['output'];
+  deleteEmployeeRecord: Scalars['Boolean']['output'];
+  deleteEmployees?: Maybe<Array<Employee>>;
+  deleteFavorite?: Maybe<Favorite>;
+  deleteFavoriteFolder?: Maybe<FavoriteFolder>;
+  deleteFavoriteFolders?: Maybe<Array<FavoriteFolder>>;
+  deleteFavorites?: Maybe<Array<Favorite>>;
+  deleteKnowledgeBase?: Maybe<KnowledgeBase>;
+  deleteKnowledgeBaseAttachment?: Maybe<KnowledgeBaseAttachment>;
+  deleteKnowledgeBaseAttachments?: Maybe<Array<KnowledgeBaseAttachment>>;
+  deleteKnowledgeBases?: Maybe<Array<KnowledgeBase>>;
+  deleteKpi?: Maybe<Kpi>;
+  deleteKpiEvaluation?: Maybe<KpiEvaluation>;
+  deleteKpiEvaluations?: Maybe<Array<KpiEvaluation>>;
+  deleteKpiHistories?: Maybe<Array<KpiHistory>>;
+  deleteKpiHistory?: Maybe<KpiHistory>;
+  deleteKpiNotification?: Maybe<KpiNotification>;
+  deleteKpiNotifications?: Maybe<Array<KpiNotification>>;
+  deleteKpiProgress?: Maybe<KpiProgress>;
+  deleteKpiProgressCustom: Scalars['Boolean']['output'];
+  deleteKpiProgresses?: Maybe<Array<KpiProgress>>;
+  deleteKpis?: Maybe<Array<Kpi>>;
+  deleteLabel?: Maybe<Label>;
+  deleteLabels?: Maybe<Array<Label>>;
+  deleteLead?: Maybe<Lead>;
+  deleteLeadAssignmentHistories?: Maybe<Array<LeadAssignmentHistory>>;
+  deleteLeadAssignmentHistory?: Maybe<LeadAssignmentHistory>;
+  deleteLeadAssignmentRule?: Maybe<LeadAssignmentRule>;
+  deleteLeadAssignmentRules?: Maybe<Array<LeadAssignmentRule>>;
+  deleteLeads?: Maybe<Array<Lead>>;
+  deleteMessage?: Maybe<Message>;
+  deleteMessageChannel?: Maybe<MessageChannel>;
+  deleteMessageChannelMessageAssociation?: Maybe<MessageChannelMessageAssociation>;
+  deleteMessageChannelMessageAssociations?: Maybe<Array<MessageChannelMessageAssociation>>;
+  deleteMessageChannels?: Maybe<Array<MessageChannel>>;
+  deleteMessageFolder?: Maybe<MessageFolder>;
+  deleteMessageFolders?: Maybe<Array<MessageFolder>>;
+  deleteMessageParticipant?: Maybe<MessageParticipant>;
+  deleteMessageParticipants?: Maybe<Array<MessageParticipant>>;
+  deleteMessageThread?: Maybe<MessageThread>;
+  deleteMessageThreads?: Maybe<Array<MessageThread>>;
+  deleteMessages?: Maybe<Array<Message>>;
+  deleteNote?: Maybe<Note>;
+  deleteNoteTarget?: Maybe<NoteTarget>;
+  deleteNoteTargets?: Maybe<Array<NoteTarget>>;
+  deleteNotes?: Maybe<Array<Note>>;
+  deleteNotificationCustom: Scalars['Boolean']['output'];
+  deleteOneAgent: Agent;
+  deleteOneField: Field;
+  deleteOneObject: Object;
+  deleteOneRole: Scalars['String']['output'];
+  deleteOneServerlessFunction: ServerlessFunction;
+  deleteOpportunities?: Maybe<Array<Opportunity>>;
+  deleteOpportunity?: Maybe<Opportunity>;
+  deleteOrder?: Maybe<Order>;
+  deleteOrderHistories?: Maybe<Array<OrderHistory>>;
+  deleteOrderHistory?: Maybe<OrderHistory>;
+  deleteOrders?: Maybe<Array<Order>>;
+  deletePackage?: Maybe<Package>;
+  deletePackages?: Maybe<Array<Package>>;
+  deletePeople?: Maybe<Array<Person>>;
+  deletePerson?: Maybe<Person>;
+  deletePet?: Maybe<Pet>;
+  deletePets?: Maybe<Array<Pet>>;
+  deleteProcess?: Maybe<Process>;
+  deleteProcesses?: Maybe<Array<Process>>;
+  deleteProduct?: Maybe<Product>;
+  deleteProductCategories?: Maybe<Array<ProductCategory>>;
+  deleteProductCategory?: Maybe<ProductCategory>;
+  deleteProductLead?: Maybe<ProductLead>;
+  deleteProductLeads?: Maybe<Array<ProductLead>>;
+  deleteProductOrder?: Maybe<ProductOrder>;
+  deleteProductOrders?: Maybe<Array<ProductOrder>>;
+  deleteProductPackage?: Maybe<ProductPackage>;
+  deleteProductPackages?: Maybe<Array<ProductPackage>>;
+  deleteProducts?: Maybe<Array<Product>>;
+  deleteProvince?: Maybe<Province>;
+  deleteProvinces?: Maybe<Array<Province>>;
+  deleteRagMessage?: Maybe<RagMessage>;
+  deleteRagMessages?: Maybe<Array<RagMessage>>;
+  deleteRagSession?: Maybe<RagSession>;
+  deleteRagSessions?: Maybe<Array<RagSession>>;
+  deleteRocket?: Maybe<Rocket>;
+  deleteRockets?: Maybe<Array<Rocket>>;
+  deleteSSOIdentityProvider: DeleteSsoOutput;
+  deleteSurveyResult?: Maybe<SurveyResult>;
+  deleteSurveyResults?: Maybe<Array<SurveyResult>>;
+  deleteSystemPrompt?: Maybe<SystemPrompt>;
+  deleteSystemPrompts?: Maybe<Array<SystemPrompt>>;
+  deleteTag?: Maybe<Tag>;
+  deleteTagLead?: Maybe<TagLead>;
+  deleteTagLeads?: Maybe<Array<TagLead>>;
+  deleteTags?: Maybe<Array<Tag>>;
+  deleteTask?: Maybe<Task>;
+  deleteTaskLabel?: Maybe<TaskLabel>;
+  deleteTaskLabels?: Maybe<Array<TaskLabel>>;
+  deleteTaskTarget?: Maybe<TaskTarget>;
+  deleteTaskTargets?: Maybe<Array<TaskTarget>>;
+  deleteTasks?: Maybe<Array<Task>>;
+  deleteTeam?: Maybe<Team>;
+  deleteTeams?: Maybe<Array<Team>>;
+  deleteTimelineActivities?: Maybe<Array<TimelineActivity>>;
+  deleteTimelineActivity?: Maybe<TimelineActivity>;
+  deleteUnstructuredChunks?: Maybe<Array<UnstructuredChunks>>;
+  deleteUser: User;
+  deleteVariant?: Maybe<Variant>;
+  deleteVariants?: Maybe<Array<Variant>>;
+  deleteView?: Maybe<View>;
+  deleteViewField?: Maybe<ViewField>;
+  deleteViewFields?: Maybe<Array<ViewField>>;
+  deleteViewFilter?: Maybe<ViewFilter>;
+  deleteViewFilterGroup?: Maybe<ViewFilterGroup>;
+  deleteViewFilterGroups?: Maybe<Array<ViewFilterGroup>>;
+  deleteViewFilters?: Maybe<Array<ViewFilter>>;
+  deleteViewGroup?: Maybe<ViewGroup>;
+  deleteViewGroups?: Maybe<Array<ViewGroup>>;
+  deleteViewSort?: Maybe<ViewSort>;
+  deleteViewSorts?: Maybe<Array<ViewSort>>;
+  deleteViews?: Maybe<Array<View>>;
+  deleteWorkflow?: Maybe<Workflow>;
+  deleteWorkflowAutomatedTrigger?: Maybe<WorkflowAutomatedTrigger>;
+  deleteWorkflowAutomatedTriggers?: Maybe<Array<WorkflowAutomatedTrigger>>;
+  deleteWorkflowRun?: Maybe<WorkflowRun>;
+  deleteWorkflowRuns?: Maybe<Array<WorkflowRun>>;
+  deleteWorkflowVersion?: Maybe<WorkflowVersion>;
+  deleteWorkflowVersionStep: WorkflowAction;
+  deleteWorkflowVersions?: Maybe<Array<WorkflowVersion>>;
+  deleteWorkflows?: Maybe<Array<Workflow>>;
+  deleteWorkspaceInvitation: Scalars['String']['output'];
+  deleteWorkspaceMember?: Maybe<WorkspaceMember>;
+  deleteWorkspaceMembers?: Maybe<Array<WorkspaceMember>>;
+  destroyAiAgent?: Maybe<AiAgent>;
+  destroyAiAgents?: Maybe<Array<AiAgent>>;
+  destroyAiAlert?: Maybe<AiAlert>;
+  destroyAiAlerts?: Maybe<Array<AiAlert>>;
+  destroyAiInsight?: Maybe<AiInsight>;
+  destroyAiInsights?: Maybe<Array<AiInsight>>;
+  destroyAiInsightsConfig?: Maybe<AiInsightsConfig>;
+  destroyAiInsightsConfigs?: Maybe<Array<AiInsightsConfig>>;
+  destroyAiModel?: Maybe<AiModel>;
+  destroyAiModels?: Maybe<Array<AiModel>>;
+  destroyAiProvider?: Maybe<AiProvider>;
+  destroyAiProviders?: Maybe<Array<AiProvider>>;
+  destroyAiSuggestion?: Maybe<AiSuggestion>;
+  destroyAiSuggestions?: Maybe<Array<AiSuggestion>>;
+  destroyApiKey?: Maybe<ApiKey>;
+  destroyApiKeys?: Maybe<Array<ApiKey>>;
+  destroyAsyncTask?: Maybe<AsyncTask>;
+  destroyAsyncTasks?: Maybe<Array<AsyncTask>>;
+  destroyAttachment?: Maybe<Attachment>;
+  destroyAttachmentChunk?: Maybe<AttachmentChunk>;
+  destroyAttachmentChunks?: Maybe<Array<AttachmentChunk>>;
+  destroyAttachments?: Maybe<Array<Attachment>>;
+  destroyBlocklist?: Maybe<Blocklist>;
+  destroyBlocklists?: Maybe<Array<Blocklist>>;
+  destroyCalendarChannel?: Maybe<CalendarChannel>;
+  destroyCalendarChannelEventAssociation?: Maybe<CalendarChannelEventAssociation>;
+  destroyCalendarChannelEventAssociations?: Maybe<Array<CalendarChannelEventAssociation>>;
+  destroyCalendarChannels?: Maybe<Array<CalendarChannel>>;
+  destroyCalendarEvent?: Maybe<CalendarEvent>;
+  destroyCalendarEventParticipant?: Maybe<CalendarEventParticipant>;
+  destroyCalendarEventParticipants?: Maybe<Array<CalendarEventParticipant>>;
+  destroyCalendarEvents?: Maybe<Array<CalendarEvent>>;
+  destroyCategories?: Maybe<Array<Category>>;
+  destroyCategory?: Maybe<Category>;
+  destroyChunk?: Maybe<Chunk>;
+  destroyChunkQualityAnalytics?: Maybe<Array<ChunkQualityAnalytics>>;
+  destroyChunks?: Maybe<Array<Chunk>>;
+  destroyCompanies?: Maybe<Array<Company>>;
+  destroyCompany?: Maybe<Company>;
+  destroyConnectedAccount?: Maybe<ConnectedAccount>;
+  destroyConnectedAccounts?: Maybe<Array<ConnectedAccount>>;
+  destroyCustomerBehaviorConfig?: Maybe<CustomerBehaviorConfig>;
+  destroyCustomerBehaviorConfigs?: Maybe<Array<CustomerBehaviorConfig>>;
+  destroyCustomerHistories?: Maybe<Array<CustomerHistory>>;
+  destroyCustomerHistory?: Maybe<CustomerHistory>;
+  destroyCustomerTierConfig?: Maybe<CustomerTierConfig>;
+  destroyCustomerTierConfigs?: Maybe<Array<CustomerTierConfig>>;
+  destroyDepartment?: Maybe<Department>;
+  destroyDepartments?: Maybe<Array<Department>>;
+  destroyEmbedding?: Maybe<Embedding>;
+  destroyEmbeddings?: Maybe<Array<Embedding>>;
+  destroyEmployee?: Maybe<Employee>;
+  destroyEmployees?: Maybe<Array<Employee>>;
+  destroyFavorite?: Maybe<Favorite>;
+  destroyFavoriteFolder?: Maybe<FavoriteFolder>;
+  destroyFavoriteFolders?: Maybe<Array<FavoriteFolder>>;
+  destroyFavorites?: Maybe<Array<Favorite>>;
+  destroyKnowledgeBase?: Maybe<KnowledgeBase>;
+  destroyKnowledgeBaseAttachment?: Maybe<KnowledgeBaseAttachment>;
+  destroyKnowledgeBaseAttachments?: Maybe<Array<KnowledgeBaseAttachment>>;
+  destroyKnowledgeBases?: Maybe<Array<KnowledgeBase>>;
+  destroyKpi?: Maybe<Kpi>;
+  destroyKpiEvaluation?: Maybe<KpiEvaluation>;
+  destroyKpiEvaluations?: Maybe<Array<KpiEvaluation>>;
+  destroyKpiHistories?: Maybe<Array<KpiHistory>>;
+  destroyKpiHistory?: Maybe<KpiHistory>;
+  destroyKpiNotification?: Maybe<KpiNotification>;
+  destroyKpiNotifications?: Maybe<Array<KpiNotification>>;
+  destroyKpiProgress?: Maybe<KpiProgress>;
+  destroyKpiProgresses?: Maybe<Array<KpiProgress>>;
+  destroyKpis?: Maybe<Array<Kpi>>;
+  destroyLabel?: Maybe<Label>;
+  destroyLabels?: Maybe<Array<Label>>;
+  destroyLead?: Maybe<Lead>;
+  destroyLeadAssignmentHistories?: Maybe<Array<LeadAssignmentHistory>>;
+  destroyLeadAssignmentHistory?: Maybe<LeadAssignmentHistory>;
+  destroyLeadAssignmentRule?: Maybe<LeadAssignmentRule>;
+  destroyLeadAssignmentRules?: Maybe<Array<LeadAssignmentRule>>;
+  destroyLeads?: Maybe<Array<Lead>>;
+  destroyMessage?: Maybe<Message>;
+  destroyMessageChannel?: Maybe<MessageChannel>;
+  destroyMessageChannelMessageAssociation?: Maybe<MessageChannelMessageAssociation>;
+  destroyMessageChannelMessageAssociations?: Maybe<Array<MessageChannelMessageAssociation>>;
+  destroyMessageChannels?: Maybe<Array<MessageChannel>>;
+  destroyMessageFolder?: Maybe<MessageFolder>;
+  destroyMessageFolders?: Maybe<Array<MessageFolder>>;
+  destroyMessageParticipant?: Maybe<MessageParticipant>;
+  destroyMessageParticipants?: Maybe<Array<MessageParticipant>>;
+  destroyMessageThread?: Maybe<MessageThread>;
+  destroyMessageThreads?: Maybe<Array<MessageThread>>;
+  destroyMessages?: Maybe<Array<Message>>;
+  destroyNote?: Maybe<Note>;
+  destroyNoteTarget?: Maybe<NoteTarget>;
+  destroyNoteTargets?: Maybe<Array<NoteTarget>>;
+  destroyNotes?: Maybe<Array<Note>>;
+  destroyOpportunities?: Maybe<Array<Opportunity>>;
+  destroyOpportunity?: Maybe<Opportunity>;
+  destroyOrder?: Maybe<Order>;
+  destroyOrderHistories?: Maybe<Array<OrderHistory>>;
+  destroyOrderHistory?: Maybe<OrderHistory>;
+  destroyOrders?: Maybe<Array<Order>>;
+  destroyPackage?: Maybe<Package>;
+  destroyPackages?: Maybe<Array<Package>>;
+  destroyPeople?: Maybe<Array<Person>>;
+  destroyPerson?: Maybe<Person>;
+  destroyPet?: Maybe<Pet>;
+  destroyPets?: Maybe<Array<Pet>>;
+  destroyProcess?: Maybe<Process>;
+  destroyProcesses?: Maybe<Array<Process>>;
+  destroyProduct?: Maybe<Product>;
+  destroyProductCategories?: Maybe<Array<ProductCategory>>;
+  destroyProductCategory?: Maybe<ProductCategory>;
+  destroyProductLead?: Maybe<ProductLead>;
+  destroyProductLeads?: Maybe<Array<ProductLead>>;
+  destroyProductOrder?: Maybe<ProductOrder>;
+  destroyProductOrders?: Maybe<Array<ProductOrder>>;
+  destroyProductPackage?: Maybe<ProductPackage>;
+  destroyProductPackages?: Maybe<Array<ProductPackage>>;
+  destroyProducts?: Maybe<Array<Product>>;
+  destroyProvince?: Maybe<Province>;
+  destroyProvinces?: Maybe<Array<Province>>;
+  destroyRagMessage?: Maybe<RagMessage>;
+  destroyRagMessages?: Maybe<Array<RagMessage>>;
+  destroyRagSession?: Maybe<RagSession>;
+  destroyRagSessions?: Maybe<Array<RagSession>>;
+  destroyRocket?: Maybe<Rocket>;
+  destroyRockets?: Maybe<Array<Rocket>>;
+  destroySurveyResult?: Maybe<SurveyResult>;
+  destroySurveyResults?: Maybe<Array<SurveyResult>>;
+  destroySystemPrompt?: Maybe<SystemPrompt>;
+  destroySystemPrompts?: Maybe<Array<SystemPrompt>>;
+  destroyTag?: Maybe<Tag>;
+  destroyTagLead?: Maybe<TagLead>;
+  destroyTagLeads?: Maybe<Array<TagLead>>;
+  destroyTags?: Maybe<Array<Tag>>;
+  destroyTask?: Maybe<Task>;
+  destroyTaskLabel?: Maybe<TaskLabel>;
+  destroyTaskLabels?: Maybe<Array<TaskLabel>>;
+  destroyTaskTarget?: Maybe<TaskTarget>;
+  destroyTaskTargets?: Maybe<Array<TaskTarget>>;
+  destroyTasks?: Maybe<Array<Task>>;
+  destroyTeam?: Maybe<Team>;
+  destroyTeams?: Maybe<Array<Team>>;
+  destroyTimelineActivities?: Maybe<Array<TimelineActivity>>;
+  destroyTimelineActivity?: Maybe<TimelineActivity>;
+  destroyUnstructuredChunks?: Maybe<Array<UnstructuredChunks>>;
+  destroyVariant?: Maybe<Variant>;
+  destroyVariants?: Maybe<Array<Variant>>;
+  destroyView?: Maybe<View>;
+  destroyViewField?: Maybe<ViewField>;
+  destroyViewFields?: Maybe<Array<ViewField>>;
+  destroyViewFilter?: Maybe<ViewFilter>;
+  destroyViewFilterGroup?: Maybe<ViewFilterGroup>;
+  destroyViewFilterGroups?: Maybe<Array<ViewFilterGroup>>;
+  destroyViewFilters?: Maybe<Array<ViewFilter>>;
+  destroyViewGroup?: Maybe<ViewGroup>;
+  destroyViewGroups?: Maybe<Array<ViewGroup>>;
+  destroyViewSort?: Maybe<ViewSort>;
+  destroyViewSorts?: Maybe<Array<ViewSort>>;
+  destroyViews?: Maybe<Array<View>>;
+  destroyWorkflow?: Maybe<Workflow>;
+  destroyWorkflowAutomatedTrigger?: Maybe<WorkflowAutomatedTrigger>;
+  destroyWorkflowAutomatedTriggers?: Maybe<Array<WorkflowAutomatedTrigger>>;
+  destroyWorkflowRun?: Maybe<WorkflowRun>;
+  destroyWorkflowRuns?: Maybe<Array<WorkflowRun>>;
+  destroyWorkflowVersion?: Maybe<WorkflowVersion>;
+  destroyWorkflowVersions?: Maybe<Array<WorkflowVersion>>;
+  destroyWorkflows?: Maybe<Array<Workflow>>;
+  destroyWorkspaceMember?: Maybe<WorkspaceMember>;
+  destroyWorkspaceMembers?: Maybe<Array<WorkspaceMember>>;
+  disablePostgresProxy: PostgresCredentials;
+  disableWidget: Scalars['Boolean']['output'];
+  dismissInsightCard: Scalars['Boolean']['output'];
+  editSSOIdentityProvider: EditSsoOutput;
+  emailPasswordResetLink: EmailPasswordResetLink;
+  enablePostgresProxy: PostgresCredentials;
+  endHumanHandoff: Scalars['Boolean']['output'];
+  endSubscriptionTrialPeriod: BillingEndTrialPeriodOutput;
+  executeBatchAssignment: BatchAssignmentResult;
+  executeCustomerInsightAction: CustomerInsightActionResult;
+  executeInsightAction: AiInsightActionResult;
+  executeOneServerlessFunction: ServerlessFunctionExecutionResult;
+  exportProgressReport: Scalars['String']['output'];
+  fixModelsProviderRelations: FetchModelsResponse;
+  generateApiKeyToken: ApiKeyToken;
+  generateTransientToken: TransientToken;
+  getAuthTokensFromLoginToken: AuthTokens;
+  getAuthorizationUrlForSSO: GetAuthorizationUrlForSsoOutput;
+  getLoginTokenFromCredentials: LoginToken;
+  getLoginTokenFromEmailVerificationToken: GetLoginTokenFromEmailVerificationTokenOutput;
+  grantEmployeeAccess: EmployeeAuthResult;
+  handleZaloCallback: ZaloTokenResponseDto;
+  impersonate: ImpersonateOutput;
+  linkEmployeeToWorkspaceMember: EmployeeAuthInfoOutput;
+  persistInsightsToDatabase: Scalars['Boolean']['output'];
+  processScheduledNotifications: Scalars['Boolean']['output'];
+  publishServerlessFunction: ServerlessFunction;
+  ragTestContextBuilding: Scalars['String']['output'];
+  ragTestQueryRewriting: Scalars['String']['output'];
+  refreshInsights: Scalars['Boolean']['output'];
+  refreshZaloToken: ZaloTokenResponseDto;
+  removeEmployeeFromTeam: Scalars['Boolean']['output'];
+  renewToken: AuthTokens;
+  resendEmailVerificationToken: ResendEmailVerificationTokenOutput;
+  resendWorkspaceInvitation: SendInvitationsOutput;
+  resetRuleRotation: Scalars['Boolean']['output'];
+  resetWorkspacePromptConfig: Scalars['String']['output'];
+  restartCronJobs: Scalars['Boolean']['output'];
+  restoreAiAgent?: Maybe<AiAgent>;
+  restoreAiAgents?: Maybe<Array<AiAgent>>;
+  restoreAiAlert?: Maybe<AiAlert>;
+  restoreAiAlerts?: Maybe<Array<AiAlert>>;
+  restoreAiInsight?: Maybe<AiInsight>;
+  restoreAiInsights?: Maybe<Array<AiInsight>>;
+  restoreAiInsightsConfig?: Maybe<AiInsightsConfig>;
+  restoreAiInsightsConfigs?: Maybe<Array<AiInsightsConfig>>;
+  restoreAiModel?: Maybe<AiModel>;
+  restoreAiModels?: Maybe<Array<AiModel>>;
+  restoreAiProvider?: Maybe<AiProvider>;
+  restoreAiProviders?: Maybe<Array<AiProvider>>;
+  restoreAiSuggestion?: Maybe<AiSuggestion>;
+  restoreAiSuggestions?: Maybe<Array<AiSuggestion>>;
+  restoreApiKey?: Maybe<ApiKey>;
+  restoreApiKeys?: Maybe<Array<ApiKey>>;
+  restoreAsyncTask?: Maybe<AsyncTask>;
+  restoreAsyncTasks?: Maybe<Array<AsyncTask>>;
+  restoreAttachment?: Maybe<Attachment>;
+  restoreAttachmentChunk?: Maybe<AttachmentChunk>;
+  restoreAttachmentChunks?: Maybe<Array<AttachmentChunk>>;
+  restoreAttachments?: Maybe<Array<Attachment>>;
+  restoreBlocklist?: Maybe<Blocklist>;
+  restoreBlocklists?: Maybe<Array<Blocklist>>;
+  restoreCalendarChannel?: Maybe<CalendarChannel>;
+  restoreCalendarChannelEventAssociation?: Maybe<CalendarChannelEventAssociation>;
+  restoreCalendarChannelEventAssociations?: Maybe<Array<CalendarChannelEventAssociation>>;
+  restoreCalendarChannels?: Maybe<Array<CalendarChannel>>;
+  restoreCalendarEvent?: Maybe<CalendarEvent>;
+  restoreCalendarEventParticipant?: Maybe<CalendarEventParticipant>;
+  restoreCalendarEventParticipants?: Maybe<Array<CalendarEventParticipant>>;
+  restoreCalendarEvents?: Maybe<Array<CalendarEvent>>;
+  restoreCategories?: Maybe<Array<Category>>;
+  restoreCategory?: Maybe<Category>;
+  restoreChunk?: Maybe<Chunk>;
+  restoreChunkQualityAnalytics?: Maybe<Array<ChunkQualityAnalytics>>;
+  restoreChunks?: Maybe<Array<Chunk>>;
+  restoreCompanies?: Maybe<Array<Company>>;
+  restoreCompany?: Maybe<Company>;
+  restoreConnectedAccount?: Maybe<ConnectedAccount>;
+  restoreConnectedAccounts?: Maybe<Array<ConnectedAccount>>;
+  restoreCustomerBehaviorConfig?: Maybe<CustomerBehaviorConfig>;
+  restoreCustomerBehaviorConfigs?: Maybe<Array<CustomerBehaviorConfig>>;
+  restoreCustomerHistories?: Maybe<Array<CustomerHistory>>;
+  restoreCustomerHistory?: Maybe<CustomerHistory>;
+  restoreCustomerTierConfig?: Maybe<CustomerTierConfig>;
+  restoreCustomerTierConfigs?: Maybe<Array<CustomerTierConfig>>;
+  restoreDepartment?: Maybe<Department>;
+  restoreDepartments?: Maybe<Array<Department>>;
+  restoreEmbedding?: Maybe<Embedding>;
+  restoreEmbeddings?: Maybe<Array<Embedding>>;
+  restoreEmployee?: Maybe<Employee>;
+  restoreEmployees?: Maybe<Array<Employee>>;
+  restoreFavorite?: Maybe<Favorite>;
+  restoreFavoriteFolder?: Maybe<FavoriteFolder>;
+  restoreFavoriteFolders?: Maybe<Array<FavoriteFolder>>;
+  restoreFavorites?: Maybe<Array<Favorite>>;
+  restoreKnowledgeBase?: Maybe<KnowledgeBase>;
+  restoreKnowledgeBaseAttachment?: Maybe<KnowledgeBaseAttachment>;
+  restoreKnowledgeBaseAttachments?: Maybe<Array<KnowledgeBaseAttachment>>;
+  restoreKnowledgeBases?: Maybe<Array<KnowledgeBase>>;
+  restoreKpi?: Maybe<Kpi>;
+  restoreKpiEvaluation?: Maybe<KpiEvaluation>;
+  restoreKpiEvaluations?: Maybe<Array<KpiEvaluation>>;
+  restoreKpiHistories?: Maybe<Array<KpiHistory>>;
+  restoreKpiHistory?: Maybe<KpiHistory>;
+  restoreKpiNotification?: Maybe<KpiNotification>;
+  restoreKpiNotifications?: Maybe<Array<KpiNotification>>;
+  restoreKpiProgress?: Maybe<KpiProgress>;
+  restoreKpiProgresses?: Maybe<Array<KpiProgress>>;
+  restoreKpis?: Maybe<Array<Kpi>>;
+  restoreLabel?: Maybe<Label>;
+  restoreLabels?: Maybe<Array<Label>>;
+  restoreLead?: Maybe<Lead>;
+  restoreLeadAssignmentHistories?: Maybe<Array<LeadAssignmentHistory>>;
+  restoreLeadAssignmentHistory?: Maybe<LeadAssignmentHistory>;
+  restoreLeadAssignmentRule?: Maybe<LeadAssignmentRule>;
+  restoreLeadAssignmentRules?: Maybe<Array<LeadAssignmentRule>>;
+  restoreLeads?: Maybe<Array<Lead>>;
+  restoreMessage?: Maybe<Message>;
+  restoreMessageChannel?: Maybe<MessageChannel>;
+  restoreMessageChannelMessageAssociation?: Maybe<MessageChannelMessageAssociation>;
+  restoreMessageChannelMessageAssociations?: Maybe<Array<MessageChannelMessageAssociation>>;
+  restoreMessageChannels?: Maybe<Array<MessageChannel>>;
+  restoreMessageFolder?: Maybe<MessageFolder>;
+  restoreMessageFolders?: Maybe<Array<MessageFolder>>;
+  restoreMessageParticipant?: Maybe<MessageParticipant>;
+  restoreMessageParticipants?: Maybe<Array<MessageParticipant>>;
+  restoreMessageThread?: Maybe<MessageThread>;
+  restoreMessageThreads?: Maybe<Array<MessageThread>>;
+  restoreMessages?: Maybe<Array<Message>>;
+  restoreNote?: Maybe<Note>;
+  restoreNoteTarget?: Maybe<NoteTarget>;
+  restoreNoteTargets?: Maybe<Array<NoteTarget>>;
+  restoreNotes?: Maybe<Array<Note>>;
+  restoreOpportunities?: Maybe<Array<Opportunity>>;
+  restoreOpportunity?: Maybe<Opportunity>;
+  restoreOrder?: Maybe<Order>;
+  restoreOrderHistories?: Maybe<Array<OrderHistory>>;
+  restoreOrderHistory?: Maybe<OrderHistory>;
+  restoreOrders?: Maybe<Array<Order>>;
+  restorePackage?: Maybe<Package>;
+  restorePackages?: Maybe<Array<Package>>;
+  restorePeople?: Maybe<Array<Person>>;
+  restorePerson?: Maybe<Person>;
+  restorePet?: Maybe<Pet>;
+  restorePets?: Maybe<Array<Pet>>;
+  restoreProcess?: Maybe<Process>;
+  restoreProcesses?: Maybe<Array<Process>>;
+  restoreProduct?: Maybe<Product>;
+  restoreProductCategories?: Maybe<Array<ProductCategory>>;
+  restoreProductCategory?: Maybe<ProductCategory>;
+  restoreProductLead?: Maybe<ProductLead>;
+  restoreProductLeads?: Maybe<Array<ProductLead>>;
+  restoreProductOrder?: Maybe<ProductOrder>;
+  restoreProductOrders?: Maybe<Array<ProductOrder>>;
+  restoreProductPackage?: Maybe<ProductPackage>;
+  restoreProductPackages?: Maybe<Array<ProductPackage>>;
+  restoreProducts?: Maybe<Array<Product>>;
+  restoreProvince?: Maybe<Province>;
+  restoreProvinces?: Maybe<Array<Province>>;
+  restoreRagMessage?: Maybe<RagMessage>;
+  restoreRagMessages?: Maybe<Array<RagMessage>>;
+  restoreRagSession?: Maybe<RagSession>;
+  restoreRagSessions?: Maybe<Array<RagSession>>;
+  restoreRocket?: Maybe<Rocket>;
+  restoreRockets?: Maybe<Array<Rocket>>;
+  restoreSurveyResult?: Maybe<SurveyResult>;
+  restoreSurveyResults?: Maybe<Array<SurveyResult>>;
+  restoreSystemPrompt?: Maybe<SystemPrompt>;
+  restoreSystemPrompts?: Maybe<Array<SystemPrompt>>;
+  restoreTag?: Maybe<Tag>;
+  restoreTagLead?: Maybe<TagLead>;
+  restoreTagLeads?: Maybe<Array<TagLead>>;
+  restoreTags?: Maybe<Array<Tag>>;
+  restoreTask?: Maybe<Task>;
+  restoreTaskLabel?: Maybe<TaskLabel>;
+  restoreTaskLabels?: Maybe<Array<TaskLabel>>;
+  restoreTaskTarget?: Maybe<TaskTarget>;
+  restoreTaskTargets?: Maybe<Array<TaskTarget>>;
+  restoreTasks?: Maybe<Array<Task>>;
+  restoreTeam?: Maybe<Team>;
+  restoreTeams?: Maybe<Array<Team>>;
+  restoreTimelineActivities?: Maybe<Array<TimelineActivity>>;
+  restoreTimelineActivity?: Maybe<TimelineActivity>;
+  restoreUnstructuredChunks?: Maybe<Array<UnstructuredChunks>>;
+  restoreVariant?: Maybe<Variant>;
+  restoreVariants?: Maybe<Array<Variant>>;
+  restoreView?: Maybe<View>;
+  restoreViewField?: Maybe<ViewField>;
+  restoreViewFields?: Maybe<Array<ViewField>>;
+  restoreViewFilter?: Maybe<ViewFilter>;
+  restoreViewFilterGroup?: Maybe<ViewFilterGroup>;
+  restoreViewFilterGroups?: Maybe<Array<ViewFilterGroup>>;
+  restoreViewFilters?: Maybe<Array<ViewFilter>>;
+  restoreViewGroup?: Maybe<ViewGroup>;
+  restoreViewGroups?: Maybe<Array<ViewGroup>>;
+  restoreViewSort?: Maybe<ViewSort>;
+  restoreViewSorts?: Maybe<Array<ViewSort>>;
+  restoreViews?: Maybe<Array<View>>;
+  restoreWorkflow?: Maybe<Workflow>;
+  restoreWorkflowAutomatedTrigger?: Maybe<WorkflowAutomatedTrigger>;
+  restoreWorkflowAutomatedTriggers?: Maybe<Array<WorkflowAutomatedTrigger>>;
+  restoreWorkflowRun?: Maybe<WorkflowRun>;
+  restoreWorkflowRuns?: Maybe<Array<WorkflowRun>>;
+  restoreWorkflowVersion?: Maybe<WorkflowVersion>;
+  restoreWorkflowVersions?: Maybe<Array<WorkflowVersion>>;
+  restoreWorkflows?: Maybe<Array<Workflow>>;
+  restoreWorkspaceMember?: Maybe<WorkspaceMember>;
+  restoreWorkspaceMembers?: Maybe<Array<WorkspaceMember>>;
+  retryFileProcessing: Scalars['Boolean']['output'];
+  runWorkflowVersion: WorkflowRun;
+  saveModelsToDatabase: FetchModelsResponse;
+  saveSystemPrompt: Scalars['String']['output'];
+  scheduleKpiReminder: Scalars['Boolean']['output'];
+  selectActiveSystemPrompt: Scalars['String']['output'];
+  sendInvitations: SendInvitationsOutput;
+  sendKpiAlerts: Array<KpiNotificationDetailDto>;
+  sendKpiReminderCustom: Scalars['Boolean']['output'];
+  sendZaloMessage: Scalars['Boolean']['output'];
+  setActiveCustomSystemPrompt: Scalars['String']['output'];
+  setActivePromptForType: Scalars['String']['output'];
+  setDefaultSystemPrompt: Scalars['String']['output'];
+  setPreferredSystemPrompt: Scalars['String']['output'];
+  setPromptTypePriority: Scalars['String']['output'];
+  setWidgetAgent: WidgetAgentSettings;
+  signIn: AvailableWorkspacesAndAccessTokensOutput;
+  signUp: AvailableWorkspacesAndAccessTokensOutput;
+  signUpInNewWorkspace: SignUpOutput;
+  signUpInWorkspace: SignUpOutput;
+  skipBookOnboardingStep: OnboardingStepSuccess;
+  skipSyncEmailOnboardingStep: OnboardingStepSuccess;
+  stopCronJob: Scalars['Boolean']['output'];
+  submitChecklistItem: Scalars['Boolean']['output'];
+  submitFormStep: Scalars['Boolean']['output'];
+  switchToEnterprisePlan: BillingUpdateOutput;
+  switchToYearlyInterval: BillingUpdateOutput;
+  testAssignEmployeesToDepartments: Scalars['String']['output'];
+  testAssignmentRule: RuleTestResult;
+  testChunkingConfiguration: Scalars['String']['output'];
+  testDepartmentPermission: Scalars['String']['output'];
+  testEmailIntegration: Scalars['Boolean']['output'];
+  testProviderConnection: ProviderModelsResponse;
+  testSystemPrompt: Scalars['String']['output'];
+  testZaloIntegration: Scalars['Boolean']['output'];
+  toggleCronJob: Scalars['Boolean']['output'];
+  toggleModelStatus: ToggleModelResponse;
+  togglePromptType: Scalars['String']['output'];
+  toggleRuleStatus: Scalars['Boolean']['output'];
+  trackAnalytics: Analytics;
+  transferLead: TransferLeadResDto;
+  triggerAiInsightsGeneration: Scalars['String']['output'];
+  triggerAutomaticProgress: Scalars['Boolean']['output'];
+  triggerCronJob: CronJobTriggerResultType;
+  triggerInsightsGeneration: Scalars['Boolean']['output'];
+  updateAgent: AgentType;
+  updateAiAgent?: Maybe<AiAgent>;
+  updateAiAgents?: Maybe<Array<AiAgent>>;
+  updateAiAlert?: Maybe<AiAlert>;
+  updateAiAlerts?: Maybe<Array<AiAlert>>;
+  updateAiInsight?: Maybe<AiInsight>;
+  updateAiInsights?: Maybe<Array<AiInsight>>;
+  updateAiInsightsConfig?: Maybe<AiInsightsConfig>;
+  updateAiInsightsConfigs?: Maybe<Array<AiInsightsConfig>>;
+  updateAiModel?: Maybe<AiModel>;
+  updateAiModelWithValidation: CreateAiModelResponse;
+  updateAiModels?: Maybe<Array<AiModel>>;
+  updateAiProvider?: Maybe<AiProvider>;
+  updateAiProviders?: Maybe<Array<AiProvider>>;
+  updateAiSuggestion?: Maybe<AiSuggestion>;
+  updateAiSuggestions?: Maybe<Array<AiSuggestion>>;
+  updateAllTasksProgress: Scalars['String']['output'];
+  updateApiKey?: Maybe<ApiKey>;
+  updateApiKeys?: Maybe<Array<ApiKey>>;
+  updateAssignmentRule: LeadAssignmentRuleDto;
+  updateAsyncTask?: Maybe<AsyncTask>;
+  updateAsyncTasks?: Maybe<Array<AsyncTask>>;
+  updateAttachment?: Maybe<Attachment>;
+  updateAttachmentChunk?: Maybe<AttachmentChunk>;
+  updateAttachmentChunks?: Maybe<Array<AttachmentChunk>>;
+  updateAttachments?: Maybe<Array<Attachment>>;
+  updateBlocklist?: Maybe<Blocklist>;
+  updateBlocklists?: Maybe<Array<Blocklist>>;
+  updateCalendarChannel?: Maybe<CalendarChannel>;
+  updateCalendarChannelEventAssociation?: Maybe<CalendarChannelEventAssociation>;
+  updateCalendarChannelEventAssociations?: Maybe<Array<CalendarChannelEventAssociation>>;
+  updateCalendarChannels?: Maybe<Array<CalendarChannel>>;
+  updateCalendarEvent?: Maybe<CalendarEvent>;
+  updateCalendarEventParticipant?: Maybe<CalendarEventParticipant>;
+  updateCalendarEventParticipants?: Maybe<Array<CalendarEventParticipant>>;
+  updateCalendarEvents?: Maybe<Array<CalendarEvent>>;
+  updateCategories?: Maybe<Array<Category>>;
+  updateCategory?: Maybe<Category>;
+  updateChunk?: Maybe<Chunk>;
+  updateChunkQualityAnalytics?: Maybe<Array<ChunkQualityAnalytics>>;
+  updateChunks?: Maybe<Array<Chunk>>;
+  updateCompanies?: Maybe<Array<Company>>;
+  updateCompany?: Maybe<Company>;
+  updateConnectedAccount?: Maybe<ConnectedAccount>;
+  updateConnectedAccounts?: Maybe<Array<ConnectedAccount>>;
+  updateCronJobConfig: CronJobConfigType;
+  updateCustomSystemPrompt: SystemPromptResponse;
+  updateCustomerBehaviorConfig?: Maybe<CustomerBehaviorConfig>;
+  updateCustomerBehaviorConfigs?: Maybe<Array<CustomerBehaviorConfig>>;
+  updateCustomerHistories?: Maybe<Array<CustomerHistory>>;
+  updateCustomerHistory?: Maybe<CustomerHistory>;
+  updateCustomerTierConfig?: Maybe<CustomerTierConfig>;
+  updateCustomerTierConfigs?: Maybe<Array<CustomerTierConfig>>;
+  updateDatabaseConfigVariable: Scalars['Boolean']['output'];
+  updateDepartment?: Maybe<Department>;
+  updateDepartments?: Maybe<Array<Department>>;
+  updateEmbedding?: Maybe<Embedding>;
+  updateEmbeddings?: Maybe<Array<Embedding>>;
+  updateEmployee?: Maybe<Employee>;
+  updateEmployeeAuth: EmployeeAuthResult;
+  updateEmployeeRecord: EmployeeOutput;
+  updateEmployees?: Maybe<Array<Employee>>;
+  updateFavorite?: Maybe<Favorite>;
+  updateFavoriteFolder?: Maybe<FavoriteFolder>;
+  updateFavoriteFolders?: Maybe<Array<FavoriteFolder>>;
+  updateFavorites?: Maybe<Array<Favorite>>;
+  updateHumanActivity: Scalars['Boolean']['output'];
+  updateKnowledgeBase?: Maybe<KnowledgeBase>;
+  updateKnowledgeBaseAttachment?: Maybe<KnowledgeBaseAttachment>;
+  updateKnowledgeBaseAttachments?: Maybe<Array<KnowledgeBaseAttachment>>;
+  updateKnowledgeBases?: Maybe<Array<KnowledgeBase>>;
+  updateKpi?: Maybe<Kpi>;
+  updateKpiEvaluation?: Maybe<KpiEvaluation>;
+  updateKpiEvaluations?: Maybe<Array<KpiEvaluation>>;
+  updateKpiHistories?: Maybe<Array<KpiHistory>>;
+  updateKpiHistory?: Maybe<KpiHistory>;
+  updateKpiNotification?: Maybe<KpiNotification>;
+  updateKpiNotifications?: Maybe<Array<KpiNotification>>;
+  updateKpiProgress?: Maybe<KpiProgress>;
+  updateKpiProgressCustom: KpiProgressDetailDto;
+  updateKpiProgresses?: Maybe<Array<KpiProgress>>;
+  updateKpis?: Maybe<Array<Kpi>>;
+  updateLabPublicFeatureFlag: FeatureFlagDto;
+  updateLabel?: Maybe<Label>;
+  updateLabels?: Maybe<Array<Label>>;
+  updateLead?: Maybe<Lead>;
+  updateLeadAssignmentHistories?: Maybe<Array<LeadAssignmentHistory>>;
+  updateLeadAssignmentHistory?: Maybe<LeadAssignmentHistory>;
+  updateLeadAssignmentRule?: Maybe<LeadAssignmentRule>;
+  updateLeadAssignmentRules?: Maybe<Array<LeadAssignmentRule>>;
+  updateLeads?: Maybe<Array<Lead>>;
+  updateMessage?: Maybe<Message>;
+  updateMessageChannel?: Maybe<MessageChannel>;
+  updateMessageChannelMessageAssociation?: Maybe<MessageChannelMessageAssociation>;
+  updateMessageChannelMessageAssociations?: Maybe<Array<MessageChannelMessageAssociation>>;
+  updateMessageChannels?: Maybe<Array<MessageChannel>>;
+  updateMessageFolder?: Maybe<MessageFolder>;
+  updateMessageFolders?: Maybe<Array<MessageFolder>>;
+  updateMessageParticipant?: Maybe<MessageParticipant>;
+  updateMessageParticipants?: Maybe<Array<MessageParticipant>>;
+  updateMessageThread?: Maybe<MessageThread>;
+  updateMessageThreads?: Maybe<Array<MessageThread>>;
+  updateMessages?: Maybe<Array<Message>>;
+  updateNote?: Maybe<Note>;
+  updateNoteTarget?: Maybe<NoteTarget>;
+  updateNoteTargets?: Maybe<Array<NoteTarget>>;
+  updateNotes?: Maybe<Array<Note>>;
+  updateNotificationCustom: KpiNotificationDetailDto;
+  updateNotificationPreferences: NotificationPreferences;
+  updateOneAgent: Agent;
+  updateOneField: Field;
+  /** Updates a lead and returns a success message. */
+  updateOneLead: Scalars['String']['output'];
+  updateOneObject: Object;
+  updateOnePackage: Scalars['String']['output'];
+  updateOneRole: Role;
+  updateOneServerlessFunction: ServerlessFunction;
+  updateOneTag: Scalars['String']['output'];
+  updateOpportunities?: Maybe<Array<Opportunity>>;
+  updateOpportunity?: Maybe<Opportunity>;
+  updateOrder?: Maybe<Order>;
+  updateOrderHistories?: Maybe<Array<OrderHistory>>;
+  updateOrderHistory?: Maybe<OrderHistory>;
+  updateOrders?: Maybe<Array<Order>>;
+  updatePackage?: Maybe<Package>;
+  updatePackages?: Maybe<Array<Package>>;
+  updatePasswordViaResetToken: InvalidatePassword;
+  updatePeople?: Maybe<Array<Person>>;
+  updatePerson?: Maybe<Person>;
+  updatePet?: Maybe<Pet>;
+  updatePets?: Maybe<Array<Pet>>;
+  updateProcess?: Maybe<Process>;
+  updateProcesses?: Maybe<Array<Process>>;
+  updateProduct?: Maybe<Product>;
+  updateProductCategories?: Maybe<Array<ProductCategory>>;
+  updateProductCategory?: Maybe<ProductCategory>;
+  updateProductLead?: Maybe<ProductLead>;
+  updateProductLeads?: Maybe<Array<ProductLead>>;
+  updateProductOrder?: Maybe<ProductOrder>;
+  updateProductOrders?: Maybe<Array<ProductOrder>>;
+  updateProductPackage?: Maybe<ProductPackage>;
+  updateProductPackages?: Maybe<Array<ProductPackage>>;
+  updateProducts?: Maybe<Array<Product>>;
+  updateProvince?: Maybe<Province>;
+  updateProvinces?: Maybe<Array<Province>>;
+  updateRagMessage?: Maybe<RagMessage>;
+  updateRagMessages?: Maybe<Array<RagMessage>>;
+  updateRagSession?: Maybe<RagSession>;
+  updateRagSessions?: Maybe<Array<RagSession>>;
+  updateRocket?: Maybe<Rocket>;
+  updateRockets?: Maybe<Array<Rocket>>;
+  updateSurveyResult?: Maybe<SurveyResult>;
+  updateSurveyResults?: Maybe<Array<SurveyResult>>;
+  updateSystemPrompt?: Maybe<SystemPrompt>;
+  updateSystemPrompts?: Maybe<Array<SystemPrompt>>;
+  updateTag?: Maybe<Tag>;
+  updateTagLead?: Maybe<TagLead>;
+  updateTagLeads?: Maybe<Array<TagLead>>;
+  updateTags?: Maybe<Array<Tag>>;
+  updateTask?: Maybe<Task>;
+  updateTaskLabel?: Maybe<TaskLabel>;
+  updateTaskLabels?: Maybe<Array<TaskLabel>>;
+  updateTaskTarget?: Maybe<TaskTarget>;
+  updateTaskTargets?: Maybe<Array<TaskTarget>>;
+  updateTasks?: Maybe<Array<Task>>;
+  updateTeam?: Maybe<Team>;
+  updateTeams?: Maybe<Array<Team>>;
+  updateTimelineActivities?: Maybe<Array<TimelineActivity>>;
+  updateTimelineActivity?: Maybe<TimelineActivity>;
+  updateUnstructuredChunks?: Maybe<Array<UnstructuredChunks>>;
+  updateVariant?: Maybe<Variant>;
+  updateVariants?: Maybe<Array<Variant>>;
+  updateView?: Maybe<View>;
+  updateViewField?: Maybe<ViewField>;
+  updateViewFields?: Maybe<Array<ViewField>>;
+  updateViewFilter?: Maybe<ViewFilter>;
+  updateViewFilterGroup?: Maybe<ViewFilterGroup>;
+  updateViewFilterGroups?: Maybe<Array<ViewFilterGroup>>;
+  updateViewFilters?: Maybe<Array<ViewFilter>>;
+  updateViewGroup?: Maybe<ViewGroup>;
+  updateViewGroups?: Maybe<Array<ViewGroup>>;
+  updateViewSort?: Maybe<ViewSort>;
+  updateViewSorts?: Maybe<Array<ViewSort>>;
+  updateViews?: Maybe<Array<View>>;
+  updateWidgetSettings: WidgetAgentSettings;
+  updateWorkflow?: Maybe<Workflow>;
+  updateWorkflowAutomatedTrigger?: Maybe<WorkflowAutomatedTrigger>;
+  updateWorkflowAutomatedTriggers?: Maybe<Array<WorkflowAutomatedTrigger>>;
+  updateWorkflowRun?: Maybe<WorkflowRun>;
+  updateWorkflowRunStep: WorkflowAction;
+  updateWorkflowRuns?: Maybe<Array<WorkflowRun>>;
+  updateWorkflowVersion?: Maybe<WorkflowVersion>;
+  updateWorkflowVersionStep: WorkflowAction;
+  updateWorkflowVersions?: Maybe<Array<WorkflowVersion>>;
+  updateWorkflows?: Maybe<Array<Workflow>>;
+  updateWorkspace: Workspace;
+  updateWorkspaceFeatureFlag: Scalars['Boolean']['output'];
+  updateWorkspaceMember?: Maybe<WorkspaceMember>;
+  updateWorkspaceMemberRole: WorkspaceMember;
+  updateWorkspaceMembers?: Maybe<Array<WorkspaceMember>>;
+  updateWorkspacePromptSettings: Scalars['String']['output'];
+  updateZaloWebhook: Scalars['Boolean']['output'];
+  uploadFile: SignedFileDto;
+  uploadFileFormDataToKnowledgeBase: FileProcessingResult;
+  uploadFileToKnowledgeBase: FileProcessingResult;
+  uploadImage: SignedFileDto;
+  uploadMultipleFilesToKnowledgeBase: MultipleFilesProcessingResult;
+  uploadProfilePicture: SignedFileDto;
+  uploadSingleFileWithDuplicateCheck: FileProcessingResult;
+  uploadWorkspaceLogo: SignedFileDto;
+  upsertObjectPermissions: Array<ObjectPermission>;
+  upsertSettingPermissions: Array<SettingPermission>;
+  userLookupAdminPanel: UserLookup;
+  validateApprovedAccessDomain: ApprovedAccessDomain;
+  validateKpiProgress: ProgressValidationResult;
+};
+
+
+export type Mutation_CreateKpiArgs = {
+  input: CreateKpiInput;
+};
+
+
+export type Mutation_CreateOneDepartmentArgs = {
+  input: CreateDepartmentInput;
+};
+
+
+export type Mutation_CreateOneLeadArgs = {
+  createOneLeadArgs: CreateOneLeadReq;
+};
+
+
+export type Mutation_CreateOneOrderArgs = {
+  data: CreateOneOrderDto;
+};
+
+
+export type Mutation_CreateOneProductArgs = {
+  createOneProductArgs: CreateProductReq;
+};
+
+
+export type Mutation_CreateOneTeamArgs = {
+  input: CreateTeamInput;
+};
+
+
+export type Mutation_CreateTaskArgs = {
+  input: CreateTaskInput;
+};
+
+
+export type Mutation_DeleteOneDepartmentArgs = {
+  id: Scalars['String']['input'];
+};
+
+
+export type Mutation_UpdateKpiArgs = {
+  id: Scalars['String']['input'];
+  input: UpdateKpiInput;
+};
+
+
+export type Mutation_UpdateOneDepartmentArgs = {
+  id: Scalars['String']['input'];
+  input: UpdateDepartmentInput;
+};
+
+
+export type Mutation_UpdateOneProductArgs = {
+  product: UpdateProductReq;
+};
+
+
+export type Mutation_UpdateOneTeamArgs = {
+  id: Scalars['String']['input'];
+  input: UpdateTeamInput;
+};
+
+
+export type MutationActivateHumanAgentArgs = {
+  humanAgentId: Scalars['String']['input'];
+  sessionId: Scalars['String']['input'];
+};
+
+
+export type MutationActivateSystemPromptArgs = {
+  promptId: Scalars['String']['input'];
+};
+
+
+export type MutationActivateWorkflowVersionArgs = {
+  workflowVersionId: Scalars['String']['input'];
+};
+
+
+export type MutationActivateWorkspaceArgs = {
+  data: ActivateWorkspaceInput;
+};
+
+
+export type MutationAddEmployeeToDepartmentArgs = {
+  input: ModifyDepartmentMembershipInput;
+};
+
+
+export type MutationAddEmployeeToTeamArgs = {
+  input: JoinTeamInput;
+};
+
+
+export type MutationAllocateLeadArgs = {
+  input: AllocateLeadDto;
+};
+
+
+export type MutationApproveChecklistItemArgs = {
+  input: ApproveChecklistItemInput;
+};
+
+
+export type MutationAuthorizeAppArgs = {
+  clientId: Scalars['String']['input'];
+  codeChallenge?: InputMaybe<Scalars['String']['input']>;
+  redirectUrl: Scalars['String']['input'];
+};
+
+
+export type MutationAutoFetchAndSaveModelsArgs = {
+  providerId: Scalars['String']['input'];
+};
+
+
+export type MutationBulkCreateNotificationsArgs = {
+  input: BulkNotificationInput;
+};
+
+
+export type MutationBulkCreateProgressArgs = {
+  input: BulkProgressInput;
+};
+
+
+export type MutationBulkDeleteNotificationsArgs = {
+  notificationIds: Array<Scalars['String']['input']>;
+};
+
+
+export type MutationBulkDeleteProgressArgs = {
+  progressIds: Array<Scalars['String']['input']>;
+};
+
+
+export type MutationBulkResendNotificationsArgs = {
+  notificationIds: Array<Scalars['String']['input']>;
+};
+
+
+export type MutationBulkUpdatePromptTypeConfigsArgs = {
+  configs: Array<UpdatePromptTypeConfigInput>;
+};
+
+
+export type MutationBulkValidateProgressArgs = {
+  isValid: Scalars['Boolean']['input'];
+  progressIds: Array<Scalars['String']['input']>;
+  validationNotes?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationCancelFileProcessingArgs = {
+  taskId: Scalars['String']['input'];
+};
+
+
+export type MutationCancelScheduledNotificationArgs = {
+  notificationId: Scalars['String']['input'];
+  reason?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationChatWithAgentArgs = {
+  request: ChatRequestInput;
+};
+
+
+export type MutationCheckoutSessionArgs = {
+  plan?: BillingPlanKey;
+  recurringInterval: SubscriptionInterval;
+  requirePaymentMethod?: Scalars['Boolean']['input'];
+  successUrlPath?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationCloneCustomSystemPromptArgs = {
+  modifications?: InputMaybe<UpdateSystemPromptInput>;
+  newName: Scalars['String']['input'];
+  sourceId: Scalars['String']['input'];
+};
+
+
+export type MutationCompareChunkingStrategiesArgs = {
+  attachmentId: Scalars['String']['input'];
+  strategies?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+
+export type MutationComputeStepOutputSchemaArgs = {
+  input: ComputeStepOutputSchemaInput;
+};
+
+
+export type MutationCreateAgentArgs = {
+  config: AgentConfigInput;
+};
+
+
+export type MutationCreateAiAgentArgs = {
+  data?: InputMaybe<AiAgentCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateAiAgentsArgs = {
+  data?: InputMaybe<Array<AiAgentCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateAiAlertArgs = {
+  data?: InputMaybe<AiAlertCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateAiAlertsArgs = {
+  data?: InputMaybe<Array<AiAlertCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateAiInsightArgs = {
+  data?: InputMaybe<AiInsightCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateAiInsightsArgs = {
+  data?: InputMaybe<Array<AiInsightCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateAiInsightsConfigArgs = {
+  data?: InputMaybe<AiInsightsConfigCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateAiInsightsConfigsArgs = {
+  data?: InputMaybe<Array<AiInsightsConfigCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateAiModelArgs = {
+  data?: InputMaybe<AiModelCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateAiModelWithValidationArgs = {
+  data: CreateAiModelInput;
+};
+
+
+export type MutationCreateAiModelsArgs = {
+  data?: InputMaybe<Array<AiModelCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateAiProviderArgs = {
+  data?: InputMaybe<AiProviderCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateAiProvidersArgs = {
+  data?: InputMaybe<Array<AiProviderCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateAiSuggestionArgs = {
+  data?: InputMaybe<AiSuggestionCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateAiSuggestionsArgs = {
+  data?: InputMaybe<Array<AiSuggestionCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateApiKeyArgs = {
+  data?: InputMaybe<ApiKeyCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateApiKeysArgs = {
+  data?: InputMaybe<Array<ApiKeyCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateApprovedAccessDomainArgs = {
+  input: CreateApprovedAccessDomainInput;
+};
+
+
+export type MutationCreateAssignmentRuleArgs = {
+  input: CreateAssignmentRuleInput;
+};
+
+
+export type MutationCreateAsyncTaskArgs = {
+  data?: InputMaybe<AsyncTaskCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateAsyncTasksArgs = {
+  data?: InputMaybe<Array<AsyncTaskCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateAttachmentArgs = {
+  data?: InputMaybe<AttachmentCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateAttachmentChunkArgs = {
+  data?: InputMaybe<AttachmentChunkCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateAttachmentChunksArgs = {
+  data?: InputMaybe<Array<AttachmentChunkCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateAttachmentsArgs = {
+  data?: InputMaybe<Array<AttachmentCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateBlocklistArgs = {
+  data?: InputMaybe<BlocklistCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateBlocklistsArgs = {
+  data?: InputMaybe<Array<BlocklistCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateCalendarChannelArgs = {
+  data?: InputMaybe<CalendarChannelCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateCalendarChannelEventAssociationArgs = {
+  data?: InputMaybe<CalendarChannelEventAssociationCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateCalendarChannelEventAssociationsArgs = {
+  data?: InputMaybe<Array<CalendarChannelEventAssociationCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateCalendarChannelsArgs = {
+  data?: InputMaybe<Array<CalendarChannelCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateCalendarEventArgs = {
+  data?: InputMaybe<CalendarEventCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateCalendarEventParticipantArgs = {
+  data?: InputMaybe<CalendarEventParticipantCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateCalendarEventParticipantsArgs = {
+  data?: InputMaybe<Array<CalendarEventParticipantCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateCalendarEventsArgs = {
+  data?: InputMaybe<Array<CalendarEventCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateCategoriesArgs = {
+  data?: InputMaybe<Array<CategoryCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateCategoryArgs = {
+  data?: InputMaybe<CategoryCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateChunkArgs = {
+  data?: InputMaybe<ChunkCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateChunkQualityAnalyticsArgs = {
+  data?: InputMaybe<ChunkQualityAnalyticsCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateChunksArgs = {
+  data?: InputMaybe<Array<ChunkCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateCompaniesArgs = {
+  data?: InputMaybe<Array<CompanyCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateCompanyArgs = {
+  data?: InputMaybe<CompanyCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateConnectedAccountArgs = {
+  data?: InputMaybe<ConnectedAccountCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateConnectedAccountsArgs = {
+  data?: InputMaybe<Array<ConnectedAccountCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateCustomSystemPromptArgs = {
+  input: CreateSystemPromptInput;
+};
+
+
+export type MutationCreateCustomerBehaviorConfigArgs = {
+  data?: InputMaybe<CustomerBehaviorConfigCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateCustomerBehaviorConfigsArgs = {
+  data?: InputMaybe<Array<CustomerBehaviorConfigCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateCustomerHistoriesArgs = {
+  data?: InputMaybe<Array<CustomerHistoryCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateCustomerHistoryArgs = {
+  data?: InputMaybe<CustomerHistoryCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateCustomerTierConfigArgs = {
+  data?: InputMaybe<CustomerTierConfigCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateCustomerTierConfigsArgs = {
+  data?: InputMaybe<Array<CustomerTierConfigCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateDatabaseConfigVariableArgs = {
+  key: Scalars['String']['input'];
+  value: Scalars['JSON']['input'];
+};
+
+
+export type MutationCreateDepartmentArgs = {
+  data?: InputMaybe<DepartmentCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateDepartmentsArgs = {
+  data?: InputMaybe<Array<DepartmentCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateDraftFromWorkflowVersionArgs = {
+  input: CreateDraftFromWorkflowVersionInput;
+};
+
+
+export type MutationCreateEmbeddingArgs = {
+  data?: InputMaybe<EmbeddingCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateEmbeddingsArgs = {
+  data?: InputMaybe<Array<EmbeddingCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateEmployeeArgs = {
+  data?: InputMaybe<EmployeeCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateEmployeeRecordArgs = {
+  input: CreateEmployeeInput;
+};
+
+
+export type MutationCreateEmployeeWithAccountArgs = {
+  input: CreateEmployeeWithAccountInput;
+};
+
+
+export type MutationCreateEmployeeWithAuthArgs = {
+  input: CreateEmployeeWithAuthInput;
+};
+
+
+export type MutationCreateEmployeesArgs = {
+  data?: InputMaybe<Array<EmployeeCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateFavoriteArgs = {
+  data?: InputMaybe<FavoriteCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateFavoriteFolderArgs = {
+  data?: InputMaybe<FavoriteFolderCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateFavoriteFoldersArgs = {
+  data?: InputMaybe<Array<FavoriteFolderCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateFavoritesArgs = {
+  data?: InputMaybe<Array<FavoriteCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateKnowledgeBaseArgs = {
+  data?: InputMaybe<KnowledgeBaseCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateKnowledgeBaseAttachmentArgs = {
+  data?: InputMaybe<KnowledgeBaseAttachmentCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateKnowledgeBaseAttachmentsArgs = {
+  data?: InputMaybe<Array<KnowledgeBaseAttachmentCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateKnowledgeBasesArgs = {
+  data?: InputMaybe<Array<KnowledgeBaseCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateKpiArgs = {
+  data?: InputMaybe<KpiCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateKpiEvaluationArgs = {
+  data?: InputMaybe<KpiEvaluationCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateKpiEvaluationsArgs = {
+  data?: InputMaybe<Array<KpiEvaluationCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateKpiHistoriesArgs = {
+  data?: InputMaybe<Array<KpiHistoryCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateKpiHistoryArgs = {
+  data?: InputMaybe<KpiHistoryCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateKpiNotificationArgs = {
+  data?: InputMaybe<KpiNotificationCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateKpiNotificationsArgs = {
+  data?: InputMaybe<Array<KpiNotificationCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateKpiProgressArgs = {
+  data?: InputMaybe<KpiProgressCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateKpiProgressCustomArgs = {
+  input: CreateProgressInput;
+};
+
+
+export type MutationCreateKpiProgressesArgs = {
+  data?: InputMaybe<Array<KpiProgressCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateKpisArgs = {
+  data?: InputMaybe<Array<KpiCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateLabelArgs = {
+  data?: InputMaybe<LabelCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateLabelsArgs = {
+  data?: InputMaybe<Array<LabelCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateLeadArgs = {
+  data?: InputMaybe<LeadCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateLeadAssignmentHistoriesArgs = {
+  data?: InputMaybe<Array<LeadAssignmentHistoryCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateLeadAssignmentHistoryArgs = {
+  data?: InputMaybe<LeadAssignmentHistoryCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateLeadAssignmentRuleArgs = {
+  data?: InputMaybe<LeadAssignmentRuleCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateLeadAssignmentRulesArgs = {
+  data?: InputMaybe<Array<LeadAssignmentRuleCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateLeadsArgs = {
+  data?: InputMaybe<Array<LeadCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateMessageArgs = {
+  data?: InputMaybe<MessageCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateMessageChannelArgs = {
+  data?: InputMaybe<MessageChannelCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateMessageChannelMessageAssociationArgs = {
+  data?: InputMaybe<MessageChannelMessageAssociationCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateMessageChannelMessageAssociationsArgs = {
+  data?: InputMaybe<Array<MessageChannelMessageAssociationCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateMessageChannelsArgs = {
+  data?: InputMaybe<Array<MessageChannelCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateMessageFolderArgs = {
+  data?: InputMaybe<MessageFolderCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateMessageFoldersArgs = {
+  data?: InputMaybe<Array<MessageFolderCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateMessageParticipantArgs = {
+  data?: InputMaybe<MessageParticipantCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateMessageParticipantsArgs = {
+  data?: InputMaybe<Array<MessageParticipantCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateMessageThreadArgs = {
+  data?: InputMaybe<MessageThreadCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateMessageThreadsArgs = {
+  data?: InputMaybe<Array<MessageThreadCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateMessagesArgs = {
+  data?: InputMaybe<Array<MessageCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateNoteArgs = {
+  data?: InputMaybe<NoteCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateNoteTargetArgs = {
+  data?: InputMaybe<NoteTargetCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateNoteTargetsArgs = {
+  data?: InputMaybe<Array<NoteTargetCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateNotesArgs = {
+  data?: InputMaybe<Array<NoteCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateNotificationCustomArgs = {
+  input: CreateNotificationInput;
+};
+
+
+export type MutationCreateOidcIdentityProviderArgs = {
+  input: SetupOidcSsoInput;
+};
+
+
+export type MutationCreateObjectEventArgs = {
+  event: Scalars['String']['input'];
+  objectMetadataId: Scalars['String']['input'];
+  properties?: InputMaybe<Scalars['JSON']['input']>;
+  recordId: Scalars['String']['input'];
+};
+
+
+export type MutationCreateOneAgentArgs = {
+  input: CreateAgentInput;
+};
+
+
+export type MutationCreateOneFieldArgs = {
+  input: CreateOneFieldMetadataInput;
+};
+
+
+export type MutationCreateOnePackageArgs = {
+  input: CreateOnePackageDto;
+};
+
+
+export type MutationCreateOneRoleArgs = {
+  createRoleInput: CreateRoleInput;
+};
+
+
+export type MutationCreateOneServerlessFunctionArgs = {
+  input: CreateServerlessFunctionInput;
+};
+
+
+export type MutationCreateOneTagArgs = {
+  input: CreateOneTagDto;
+};
+
+
+export type MutationCreateOpportunitiesArgs = {
+  data?: InputMaybe<Array<OpportunityCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateOpportunityArgs = {
+  data?: InputMaybe<OpportunityCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateOrderArgs = {
+  data?: InputMaybe<OrderCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateOrderHistoriesArgs = {
+  data?: InputMaybe<Array<OrderHistoryCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateOrderHistoryArgs = {
+  data?: InputMaybe<OrderHistoryCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateOrdersArgs = {
+  data?: InputMaybe<Array<OrderCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreatePackageArgs = {
+  data?: InputMaybe<PackageCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreatePackagesArgs = {
+  data?: InputMaybe<Array<PackageCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreatePeopleArgs = {
+  data?: InputMaybe<Array<PersonCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreatePersonArgs = {
+  data?: InputMaybe<PersonCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreatePetArgs = {
+  data?: InputMaybe<PetCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreatePetsArgs = {
+  data?: InputMaybe<Array<PetCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateProcessArgs = {
+  data?: InputMaybe<ProcessCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateProcessesArgs = {
+  data?: InputMaybe<Array<ProcessCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateProductArgs = {
+  data?: InputMaybe<ProductCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateProductCategoriesArgs = {
+  data?: InputMaybe<Array<ProductCategoryCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateProductCategoryArgs = {
+  data?: InputMaybe<ProductCategoryCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateProductLeadArgs = {
+  data?: InputMaybe<ProductLeadCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateProductLeadsArgs = {
+  data?: InputMaybe<Array<ProductLeadCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateProductOrderArgs = {
+  data?: InputMaybe<ProductOrderCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateProductOrdersArgs = {
+  data?: InputMaybe<Array<ProductOrderCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateProductPackageArgs = {
+  data?: InputMaybe<ProductPackageCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateProductPackagesArgs = {
+  data?: InputMaybe<Array<ProductPackageCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateProductsArgs = {
+  data?: InputMaybe<Array<ProductCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateProvinceArgs = {
+  data?: InputMaybe<ProvinceCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateProvincesArgs = {
+  data?: InputMaybe<Array<ProvinceCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateRagMessageArgs = {
+  data?: InputMaybe<RagMessageCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateRagMessagesArgs = {
+  data?: InputMaybe<Array<RagMessageCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateRagSessionArgs = {
+  data?: InputMaybe<RagSessionCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateRagSessionsArgs = {
+  data?: InputMaybe<Array<RagSessionCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateRocketArgs = {
+  data?: InputMaybe<RocketCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateRocketsArgs = {
+  data?: InputMaybe<Array<RocketCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateSamlIdentityProviderArgs = {
+  input: SetupSamlSsoInput;
+};
+
+
+export type MutationCreateSimpleSystemPromptArgs = {
+  language?: Scalars['String']['input'];
+  name: Scalars['String']['input'];
+  promptText: Scalars['String']['input'];
+  promptType?: Scalars['String']['input'];
+};
+
+
+export type MutationCreateSurveyResultArgs = {
+  data?: InputMaybe<SurveyResultCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateSurveyResultsArgs = {
+  data?: InputMaybe<Array<SurveyResultCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateSystemPromptArgs = {
+  data?: InputMaybe<SystemPromptCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateSystemPromptsArgs = {
+  data?: InputMaybe<Array<SystemPromptCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateTagArgs = {
+  data?: InputMaybe<TagCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateTagLeadArgs = {
+  data?: InputMaybe<TagLeadCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateTagLeadsArgs = {
+  data?: InputMaybe<Array<TagLeadCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateTagsArgs = {
+  data?: InputMaybe<Array<TagCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateTaskArgs = {
+  data?: InputMaybe<TaskCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateTaskLabelArgs = {
+  data?: InputMaybe<TaskLabelCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateTaskLabelsArgs = {
+  data?: InputMaybe<Array<TaskLabelCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateTaskTargetArgs = {
+  data?: InputMaybe<TaskTargetCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateTaskTargetsArgs = {
+  data?: InputMaybe<Array<TaskTargetCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateTasksArgs = {
+  data?: InputMaybe<Array<TaskCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateTeamArgs = {
+  data?: InputMaybe<TeamCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateTeamsArgs = {
+  data?: InputMaybe<Array<TeamCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateTimelineActivitiesArgs = {
+  data?: InputMaybe<Array<TimelineActivityCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateTimelineActivityArgs = {
+  data?: InputMaybe<TimelineActivityCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateUnstructuredChunksArgs = {
+  data?: InputMaybe<UnstructuredChunksCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateVariantArgs = {
+  data?: InputMaybe<VariantCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateVariantsArgs = {
+  data?: InputMaybe<Array<VariantCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateViewArgs = {
+  data?: InputMaybe<ViewCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateViewFieldArgs = {
+  data?: InputMaybe<ViewFieldCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateViewFieldsArgs = {
+  data?: InputMaybe<Array<ViewFieldCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateViewFilterArgs = {
+  data?: InputMaybe<ViewFilterCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateViewFilterGroupArgs = {
+  data?: InputMaybe<ViewFilterGroupCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateViewFilterGroupsArgs = {
+  data?: InputMaybe<Array<ViewFilterGroupCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateViewFiltersArgs = {
+  data?: InputMaybe<Array<ViewFilterCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateViewGroupArgs = {
+  data?: InputMaybe<ViewGroupCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateViewGroupsArgs = {
+  data?: InputMaybe<Array<ViewGroupCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateViewSortArgs = {
+  data?: InputMaybe<ViewSortCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateViewSortsArgs = {
+  data?: InputMaybe<Array<ViewSortCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateViewsArgs = {
+  data?: InputMaybe<Array<ViewCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateWorkflowArgs = {
+  data?: InputMaybe<WorkflowCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateWorkflowAutomatedTriggerArgs = {
+  data?: InputMaybe<WorkflowAutomatedTriggerCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateWorkflowAutomatedTriggersArgs = {
+  data?: InputMaybe<Array<WorkflowAutomatedTriggerCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateWorkflowRunArgs = {
+  data?: InputMaybe<WorkflowRunCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateWorkflowRunsArgs = {
+  data?: InputMaybe<Array<WorkflowRunCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateWorkflowVersionArgs = {
+  data?: InputMaybe<WorkflowVersionCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateWorkflowVersionStepArgs = {
+  input: CreateWorkflowVersionStepInput;
+};
+
+
+export type MutationCreateWorkflowVersionsArgs = {
+  data?: InputMaybe<Array<WorkflowVersionCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateWorkflowsArgs = {
+  data?: InputMaybe<Array<WorkflowCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateWorkspaceMemberArgs = {
+  data?: InputMaybe<WorkspaceMemberCreateInput>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationCreateWorkspaceMembersArgs = {
+  data?: InputMaybe<Array<WorkspaceMemberCreateInput>>;
+  upsert?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationDeactivateWorkflowVersionArgs = {
+  workflowVersionId: Scalars['String']['input'];
+};
+
+
+export type MutationDeleteAgentArgs = {
+  agentId: Scalars['String']['input'];
+};
+
+
+export type MutationDeleteAiAgentArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteAiAgentsArgs = {
+  filter?: InputMaybe<AiAgentFilterInput>;
+};
+
+
+export type MutationDeleteAiAlertArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteAiAlertsArgs = {
+  filter?: InputMaybe<AiAlertFilterInput>;
+};
+
+
+export type MutationDeleteAiInsightArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteAiInsightsArgs = {
+  filter?: InputMaybe<AiInsightFilterInput>;
+};
+
+
+export type MutationDeleteAiInsightsConfigArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteAiInsightsConfigsArgs = {
+  filter?: InputMaybe<AiInsightsConfigFilterInput>;
+};
+
+
+export type MutationDeleteAiModelArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteAiModelWithValidationArgs = {
+  id: Scalars['String']['input'];
+};
+
+
+export type MutationDeleteAiModelsArgs = {
+  filter?: InputMaybe<AiModelFilterInput>;
+};
+
+
+export type MutationDeleteAiProviderArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteAiProvidersArgs = {
+  filter?: InputMaybe<AiProviderFilterInput>;
+};
+
+
+export type MutationDeleteAiSuggestionArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteAiSuggestionsArgs = {
+  filter?: InputMaybe<AiSuggestionFilterInput>;
+};
+
+
+export type MutationDeleteApiKeyArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteApiKeysArgs = {
+  filter?: InputMaybe<ApiKeyFilterInput>;
+};
+
+
+export type MutationDeleteApprovedAccessDomainArgs = {
+  input: DeleteApprovedAccessDomainInput;
+};
+
+
+export type MutationDeleteAssignmentRuleArgs = {
+  ruleId: Scalars['String']['input'];
+};
+
+
+export type MutationDeleteAsyncTaskArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteAsyncTasksArgs = {
+  filter?: InputMaybe<AsyncTaskFilterInput>;
+};
+
+
+export type MutationDeleteAttachmentArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteAttachmentChunkArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteAttachmentChunksArgs = {
+  filter?: InputMaybe<AttachmentChunkFilterInput>;
+};
+
+
+export type MutationDeleteAttachmentsArgs = {
+  filter?: InputMaybe<AttachmentFilterInput>;
+};
+
+
+export type MutationDeleteBlocklistArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteBlocklistsArgs = {
+  filter?: InputMaybe<BlocklistFilterInput>;
+};
+
+
+export type MutationDeleteCalendarChannelArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteCalendarChannelEventAssociationArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteCalendarChannelEventAssociationsArgs = {
+  filter?: InputMaybe<CalendarChannelEventAssociationFilterInput>;
+};
+
+
+export type MutationDeleteCalendarChannelsArgs = {
+  filter?: InputMaybe<CalendarChannelFilterInput>;
+};
+
+
+export type MutationDeleteCalendarEventArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteCalendarEventParticipantArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteCalendarEventParticipantsArgs = {
+  filter?: InputMaybe<CalendarEventParticipantFilterInput>;
+};
+
+
+export type MutationDeleteCalendarEventsArgs = {
+  filter?: InputMaybe<CalendarEventFilterInput>;
+};
+
+
+export type MutationDeleteCategoriesArgs = {
+  filter?: InputMaybe<CategoryFilterInput>;
+};
+
+
+export type MutationDeleteCategoryArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteChunkArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteChunkQualityAnalyticsArgs = {
+  filter?: InputMaybe<ChunkQualityAnalyticsFilterInput>;
+};
+
+
+export type MutationDeleteChunksArgs = {
+  filter?: InputMaybe<ChunkFilterInput>;
+};
+
+
+export type MutationDeleteCompaniesArgs = {
+  filter?: InputMaybe<CompanyFilterInput>;
+};
+
+
+export type MutationDeleteCompanyArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteConnectedAccountArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteConnectedAccountsArgs = {
+  filter?: InputMaybe<ConnectedAccountFilterInput>;
+};
+
+
+export type MutationDeleteCustomSystemPromptArgs = {
+  id: Scalars['String']['input'];
+};
+
+
+export type MutationDeleteCustomerBehaviorConfigArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteCustomerBehaviorConfigsArgs = {
+  filter?: InputMaybe<CustomerBehaviorConfigFilterInput>;
+};
+
+
+export type MutationDeleteCustomerHistoriesArgs = {
+  filter?: InputMaybe<CustomerHistoryFilterInput>;
+};
+
+
+export type MutationDeleteCustomerHistoryArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteCustomerTierConfigArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteCustomerTierConfigsArgs = {
+  filter?: InputMaybe<CustomerTierConfigFilterInput>;
+};
+
+
+export type MutationDeleteDatabaseConfigVariableArgs = {
+  key: Scalars['String']['input'];
+};
+
+
+export type MutationDeleteDepartmentArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteDepartmentsArgs = {
+  filter?: InputMaybe<DepartmentFilterInput>;
+};
+
+
+export type MutationDeleteEmbeddingArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteEmbeddingsArgs = {
+  filter?: InputMaybe<EmbeddingFilterInput>;
+};
+
+
+export type MutationDeleteEmployeeArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteEmployeeFromDepartmentArgs = {
+  input: ModifyDepartmentMembershipInput;
+};
+
+
+export type MutationDeleteEmployeeRecordArgs = {
+  id: Scalars['String']['input'];
+};
+
+
+export type MutationDeleteEmployeesArgs = {
+  filter?: InputMaybe<EmployeeFilterInput>;
+};
+
+
+export type MutationDeleteFavoriteArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteFavoriteFolderArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteFavoriteFoldersArgs = {
+  filter?: InputMaybe<FavoriteFolderFilterInput>;
+};
+
+
+export type MutationDeleteFavoritesArgs = {
+  filter?: InputMaybe<FavoriteFilterInput>;
+};
+
+
+export type MutationDeleteKnowledgeBaseArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteKnowledgeBaseAttachmentArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteKnowledgeBaseAttachmentsArgs = {
+  filter?: InputMaybe<KnowledgeBaseAttachmentFilterInput>;
+};
+
+
+export type MutationDeleteKnowledgeBasesArgs = {
+  filter?: InputMaybe<KnowledgeBaseFilterInput>;
+};
+
+
+export type MutationDeleteKpiArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteKpiEvaluationArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteKpiEvaluationsArgs = {
+  filter?: InputMaybe<KpiEvaluationFilterInput>;
+};
+
+
+export type MutationDeleteKpiHistoriesArgs = {
+  filter?: InputMaybe<KpiHistoryFilterInput>;
+};
+
+
+export type MutationDeleteKpiHistoryArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteKpiNotificationArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteKpiNotificationsArgs = {
+  filter?: InputMaybe<KpiNotificationFilterInput>;
+};
+
+
+export type MutationDeleteKpiProgressArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteKpiProgressCustomArgs = {
+  id: Scalars['String']['input'];
+};
+
+
+export type MutationDeleteKpiProgressesArgs = {
+  filter?: InputMaybe<KpiProgressFilterInput>;
+};
+
+
+export type MutationDeleteKpisArgs = {
+  filter?: InputMaybe<KpiFilterInput>;
+};
+
+
+export type MutationDeleteLabelArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteLabelsArgs = {
+  filter?: InputMaybe<LabelFilterInput>;
+};
+
+
+export type MutationDeleteLeadArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteLeadAssignmentHistoriesArgs = {
+  filter?: InputMaybe<LeadAssignmentHistoryFilterInput>;
+};
+
+
+export type MutationDeleteLeadAssignmentHistoryArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteLeadAssignmentRuleArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteLeadAssignmentRulesArgs = {
+  filter?: InputMaybe<LeadAssignmentRuleFilterInput>;
+};
+
+
+export type MutationDeleteLeadsArgs = {
+  filter?: InputMaybe<LeadFilterInput>;
+};
+
+
+export type MutationDeleteMessageArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteMessageChannelArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteMessageChannelMessageAssociationArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteMessageChannelMessageAssociationsArgs = {
+  filter?: InputMaybe<MessageChannelMessageAssociationFilterInput>;
+};
+
+
+export type MutationDeleteMessageChannelsArgs = {
+  filter?: InputMaybe<MessageChannelFilterInput>;
+};
+
+
+export type MutationDeleteMessageFolderArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteMessageFoldersArgs = {
+  filter?: InputMaybe<MessageFolderFilterInput>;
+};
+
+
+export type MutationDeleteMessageParticipantArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteMessageParticipantsArgs = {
+  filter?: InputMaybe<MessageParticipantFilterInput>;
+};
+
+
+export type MutationDeleteMessageThreadArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteMessageThreadsArgs = {
+  filter?: InputMaybe<MessageThreadFilterInput>;
+};
+
+
+export type MutationDeleteMessagesArgs = {
+  filter?: InputMaybe<MessageFilterInput>;
+};
+
+
+export type MutationDeleteNoteArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteNoteTargetArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteNoteTargetsArgs = {
+  filter?: InputMaybe<NoteTargetFilterInput>;
+};
+
+
+export type MutationDeleteNotesArgs = {
+  filter?: InputMaybe<NoteFilterInput>;
+};
+
+
+export type MutationDeleteNotificationCustomArgs = {
+  id: Scalars['String']['input'];
+};
+
+
+export type MutationDeleteOneAgentArgs = {
+  input: AgentIdInput;
+};
+
+
+export type MutationDeleteOneFieldArgs = {
+  input: DeleteOneFieldInput;
+};
+
+
+export type MutationDeleteOneObjectArgs = {
+  input: DeleteOneObjectInput;
+};
+
+
+export type MutationDeleteOneRoleArgs = {
+  roleId: Scalars['String']['input'];
+};
+
+
+export type MutationDeleteOneServerlessFunctionArgs = {
+  input: ServerlessFunctionIdInput;
+};
+
+
+export type MutationDeleteOpportunitiesArgs = {
+  filter?: InputMaybe<OpportunityFilterInput>;
+};
+
+
+export type MutationDeleteOpportunityArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteOrderArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteOrderHistoriesArgs = {
+  filter?: InputMaybe<OrderHistoryFilterInput>;
+};
+
+
+export type MutationDeleteOrderHistoryArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteOrdersArgs = {
+  filter?: InputMaybe<OrderFilterInput>;
+};
+
+
+export type MutationDeletePackageArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeletePackagesArgs = {
+  filter?: InputMaybe<PackageFilterInput>;
+};
+
+
+export type MutationDeletePeopleArgs = {
+  filter?: InputMaybe<PersonFilterInput>;
+};
+
+
+export type MutationDeletePersonArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeletePetArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeletePetsArgs = {
+  filter?: InputMaybe<PetFilterInput>;
+};
+
+
+export type MutationDeleteProcessArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteProcessesArgs = {
+  filter?: InputMaybe<ProcessFilterInput>;
+};
+
+
+export type MutationDeleteProductArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteProductCategoriesArgs = {
+  filter?: InputMaybe<ProductCategoryFilterInput>;
+};
+
+
+export type MutationDeleteProductCategoryArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteProductLeadArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteProductLeadsArgs = {
+  filter?: InputMaybe<ProductLeadFilterInput>;
+};
+
+
+export type MutationDeleteProductOrderArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteProductOrdersArgs = {
+  filter?: InputMaybe<ProductOrderFilterInput>;
+};
+
+
+export type MutationDeleteProductPackageArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteProductPackagesArgs = {
+  filter?: InputMaybe<ProductPackageFilterInput>;
+};
+
+
+export type MutationDeleteProductsArgs = {
+  filter?: InputMaybe<ProductFilterInput>;
+};
+
+
+export type MutationDeleteProvinceArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteProvincesArgs = {
+  filter?: InputMaybe<ProvinceFilterInput>;
+};
+
+
+export type MutationDeleteRagMessageArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteRagMessagesArgs = {
+  filter?: InputMaybe<RagMessageFilterInput>;
+};
+
+
+export type MutationDeleteRagSessionArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteRagSessionsArgs = {
+  filter?: InputMaybe<RagSessionFilterInput>;
+};
+
+
+export type MutationDeleteRocketArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteRocketsArgs = {
+  filter?: InputMaybe<RocketFilterInput>;
+};
+
+
+export type MutationDeleteSsoIdentityProviderArgs = {
+  input: DeleteSsoInput;
+};
+
+
+export type MutationDeleteSurveyResultArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteSurveyResultsArgs = {
+  filter?: InputMaybe<SurveyResultFilterInput>;
+};
+
+
+export type MutationDeleteSystemPromptArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteSystemPromptsArgs = {
+  filter?: InputMaybe<SystemPromptFilterInput>;
+};
+
+
+export type MutationDeleteTagArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteTagLeadArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteTagLeadsArgs = {
+  filter?: InputMaybe<TagLeadFilterInput>;
+};
+
+
+export type MutationDeleteTagsArgs = {
+  filter?: InputMaybe<TagFilterInput>;
+};
+
+
+export type MutationDeleteTaskArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteTaskLabelArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteTaskLabelsArgs = {
+  filter?: InputMaybe<TaskLabelFilterInput>;
+};
+
+
+export type MutationDeleteTaskTargetArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteTaskTargetsArgs = {
+  filter?: InputMaybe<TaskTargetFilterInput>;
+};
+
+
+export type MutationDeleteTasksArgs = {
+  filter?: InputMaybe<TaskFilterInput>;
+};
+
+
+export type MutationDeleteTeamArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteTeamsArgs = {
+  filter?: InputMaybe<TeamFilterInput>;
+};
+
+
+export type MutationDeleteTimelineActivitiesArgs = {
+  filter?: InputMaybe<TimelineActivityFilterInput>;
+};
+
+
+export type MutationDeleteTimelineActivityArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteUnstructuredChunksArgs = {
+  filter?: InputMaybe<UnstructuredChunksFilterInput>;
+};
+
+
+export type MutationDeleteVariantArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteVariantsArgs = {
+  filter?: InputMaybe<VariantFilterInput>;
+};
+
+
+export type MutationDeleteViewArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteViewFieldArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteViewFieldsArgs = {
+  filter?: InputMaybe<ViewFieldFilterInput>;
+};
+
+
+export type MutationDeleteViewFilterArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteViewFilterGroupArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteViewFilterGroupsArgs = {
+  filter?: InputMaybe<ViewFilterGroupFilterInput>;
+};
+
+
+export type MutationDeleteViewFiltersArgs = {
+  filter?: InputMaybe<ViewFilterFilterInput>;
+};
+
+
+export type MutationDeleteViewGroupArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteViewGroupsArgs = {
+  filter?: InputMaybe<ViewGroupFilterInput>;
+};
+
+
+export type MutationDeleteViewSortArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteViewSortsArgs = {
+  filter?: InputMaybe<ViewSortFilterInput>;
+};
+
+
+export type MutationDeleteViewsArgs = {
+  filter?: InputMaybe<ViewFilterInput>;
+};
+
+
+export type MutationDeleteWorkflowArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteWorkflowAutomatedTriggerArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteWorkflowAutomatedTriggersArgs = {
+  filter?: InputMaybe<WorkflowAutomatedTriggerFilterInput>;
+};
+
+
+export type MutationDeleteWorkflowRunArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteWorkflowRunsArgs = {
+  filter?: InputMaybe<WorkflowRunFilterInput>;
+};
+
+
+export type MutationDeleteWorkflowVersionArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteWorkflowVersionStepArgs = {
+  input: DeleteWorkflowVersionStepInput;
+};
+
+
+export type MutationDeleteWorkflowVersionsArgs = {
+  filter?: InputMaybe<WorkflowVersionFilterInput>;
+};
+
+
+export type MutationDeleteWorkflowsArgs = {
+  filter?: InputMaybe<WorkflowFilterInput>;
+};
+
+
+export type MutationDeleteWorkspaceInvitationArgs = {
+  appTokenId: Scalars['String']['input'];
+};
+
+
+export type MutationDeleteWorkspaceMemberArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDeleteWorkspaceMembersArgs = {
+  filter?: InputMaybe<WorkspaceMemberFilterInput>;
+};
+
+
+export type MutationDestroyAiAgentArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyAiAgentsArgs = {
+  filter?: InputMaybe<AiAgentFilterInput>;
+};
+
+
+export type MutationDestroyAiAlertArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyAiAlertsArgs = {
+  filter?: InputMaybe<AiAlertFilterInput>;
+};
+
+
+export type MutationDestroyAiInsightArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyAiInsightsArgs = {
+  filter?: InputMaybe<AiInsightFilterInput>;
+};
+
+
+export type MutationDestroyAiInsightsConfigArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyAiInsightsConfigsArgs = {
+  filter?: InputMaybe<AiInsightsConfigFilterInput>;
+};
+
+
+export type MutationDestroyAiModelArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyAiModelsArgs = {
+  filter?: InputMaybe<AiModelFilterInput>;
+};
+
+
+export type MutationDestroyAiProviderArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyAiProvidersArgs = {
+  filter?: InputMaybe<AiProviderFilterInput>;
+};
+
+
+export type MutationDestroyAiSuggestionArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyAiSuggestionsArgs = {
+  filter?: InputMaybe<AiSuggestionFilterInput>;
+};
+
+
+export type MutationDestroyApiKeyArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyApiKeysArgs = {
+  filter?: InputMaybe<ApiKeyFilterInput>;
+};
+
+
+export type MutationDestroyAsyncTaskArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyAsyncTasksArgs = {
+  filter?: InputMaybe<AsyncTaskFilterInput>;
+};
+
+
+export type MutationDestroyAttachmentArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyAttachmentChunkArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyAttachmentChunksArgs = {
+  filter?: InputMaybe<AttachmentChunkFilterInput>;
+};
+
+
+export type MutationDestroyAttachmentsArgs = {
+  filter?: InputMaybe<AttachmentFilterInput>;
+};
+
+
+export type MutationDestroyBlocklistArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyBlocklistsArgs = {
+  filter?: InputMaybe<BlocklistFilterInput>;
+};
+
+
+export type MutationDestroyCalendarChannelArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyCalendarChannelEventAssociationArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyCalendarChannelEventAssociationsArgs = {
+  filter?: InputMaybe<CalendarChannelEventAssociationFilterInput>;
+};
+
+
+export type MutationDestroyCalendarChannelsArgs = {
+  filter?: InputMaybe<CalendarChannelFilterInput>;
+};
+
+
+export type MutationDestroyCalendarEventArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyCalendarEventParticipantArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyCalendarEventParticipantsArgs = {
+  filter?: InputMaybe<CalendarEventParticipantFilterInput>;
+};
+
+
+export type MutationDestroyCalendarEventsArgs = {
+  filter?: InputMaybe<CalendarEventFilterInput>;
+};
+
+
+export type MutationDestroyCategoriesArgs = {
+  filter?: InputMaybe<CategoryFilterInput>;
+};
+
+
+export type MutationDestroyCategoryArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyChunkArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyChunkQualityAnalyticsArgs = {
+  filter?: InputMaybe<ChunkQualityAnalyticsFilterInput>;
+};
+
+
+export type MutationDestroyChunksArgs = {
+  filter?: InputMaybe<ChunkFilterInput>;
+};
+
+
+export type MutationDestroyCompaniesArgs = {
+  filter?: InputMaybe<CompanyFilterInput>;
+};
+
+
+export type MutationDestroyCompanyArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyConnectedAccountArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyConnectedAccountsArgs = {
+  filter?: InputMaybe<ConnectedAccountFilterInput>;
+};
+
+
+export type MutationDestroyCustomerBehaviorConfigArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyCustomerBehaviorConfigsArgs = {
+  filter?: InputMaybe<CustomerBehaviorConfigFilterInput>;
+};
+
+
+export type MutationDestroyCustomerHistoriesArgs = {
+  filter?: InputMaybe<CustomerHistoryFilterInput>;
+};
+
+
+export type MutationDestroyCustomerHistoryArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyCustomerTierConfigArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyCustomerTierConfigsArgs = {
+  filter?: InputMaybe<CustomerTierConfigFilterInput>;
+};
+
+
+export type MutationDestroyDepartmentArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyDepartmentsArgs = {
+  filter?: InputMaybe<DepartmentFilterInput>;
+};
+
+
+export type MutationDestroyEmbeddingArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyEmbeddingsArgs = {
+  filter?: InputMaybe<EmbeddingFilterInput>;
+};
+
+
+export type MutationDestroyEmployeeArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyEmployeesArgs = {
+  filter?: InputMaybe<EmployeeFilterInput>;
+};
+
+
+export type MutationDestroyFavoriteArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyFavoriteFolderArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyFavoriteFoldersArgs = {
+  filter?: InputMaybe<FavoriteFolderFilterInput>;
+};
+
+
+export type MutationDestroyFavoritesArgs = {
+  filter?: InputMaybe<FavoriteFilterInput>;
+};
+
+
+export type MutationDestroyKnowledgeBaseArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyKnowledgeBaseAttachmentArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyKnowledgeBaseAttachmentsArgs = {
+  filter?: InputMaybe<KnowledgeBaseAttachmentFilterInput>;
+};
+
+
+export type MutationDestroyKnowledgeBasesArgs = {
+  filter?: InputMaybe<KnowledgeBaseFilterInput>;
+};
+
+
+export type MutationDestroyKpiArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyKpiEvaluationArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyKpiEvaluationsArgs = {
+  filter?: InputMaybe<KpiEvaluationFilterInput>;
+};
+
+
+export type MutationDestroyKpiHistoriesArgs = {
+  filter?: InputMaybe<KpiHistoryFilterInput>;
+};
+
+
+export type MutationDestroyKpiHistoryArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyKpiNotificationArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyKpiNotificationsArgs = {
+  filter?: InputMaybe<KpiNotificationFilterInput>;
+};
+
+
+export type MutationDestroyKpiProgressArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyKpiProgressesArgs = {
+  filter?: InputMaybe<KpiProgressFilterInput>;
+};
+
+
+export type MutationDestroyKpisArgs = {
+  filter?: InputMaybe<KpiFilterInput>;
+};
+
+
+export type MutationDestroyLabelArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyLabelsArgs = {
+  filter?: InputMaybe<LabelFilterInput>;
+};
+
+
+export type MutationDestroyLeadArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyLeadAssignmentHistoriesArgs = {
+  filter?: InputMaybe<LeadAssignmentHistoryFilterInput>;
+};
+
+
+export type MutationDestroyLeadAssignmentHistoryArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyLeadAssignmentRuleArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyLeadAssignmentRulesArgs = {
+  filter?: InputMaybe<LeadAssignmentRuleFilterInput>;
+};
+
+
+export type MutationDestroyLeadsArgs = {
+  filter?: InputMaybe<LeadFilterInput>;
+};
+
+
+export type MutationDestroyMessageArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyMessageChannelArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyMessageChannelMessageAssociationArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyMessageChannelMessageAssociationsArgs = {
+  filter?: InputMaybe<MessageChannelMessageAssociationFilterInput>;
+};
+
+
+export type MutationDestroyMessageChannelsArgs = {
+  filter?: InputMaybe<MessageChannelFilterInput>;
+};
+
+
+export type MutationDestroyMessageFolderArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyMessageFoldersArgs = {
+  filter?: InputMaybe<MessageFolderFilterInput>;
+};
+
+
+export type MutationDestroyMessageParticipantArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyMessageParticipantsArgs = {
+  filter?: InputMaybe<MessageParticipantFilterInput>;
+};
+
+
+export type MutationDestroyMessageThreadArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyMessageThreadsArgs = {
+  filter?: InputMaybe<MessageThreadFilterInput>;
+};
+
+
+export type MutationDestroyMessagesArgs = {
+  filter?: InputMaybe<MessageFilterInput>;
+};
+
+
+export type MutationDestroyNoteArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyNoteTargetArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyNoteTargetsArgs = {
+  filter?: InputMaybe<NoteTargetFilterInput>;
+};
+
+
+export type MutationDestroyNotesArgs = {
+  filter?: InputMaybe<NoteFilterInput>;
+};
+
+
+export type MutationDestroyOpportunitiesArgs = {
+  filter?: InputMaybe<OpportunityFilterInput>;
+};
+
+
+export type MutationDestroyOpportunityArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyOrderArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyOrderHistoriesArgs = {
+  filter?: InputMaybe<OrderHistoryFilterInput>;
+};
+
+
+export type MutationDestroyOrderHistoryArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyOrdersArgs = {
+  filter?: InputMaybe<OrderFilterInput>;
+};
+
+
+export type MutationDestroyPackageArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyPackagesArgs = {
+  filter?: InputMaybe<PackageFilterInput>;
+};
+
+
+export type MutationDestroyPeopleArgs = {
+  filter?: InputMaybe<PersonFilterInput>;
+};
+
+
+export type MutationDestroyPersonArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyPetArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyPetsArgs = {
+  filter?: InputMaybe<PetFilterInput>;
+};
+
+
+export type MutationDestroyProcessArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyProcessesArgs = {
+  filter?: InputMaybe<ProcessFilterInput>;
+};
+
+
+export type MutationDestroyProductArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyProductCategoriesArgs = {
+  filter?: InputMaybe<ProductCategoryFilterInput>;
+};
+
+
+export type MutationDestroyProductCategoryArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyProductLeadArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyProductLeadsArgs = {
+  filter?: InputMaybe<ProductLeadFilterInput>;
+};
+
+
+export type MutationDestroyProductOrderArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyProductOrdersArgs = {
+  filter?: InputMaybe<ProductOrderFilterInput>;
+};
+
+
+export type MutationDestroyProductPackageArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyProductPackagesArgs = {
+  filter?: InputMaybe<ProductPackageFilterInput>;
+};
+
+
+export type MutationDestroyProductsArgs = {
+  filter?: InputMaybe<ProductFilterInput>;
+};
+
+
+export type MutationDestroyProvinceArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyProvincesArgs = {
+  filter?: InputMaybe<ProvinceFilterInput>;
+};
+
+
+export type MutationDestroyRagMessageArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyRagMessagesArgs = {
+  filter?: InputMaybe<RagMessageFilterInput>;
+};
+
+
+export type MutationDestroyRagSessionArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyRagSessionsArgs = {
+  filter?: InputMaybe<RagSessionFilterInput>;
+};
+
+
+export type MutationDestroyRocketArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyRocketsArgs = {
+  filter?: InputMaybe<RocketFilterInput>;
+};
+
+
+export type MutationDestroySurveyResultArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroySurveyResultsArgs = {
+  filter?: InputMaybe<SurveyResultFilterInput>;
+};
+
+
+export type MutationDestroySystemPromptArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroySystemPromptsArgs = {
+  filter?: InputMaybe<SystemPromptFilterInput>;
+};
+
+
+export type MutationDestroyTagArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyTagLeadArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyTagLeadsArgs = {
+  filter?: InputMaybe<TagLeadFilterInput>;
+};
+
+
+export type MutationDestroyTagsArgs = {
+  filter?: InputMaybe<TagFilterInput>;
+};
+
+
+export type MutationDestroyTaskArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyTaskLabelArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyTaskLabelsArgs = {
+  filter?: InputMaybe<TaskLabelFilterInput>;
+};
+
+
+export type MutationDestroyTaskTargetArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyTaskTargetsArgs = {
+  filter?: InputMaybe<TaskTargetFilterInput>;
+};
+
+
+export type MutationDestroyTasksArgs = {
+  filter?: InputMaybe<TaskFilterInput>;
+};
+
+
+export type MutationDestroyTeamArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyTeamsArgs = {
+  filter?: InputMaybe<TeamFilterInput>;
+};
+
+
+export type MutationDestroyTimelineActivitiesArgs = {
+  filter?: InputMaybe<TimelineActivityFilterInput>;
+};
+
+
+export type MutationDestroyTimelineActivityArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyUnstructuredChunksArgs = {
+  filter?: InputMaybe<UnstructuredChunksFilterInput>;
+};
+
+
+export type MutationDestroyVariantArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyVariantsArgs = {
+  filter?: InputMaybe<VariantFilterInput>;
+};
+
+
+export type MutationDestroyViewArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyViewFieldArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyViewFieldsArgs = {
+  filter?: InputMaybe<ViewFieldFilterInput>;
+};
+
+
+export type MutationDestroyViewFilterArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyViewFilterGroupArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyViewFilterGroupsArgs = {
+  filter?: InputMaybe<ViewFilterGroupFilterInput>;
+};
+
+
+export type MutationDestroyViewFiltersArgs = {
+  filter?: InputMaybe<ViewFilterFilterInput>;
+};
+
+
+export type MutationDestroyViewGroupArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyViewGroupsArgs = {
+  filter?: InputMaybe<ViewGroupFilterInput>;
+};
+
+
+export type MutationDestroyViewSortArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyViewSortsArgs = {
+  filter?: InputMaybe<ViewSortFilterInput>;
+};
+
+
+export type MutationDestroyViewsArgs = {
+  filter?: InputMaybe<ViewFilterInput>;
+};
+
+
+export type MutationDestroyWorkflowArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyWorkflowAutomatedTriggerArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyWorkflowAutomatedTriggersArgs = {
+  filter?: InputMaybe<WorkflowAutomatedTriggerFilterInput>;
+};
+
+
+export type MutationDestroyWorkflowRunArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyWorkflowRunsArgs = {
+  filter?: InputMaybe<WorkflowRunFilterInput>;
+};
+
+
+export type MutationDestroyWorkflowVersionArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyWorkflowVersionsArgs = {
+  filter?: InputMaybe<WorkflowVersionFilterInput>;
+};
+
+
+export type MutationDestroyWorkflowsArgs = {
+  filter?: InputMaybe<WorkflowFilterInput>;
+};
+
+
+export type MutationDestroyWorkspaceMemberArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationDestroyWorkspaceMembersArgs = {
+  filter?: InputMaybe<WorkspaceMemberFilterInput>;
+};
+
+
+export type MutationDismissInsightCardArgs = {
+  cardId: Scalars['String']['input'];
+  reason?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationEditSsoIdentityProviderArgs = {
+  input: EditSsoInput;
+};
+
+
+export type MutationEmailPasswordResetLinkArgs = {
+  email: Scalars['String']['input'];
+  workspaceId: Scalars['String']['input'];
+};
+
+
+export type MutationEndHumanHandoffArgs = {
+  sessionId: Scalars['String']['input'];
+};
+
+
+export type MutationExecuteBatchAssignmentArgs = {
+  input: BatchAssignmentInput;
+};
+
+
+export type MutationExecuteCustomerInsightActionArgs = {
+  actionType: Scalars['String']['input'];
+  insightId: Scalars['String']['input'];
+  parameters?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationExecuteInsightActionArgs = {
+  input: AiInsightActionInput;
+};
+
+
+export type MutationExecuteOneServerlessFunctionArgs = {
+  input: ExecuteServerlessFunctionInput;
+};
+
+
+export type MutationExportProgressReportArgs = {
+  filters?: InputMaybe<ProgressFiltersInput>;
+  format?: Scalars['String']['input'];
+  includeCharts?: Scalars['Boolean']['input'];
+  kpiId: Scalars['String']['input'];
+};
+
+
+export type MutationFixModelsProviderRelationsArgs = {
+  providerId: Scalars['String']['input'];
+};
+
+
+export type MutationGenerateApiKeyTokenArgs = {
+  apiKeyId: Scalars['String']['input'];
+  expiresAt: Scalars['String']['input'];
+};
+
+
+export type MutationGetAuthTokensFromLoginTokenArgs = {
+  loginToken: Scalars['String']['input'];
+  origin: Scalars['String']['input'];
+};
+
+
+export type MutationGetAuthorizationUrlForSsoArgs = {
+  input: GetAuthorizationUrlForSsoInput;
+};
+
+
+export type MutationGetLoginTokenFromCredentialsArgs = {
+  captchaToken?: InputMaybe<Scalars['String']['input']>;
+  email: Scalars['String']['input'];
+  origin: Scalars['String']['input'];
+  password: Scalars['String']['input'];
+};
+
+
+export type MutationGetLoginTokenFromEmailVerificationTokenArgs = {
+  captchaToken?: InputMaybe<Scalars['String']['input']>;
+  email: Scalars['String']['input'];
+  emailVerificationToken: Scalars['String']['input'];
+  origin: Scalars['String']['input'];
+};
+
+
+export type MutationGrantEmployeeAccessArgs = {
+  input: GrantAccessToEmployeeInput;
+};
+
+
+export type MutationHandleZaloCallbackArgs = {
+  input: ZaloAuthCodeDto;
+};
+
+
+export type MutationImpersonateArgs = {
+  userId: Scalars['String']['input'];
+  workspaceId: Scalars['String']['input'];
+};
+
+
+export type MutationLinkEmployeeToWorkspaceMemberArgs = {
+  employeeId: Scalars['String']['input'];
+  workspaceMemberId: Scalars['String']['input'];
+};
+
+
+export type MutationPersistInsightsToDatabaseArgs = {
+  forceRefresh?: InputMaybe<Scalars['Boolean']['input']>;
+};
+
+
+export type MutationPublishServerlessFunctionArgs = {
+  input: PublishServerlessFunctionInput;
+};
+
+
+export type MutationRagTestContextBuildingArgs = {
+  fileIds?: InputMaybe<Array<Scalars['String']['input']>>;
+  query: Scalars['String']['input'];
+};
+
+
+export type MutationRagTestQueryRewritingArgs = {
+  chatHistory?: InputMaybe<Array<Scalars['String']['input']>>;
+  query: Scalars['String']['input'];
+};
+
+
+export type MutationRefreshZaloTokenArgs = {
+  refreshToken: Scalars['String']['input'];
+};
+
+
+export type MutationRemoveEmployeeFromTeamArgs = {
+  input: LeaveTeamInput;
+};
+
+
+export type MutationRenewTokenArgs = {
+  appToken: Scalars['String']['input'];
+};
+
+
+export type MutationResendEmailVerificationTokenArgs = {
+  email: Scalars['String']['input'];
+  origin: Scalars['String']['input'];
+};
+
+
+export type MutationResendWorkspaceInvitationArgs = {
+  appTokenId: Scalars['String']['input'];
+};
+
+
+export type MutationResetRuleRotationArgs = {
+  ruleId: Scalars['String']['input'];
+};
+
+
+export type MutationRestoreAiAgentArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreAiAgentsArgs = {
+  filter?: InputMaybe<AiAgentFilterInput>;
+};
+
+
+export type MutationRestoreAiAlertArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreAiAlertsArgs = {
+  filter?: InputMaybe<AiAlertFilterInput>;
+};
+
+
+export type MutationRestoreAiInsightArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreAiInsightsArgs = {
+  filter?: InputMaybe<AiInsightFilterInput>;
+};
+
+
+export type MutationRestoreAiInsightsConfigArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreAiInsightsConfigsArgs = {
+  filter?: InputMaybe<AiInsightsConfigFilterInput>;
+};
+
+
+export type MutationRestoreAiModelArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreAiModelsArgs = {
+  filter?: InputMaybe<AiModelFilterInput>;
+};
+
+
+export type MutationRestoreAiProviderArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreAiProvidersArgs = {
+  filter?: InputMaybe<AiProviderFilterInput>;
+};
+
+
+export type MutationRestoreAiSuggestionArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreAiSuggestionsArgs = {
+  filter?: InputMaybe<AiSuggestionFilterInput>;
+};
+
+
+export type MutationRestoreApiKeyArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreApiKeysArgs = {
+  filter?: InputMaybe<ApiKeyFilterInput>;
+};
+
+
+export type MutationRestoreAsyncTaskArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreAsyncTasksArgs = {
+  filter?: InputMaybe<AsyncTaskFilterInput>;
+};
+
+
+export type MutationRestoreAttachmentArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreAttachmentChunkArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreAttachmentChunksArgs = {
+  filter?: InputMaybe<AttachmentChunkFilterInput>;
+};
+
+
+export type MutationRestoreAttachmentsArgs = {
+  filter?: InputMaybe<AttachmentFilterInput>;
+};
+
+
+export type MutationRestoreBlocklistArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreBlocklistsArgs = {
+  filter?: InputMaybe<BlocklistFilterInput>;
+};
+
+
+export type MutationRestoreCalendarChannelArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreCalendarChannelEventAssociationArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreCalendarChannelEventAssociationsArgs = {
+  filter?: InputMaybe<CalendarChannelEventAssociationFilterInput>;
+};
+
+
+export type MutationRestoreCalendarChannelsArgs = {
+  filter?: InputMaybe<CalendarChannelFilterInput>;
+};
+
+
+export type MutationRestoreCalendarEventArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreCalendarEventParticipantArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreCalendarEventParticipantsArgs = {
+  filter?: InputMaybe<CalendarEventParticipantFilterInput>;
+};
+
+
+export type MutationRestoreCalendarEventsArgs = {
+  filter?: InputMaybe<CalendarEventFilterInput>;
+};
+
+
+export type MutationRestoreCategoriesArgs = {
+  filter?: InputMaybe<CategoryFilterInput>;
+};
+
+
+export type MutationRestoreCategoryArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreChunkArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreChunkQualityAnalyticsArgs = {
+  filter?: InputMaybe<ChunkQualityAnalyticsFilterInput>;
+};
+
+
+export type MutationRestoreChunksArgs = {
+  filter?: InputMaybe<ChunkFilterInput>;
+};
+
+
+export type MutationRestoreCompaniesArgs = {
+  filter?: InputMaybe<CompanyFilterInput>;
+};
+
+
+export type MutationRestoreCompanyArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreConnectedAccountArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreConnectedAccountsArgs = {
+  filter?: InputMaybe<ConnectedAccountFilterInput>;
+};
+
+
+export type MutationRestoreCustomerBehaviorConfigArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreCustomerBehaviorConfigsArgs = {
+  filter?: InputMaybe<CustomerBehaviorConfigFilterInput>;
+};
+
+
+export type MutationRestoreCustomerHistoriesArgs = {
+  filter?: InputMaybe<CustomerHistoryFilterInput>;
+};
+
+
+export type MutationRestoreCustomerHistoryArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreCustomerTierConfigArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreCustomerTierConfigsArgs = {
+  filter?: InputMaybe<CustomerTierConfigFilterInput>;
+};
+
+
+export type MutationRestoreDepartmentArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreDepartmentsArgs = {
+  filter?: InputMaybe<DepartmentFilterInput>;
+};
+
+
+export type MutationRestoreEmbeddingArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreEmbeddingsArgs = {
+  filter?: InputMaybe<EmbeddingFilterInput>;
+};
+
+
+export type MutationRestoreEmployeeArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreEmployeesArgs = {
+  filter?: InputMaybe<EmployeeFilterInput>;
+};
+
+
+export type MutationRestoreFavoriteArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreFavoriteFolderArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreFavoriteFoldersArgs = {
+  filter?: InputMaybe<FavoriteFolderFilterInput>;
+};
+
+
+export type MutationRestoreFavoritesArgs = {
+  filter?: InputMaybe<FavoriteFilterInput>;
+};
+
+
+export type MutationRestoreKnowledgeBaseArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreKnowledgeBaseAttachmentArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreKnowledgeBaseAttachmentsArgs = {
+  filter?: InputMaybe<KnowledgeBaseAttachmentFilterInput>;
+};
+
+
+export type MutationRestoreKnowledgeBasesArgs = {
+  filter?: InputMaybe<KnowledgeBaseFilterInput>;
+};
+
+
+export type MutationRestoreKpiArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreKpiEvaluationArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreKpiEvaluationsArgs = {
+  filter?: InputMaybe<KpiEvaluationFilterInput>;
+};
+
+
+export type MutationRestoreKpiHistoriesArgs = {
+  filter?: InputMaybe<KpiHistoryFilterInput>;
+};
+
+
+export type MutationRestoreKpiHistoryArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreKpiNotificationArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreKpiNotificationsArgs = {
+  filter?: InputMaybe<KpiNotificationFilterInput>;
+};
+
+
+export type MutationRestoreKpiProgressArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreKpiProgressesArgs = {
+  filter?: InputMaybe<KpiProgressFilterInput>;
+};
+
+
+export type MutationRestoreKpisArgs = {
+  filter?: InputMaybe<KpiFilterInput>;
+};
+
+
+export type MutationRestoreLabelArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreLabelsArgs = {
+  filter?: InputMaybe<LabelFilterInput>;
+};
+
+
+export type MutationRestoreLeadArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreLeadAssignmentHistoriesArgs = {
+  filter?: InputMaybe<LeadAssignmentHistoryFilterInput>;
+};
+
+
+export type MutationRestoreLeadAssignmentHistoryArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreLeadAssignmentRuleArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreLeadAssignmentRulesArgs = {
+  filter?: InputMaybe<LeadAssignmentRuleFilterInput>;
+};
+
+
+export type MutationRestoreLeadsArgs = {
+  filter?: InputMaybe<LeadFilterInput>;
+};
+
+
+export type MutationRestoreMessageArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreMessageChannelArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreMessageChannelMessageAssociationArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreMessageChannelMessageAssociationsArgs = {
+  filter?: InputMaybe<MessageChannelMessageAssociationFilterInput>;
+};
+
+
+export type MutationRestoreMessageChannelsArgs = {
+  filter?: InputMaybe<MessageChannelFilterInput>;
+};
+
+
+export type MutationRestoreMessageFolderArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreMessageFoldersArgs = {
+  filter?: InputMaybe<MessageFolderFilterInput>;
+};
+
+
+export type MutationRestoreMessageParticipantArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreMessageParticipantsArgs = {
+  filter?: InputMaybe<MessageParticipantFilterInput>;
+};
+
+
+export type MutationRestoreMessageThreadArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreMessageThreadsArgs = {
+  filter?: InputMaybe<MessageThreadFilterInput>;
+};
+
+
+export type MutationRestoreMessagesArgs = {
+  filter?: InputMaybe<MessageFilterInput>;
+};
+
+
+export type MutationRestoreNoteArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreNoteTargetArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreNoteTargetsArgs = {
+  filter?: InputMaybe<NoteTargetFilterInput>;
+};
+
+
+export type MutationRestoreNotesArgs = {
+  filter?: InputMaybe<NoteFilterInput>;
+};
+
+
+export type MutationRestoreOpportunitiesArgs = {
+  filter?: InputMaybe<OpportunityFilterInput>;
+};
+
+
+export type MutationRestoreOpportunityArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreOrderArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreOrderHistoriesArgs = {
+  filter?: InputMaybe<OrderHistoryFilterInput>;
+};
+
+
+export type MutationRestoreOrderHistoryArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreOrdersArgs = {
+  filter?: InputMaybe<OrderFilterInput>;
+};
+
+
+export type MutationRestorePackageArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestorePackagesArgs = {
+  filter?: InputMaybe<PackageFilterInput>;
+};
+
+
+export type MutationRestorePeopleArgs = {
+  filter?: InputMaybe<PersonFilterInput>;
+};
+
+
+export type MutationRestorePersonArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestorePetArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestorePetsArgs = {
+  filter?: InputMaybe<PetFilterInput>;
+};
+
+
+export type MutationRestoreProcessArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreProcessesArgs = {
+  filter?: InputMaybe<ProcessFilterInput>;
+};
+
+
+export type MutationRestoreProductArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreProductCategoriesArgs = {
+  filter?: InputMaybe<ProductCategoryFilterInput>;
+};
+
+
+export type MutationRestoreProductCategoryArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreProductLeadArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreProductLeadsArgs = {
+  filter?: InputMaybe<ProductLeadFilterInput>;
+};
+
+
+export type MutationRestoreProductOrderArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreProductOrdersArgs = {
+  filter?: InputMaybe<ProductOrderFilterInput>;
+};
+
+
+export type MutationRestoreProductPackageArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreProductPackagesArgs = {
+  filter?: InputMaybe<ProductPackageFilterInput>;
+};
+
+
+export type MutationRestoreProductsArgs = {
+  filter?: InputMaybe<ProductFilterInput>;
+};
+
+
+export type MutationRestoreProvinceArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreProvincesArgs = {
+  filter?: InputMaybe<ProvinceFilterInput>;
+};
+
+
+export type MutationRestoreRagMessageArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreRagMessagesArgs = {
+  filter?: InputMaybe<RagMessageFilterInput>;
+};
+
+
+export type MutationRestoreRagSessionArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreRagSessionsArgs = {
+  filter?: InputMaybe<RagSessionFilterInput>;
+};
+
+
+export type MutationRestoreRocketArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreRocketsArgs = {
+  filter?: InputMaybe<RocketFilterInput>;
+};
+
+
+export type MutationRestoreSurveyResultArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreSurveyResultsArgs = {
+  filter?: InputMaybe<SurveyResultFilterInput>;
+};
+
+
+export type MutationRestoreSystemPromptArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreSystemPromptsArgs = {
+  filter?: InputMaybe<SystemPromptFilterInput>;
+};
+
+
+export type MutationRestoreTagArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreTagLeadArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreTagLeadsArgs = {
+  filter?: InputMaybe<TagLeadFilterInput>;
+};
+
+
+export type MutationRestoreTagsArgs = {
+  filter?: InputMaybe<TagFilterInput>;
+};
+
+
+export type MutationRestoreTaskArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreTaskLabelArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreTaskLabelsArgs = {
+  filter?: InputMaybe<TaskLabelFilterInput>;
+};
+
+
+export type MutationRestoreTaskTargetArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreTaskTargetsArgs = {
+  filter?: InputMaybe<TaskTargetFilterInput>;
+};
+
+
+export type MutationRestoreTasksArgs = {
+  filter?: InputMaybe<TaskFilterInput>;
+};
+
+
+export type MutationRestoreTeamArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreTeamsArgs = {
+  filter?: InputMaybe<TeamFilterInput>;
+};
+
+
+export type MutationRestoreTimelineActivitiesArgs = {
+  filter?: InputMaybe<TimelineActivityFilterInput>;
+};
+
+
+export type MutationRestoreTimelineActivityArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreUnstructuredChunksArgs = {
+  filter?: InputMaybe<UnstructuredChunksFilterInput>;
+};
+
+
+export type MutationRestoreVariantArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreVariantsArgs = {
+  filter?: InputMaybe<VariantFilterInput>;
+};
+
+
+export type MutationRestoreViewArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreViewFieldArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreViewFieldsArgs = {
+  filter?: InputMaybe<ViewFieldFilterInput>;
+};
+
+
+export type MutationRestoreViewFilterArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreViewFilterGroupArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreViewFilterGroupsArgs = {
+  filter?: InputMaybe<ViewFilterGroupFilterInput>;
+};
+
+
+export type MutationRestoreViewFiltersArgs = {
+  filter?: InputMaybe<ViewFilterFilterInput>;
+};
+
+
+export type MutationRestoreViewGroupArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreViewGroupsArgs = {
+  filter?: InputMaybe<ViewGroupFilterInput>;
+};
+
+
+export type MutationRestoreViewSortArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreViewSortsArgs = {
+  filter?: InputMaybe<ViewSortFilterInput>;
+};
+
+
+export type MutationRestoreViewsArgs = {
+  filter?: InputMaybe<ViewFilterInput>;
+};
+
+
+export type MutationRestoreWorkflowArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreWorkflowAutomatedTriggerArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreWorkflowAutomatedTriggersArgs = {
+  filter?: InputMaybe<WorkflowAutomatedTriggerFilterInput>;
+};
+
+
+export type MutationRestoreWorkflowRunArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreWorkflowRunsArgs = {
+  filter?: InputMaybe<WorkflowRunFilterInput>;
+};
+
+
+export type MutationRestoreWorkflowVersionArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreWorkflowVersionsArgs = {
+  filter?: InputMaybe<WorkflowVersionFilterInput>;
+};
+
+
+export type MutationRestoreWorkflowsArgs = {
+  filter?: InputMaybe<WorkflowFilterInput>;
+};
+
+
+export type MutationRestoreWorkspaceMemberArgs = {
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationRestoreWorkspaceMembersArgs = {
+  filter?: InputMaybe<WorkspaceMemberFilterInput>;
+};
+
+
+export type MutationRetryFileProcessingArgs = {
+  taskId: Scalars['String']['input'];
+};
+
+
+export type MutationRunWorkflowVersionArgs = {
+  input: RunWorkflowVersionInput;
+};
+
+
+export type MutationSaveModelsToDatabaseArgs = {
+  models: Array<RemoteModelInput>;
+  providerId: Scalars['String']['input'];
+};
+
+
+export type MutationSaveSystemPromptArgs = {
+  customInstructions?: InputMaybe<Scalars['String']['input']>;
+  isActive?: Scalars['Boolean']['input'];
+  language?: Scalars['String']['input'];
+  maxSuggestions?: Scalars['Float']['input'];
+  name: Scalars['String']['input'];
+  principles?: InputMaybe<Scalars['String']['input']>;
+  promptType?: Scalars['String']['input'];
+  roleDescription: Scalars['String']['input'];
+  statusInstructions?: InputMaybe<Scalars['String']['input']>;
+  suggestionTypes?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationScheduleKpiReminderArgs = {
+  input: ScheduleReminderInput;
+};
+
+
+export type MutationSelectActiveSystemPromptArgs = {
+  promptId: Scalars['String']['input'];
+};
+
+
+export type MutationSendInvitationsArgs = {
+  emails: Array<Scalars['String']['input']>;
+};
+
+
+export type MutationSendKpiAlertsArgs = {
+  alertType?: InputMaybe<Scalars['String']['input']>;
+  kpiIds?: InputMaybe<Array<Scalars['String']['input']>>;
+  urgentOnly?: Scalars['Boolean']['input'];
+};
+
+
+export type MutationSendKpiReminderCustomArgs = {
+  channel?: Scalars['String']['input'];
+  kpiId: Scalars['String']['input'];
+  message?: InputMaybe<Scalars['String']['input']>;
+  recipientIds?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+
+export type MutationSendZaloMessageArgs = {
+  message: Scalars['String']['input'];
+  oaId: Scalars['String']['input'];
+  userId: Scalars['String']['input'];
+};
+
+
+export type MutationSetActiveCustomSystemPromptArgs = {
+  input: SetActivePromptInput;
+};
+
+
+export type MutationSetActivePromptForTypeArgs = {
+  language?: Scalars['String']['input'];
+  promptId: Scalars['String']['input'];
+  promptType: Scalars['String']['input'];
+};
+
+
+export type MutationSetDefaultSystemPromptArgs = {
+  promptId: Scalars['String']['input'];
+  promptType: Scalars['String']['input'];
+};
+
+
+export type MutationSetPreferredSystemPromptArgs = {
+  promptId: Scalars['String']['input'];
+  promptType: Scalars['String']['input'];
+};
+
+
+export type MutationSetPromptTypePriorityArgs = {
+  language: Scalars['String']['input'];
+  priority: Scalars['Int']['input'];
+  promptType: Scalars['String']['input'];
+};
+
+
+export type MutationSetWidgetAgentArgs = {
+  input: SetWidgetAgentInput;
+};
+
+
+export type MutationSignInArgs = {
+  captchaToken?: InputMaybe<Scalars['String']['input']>;
+  email: Scalars['String']['input'];
+  password: Scalars['String']['input'];
+};
+
+
+export type MutationSignUpArgs = {
+  captchaToken?: InputMaybe<Scalars['String']['input']>;
+  email: Scalars['String']['input'];
+  password: Scalars['String']['input'];
+};
+
+
+export type MutationSignUpInWorkspaceArgs = {
+  captchaToken?: InputMaybe<Scalars['String']['input']>;
+  email: Scalars['String']['input'];
+  locale?: InputMaybe<Scalars['String']['input']>;
+  password: Scalars['String']['input'];
+  verifyEmailNextPath?: InputMaybe<Scalars['String']['input']>;
+  workspaceId?: InputMaybe<Scalars['String']['input']>;
+  workspaceInviteHash?: InputMaybe<Scalars['String']['input']>;
+  workspacePersonalInviteToken?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationStopCronJobArgs = {
+  jobType: Scalars['String']['input'];
+};
+
+
+export type MutationSubmitChecklistItemArgs = {
+  input: SubmitChecklistItemInput;
+};
+
+
+export type MutationSubmitFormStepArgs = {
+  input: SubmitFormStepInput;
+};
+
+
+export type MutationTestAssignmentRuleArgs = {
+  input: TestRuleInput;
+};
+
+
+export type MutationTestChunkingConfigurationArgs = {
+  attachmentId: Scalars['String']['input'];
+};
+
+
+export type MutationTestEmailIntegrationArgs = {
+  recipientEmail: Scalars['String']['input'];
+  testMessage?: Scalars['String']['input'];
+  testSubject?: Scalars['String']['input'];
+};
+
+
+export type MutationTestProviderConnectionArgs = {
+  providerId: Scalars['String']['input'];
+};
+
+
+export type MutationTestSystemPromptArgs = {
+  promptId: Scalars['String']['input'];
+  sampleData?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationTestZaloIntegrationArgs = {
+  recipientPhone: Scalars['String']['input'];
+  testMessage?: Scalars['String']['input'];
+};
+
+
+export type MutationToggleCronJobArgs = {
+  enabled: Scalars['Boolean']['input'];
+  jobType: Scalars['String']['input'];
+};
+
+
+export type MutationToggleModelStatusArgs = {
+  isActive: Scalars['Boolean']['input'];
+  modelId: Scalars['String']['input'];
+};
+
+
+export type MutationTogglePromptTypeArgs = {
+  enabled: Scalars['Boolean']['input'];
+  language: Scalars['String']['input'];
+  promptType: Scalars['String']['input'];
+};
+
+
+export type MutationToggleRuleStatusArgs = {
+  isActive: Scalars['Boolean']['input'];
+  ruleId: Scalars['String']['input'];
+};
+
+
+export type MutationTrackAnalyticsArgs = {
+  event?: InputMaybe<Scalars['String']['input']>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  properties?: InputMaybe<Scalars['JSON']['input']>;
+  type: AnalyticsType;
+};
+
+
+export type MutationTransferLeadArgs = {
+  input: TransferLeadDto;
+};
+
+
+export type MutationTriggerAiInsightsGenerationArgs = {
+  workspaceId?: InputMaybe<Scalars['String']['input']>;
+};
+
+
+export type MutationTriggerAutomaticProgressArgs = {
+  kpiIds?: InputMaybe<Array<Scalars['String']['input']>>;
+};
+
+
+export type MutationTriggerCronJobArgs = {
+  jobType: Scalars['String']['input'];
+};
+
+
+export type MutationUpdateAgentArgs = {
+  agentId: Scalars['String']['input'];
+  updates: UpdateRagAgentInput;
+};
+
+
+export type MutationUpdateAiAgentArgs = {
+  data?: InputMaybe<AiAgentUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateAiAgentsArgs = {
+  data?: InputMaybe<AiAgentUpdateInput>;
+  filter?: InputMaybe<AiAgentFilterInput>;
+};
+
+
+export type MutationUpdateAiAlertArgs = {
+  data?: InputMaybe<AiAlertUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateAiAlertsArgs = {
+  data?: InputMaybe<AiAlertUpdateInput>;
+  filter?: InputMaybe<AiAlertFilterInput>;
+};
+
+
+export type MutationUpdateAiInsightArgs = {
+  data?: InputMaybe<AiInsightUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateAiInsightsArgs = {
+  data?: InputMaybe<AiInsightUpdateInput>;
+  filter?: InputMaybe<AiInsightFilterInput>;
+};
+
+
+export type MutationUpdateAiInsightsConfigArgs = {
+  data?: InputMaybe<AiInsightsConfigUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateAiInsightsConfigsArgs = {
+  data?: InputMaybe<AiInsightsConfigUpdateInput>;
+  filter?: InputMaybe<AiInsightsConfigFilterInput>;
+};
+
+
+export type MutationUpdateAiModelArgs = {
+  data?: InputMaybe<AiModelUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateAiModelWithValidationArgs = {
+  data: UpdateAiModelInput;
+  id: Scalars['String']['input'];
+};
+
+
+export type MutationUpdateAiModelsArgs = {
+  data?: InputMaybe<AiModelUpdateInput>;
+  filter?: InputMaybe<AiModelFilterInput>;
+};
+
+
+export type MutationUpdateAiProviderArgs = {
+  data?: InputMaybe<AiProviderUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateAiProvidersArgs = {
+  data?: InputMaybe<AiProviderUpdateInput>;
+  filter?: InputMaybe<AiProviderFilterInput>;
+};
+
+
+export type MutationUpdateAiSuggestionArgs = {
+  data?: InputMaybe<AiSuggestionUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateAiSuggestionsArgs = {
+  data?: InputMaybe<AiSuggestionUpdateInput>;
+  filter?: InputMaybe<AiSuggestionFilterInput>;
+};
+
+
+export type MutationUpdateApiKeyArgs = {
+  data?: InputMaybe<ApiKeyUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateApiKeysArgs = {
+  data?: InputMaybe<ApiKeyUpdateInput>;
+  filter?: InputMaybe<ApiKeyFilterInput>;
+};
+
+
+export type MutationUpdateAssignmentRuleArgs = {
+  input: UpdateAssignmentRuleInput;
+};
+
+
+export type MutationUpdateAsyncTaskArgs = {
+  data?: InputMaybe<AsyncTaskUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateAsyncTasksArgs = {
+  data?: InputMaybe<AsyncTaskUpdateInput>;
+  filter?: InputMaybe<AsyncTaskFilterInput>;
+};
+
+
+export type MutationUpdateAttachmentArgs = {
+  data?: InputMaybe<AttachmentUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateAttachmentChunkArgs = {
+  data?: InputMaybe<AttachmentChunkUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateAttachmentChunksArgs = {
+  data?: InputMaybe<AttachmentChunkUpdateInput>;
+  filter?: InputMaybe<AttachmentChunkFilterInput>;
+};
+
+
+export type MutationUpdateAttachmentsArgs = {
+  data?: InputMaybe<AttachmentUpdateInput>;
+  filter?: InputMaybe<AttachmentFilterInput>;
+};
+
+
+export type MutationUpdateBlocklistArgs = {
+  data?: InputMaybe<BlocklistUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateBlocklistsArgs = {
+  data?: InputMaybe<BlocklistUpdateInput>;
+  filter?: InputMaybe<BlocklistFilterInput>;
+};
+
+
+export type MutationUpdateCalendarChannelArgs = {
+  data?: InputMaybe<CalendarChannelUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateCalendarChannelEventAssociationArgs = {
+  data?: InputMaybe<CalendarChannelEventAssociationUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateCalendarChannelEventAssociationsArgs = {
+  data?: InputMaybe<CalendarChannelEventAssociationUpdateInput>;
+  filter?: InputMaybe<CalendarChannelEventAssociationFilterInput>;
+};
+
+
+export type MutationUpdateCalendarChannelsArgs = {
+  data?: InputMaybe<CalendarChannelUpdateInput>;
+  filter?: InputMaybe<CalendarChannelFilterInput>;
+};
+
+
+export type MutationUpdateCalendarEventArgs = {
+  data?: InputMaybe<CalendarEventUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateCalendarEventParticipantArgs = {
+  data?: InputMaybe<CalendarEventParticipantUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateCalendarEventParticipantsArgs = {
+  data?: InputMaybe<CalendarEventParticipantUpdateInput>;
+  filter?: InputMaybe<CalendarEventParticipantFilterInput>;
+};
+
+
+export type MutationUpdateCalendarEventsArgs = {
+  data?: InputMaybe<CalendarEventUpdateInput>;
+  filter?: InputMaybe<CalendarEventFilterInput>;
+};
+
+
+export type MutationUpdateCategoriesArgs = {
+  data?: InputMaybe<CategoryUpdateInput>;
+  filter?: InputMaybe<CategoryFilterInput>;
+};
+
+
+export type MutationUpdateCategoryArgs = {
+  data?: InputMaybe<CategoryUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateChunkArgs = {
+  data?: InputMaybe<ChunkUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateChunkQualityAnalyticsArgs = {
+  data?: InputMaybe<ChunkQualityAnalyticsUpdateInput>;
+  filter?: InputMaybe<ChunkQualityAnalyticsFilterInput>;
+};
+
+
+export type MutationUpdateChunksArgs = {
+  data?: InputMaybe<ChunkUpdateInput>;
+  filter?: InputMaybe<ChunkFilterInput>;
+};
+
+
+export type MutationUpdateCompaniesArgs = {
+  data?: InputMaybe<CompanyUpdateInput>;
+  filter?: InputMaybe<CompanyFilterInput>;
+};
+
+
+export type MutationUpdateCompanyArgs = {
+  data?: InputMaybe<CompanyUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateConnectedAccountArgs = {
+  data?: InputMaybe<ConnectedAccountUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateConnectedAccountsArgs = {
+  data?: InputMaybe<ConnectedAccountUpdateInput>;
+  filter?: InputMaybe<ConnectedAccountFilterInput>;
+};
+
+
+export type MutationUpdateCronJobConfigArgs = {
+  input: UpdateCronJobInput;
+};
+
+
+export type MutationUpdateCustomSystemPromptArgs = {
+  input: UpdateSystemPromptInput;
+};
+
+
+export type MutationUpdateCustomerBehaviorConfigArgs = {
+  data?: InputMaybe<CustomerBehaviorConfigUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateCustomerBehaviorConfigsArgs = {
+  data?: InputMaybe<CustomerBehaviorConfigUpdateInput>;
+  filter?: InputMaybe<CustomerBehaviorConfigFilterInput>;
+};
+
+
+export type MutationUpdateCustomerHistoriesArgs = {
+  data?: InputMaybe<CustomerHistoryUpdateInput>;
+  filter?: InputMaybe<CustomerHistoryFilterInput>;
+};
+
+
+export type MutationUpdateCustomerHistoryArgs = {
+  data?: InputMaybe<CustomerHistoryUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateCustomerTierConfigArgs = {
+  data?: InputMaybe<CustomerTierConfigUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateCustomerTierConfigsArgs = {
+  data?: InputMaybe<CustomerTierConfigUpdateInput>;
+  filter?: InputMaybe<CustomerTierConfigFilterInput>;
+};
+
+
+export type MutationUpdateDatabaseConfigVariableArgs = {
+  key: Scalars['String']['input'];
+  value: Scalars['JSON']['input'];
+};
+
+
+export type MutationUpdateDepartmentArgs = {
+  data?: InputMaybe<DepartmentUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateDepartmentsArgs = {
+  data?: InputMaybe<DepartmentUpdateInput>;
+  filter?: InputMaybe<DepartmentFilterInput>;
+};
+
+
+export type MutationUpdateEmbeddingArgs = {
+  data?: InputMaybe<EmbeddingUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateEmbeddingsArgs = {
+  data?: InputMaybe<EmbeddingUpdateInput>;
+  filter?: InputMaybe<EmbeddingFilterInput>;
+};
+
+
+export type MutationUpdateEmployeeArgs = {
+  data?: InputMaybe<EmployeeUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateEmployeeAuthArgs = {
+  input: UpdateEmployeeAuthInput;
+};
+
+
+export type MutationUpdateEmployeeRecordArgs = {
+  id: Scalars['String']['input'];
+  input: UpdateEmployeeInput;
+};
+
+
+export type MutationUpdateEmployeesArgs = {
+  data?: InputMaybe<EmployeeUpdateInput>;
+  filter?: InputMaybe<EmployeeFilterInput>;
+};
+
+
+export type MutationUpdateFavoriteArgs = {
+  data?: InputMaybe<FavoriteUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateFavoriteFolderArgs = {
+  data?: InputMaybe<FavoriteFolderUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateFavoriteFoldersArgs = {
+  data?: InputMaybe<FavoriteFolderUpdateInput>;
+  filter?: InputMaybe<FavoriteFolderFilterInput>;
+};
+
+
+export type MutationUpdateFavoritesArgs = {
+  data?: InputMaybe<FavoriteUpdateInput>;
+  filter?: InputMaybe<FavoriteFilterInput>;
+};
+
+
+export type MutationUpdateHumanActivityArgs = {
+  sessionId: Scalars['String']['input'];
+};
+
+
+export type MutationUpdateKnowledgeBaseArgs = {
+  data?: InputMaybe<KnowledgeBaseUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateKnowledgeBaseAttachmentArgs = {
+  data?: InputMaybe<KnowledgeBaseAttachmentUpdateInput>;
+  id?: InputMaybe<Scalars['UUID']['input']>;
+};
+
+
+export type MutationUpdateKnowledgeBaseAttachmentsArgs = {
+  data?: InputMaybe<KnowledgeBaseAttachmentUpdateInput>;
+  filter?: InputMaybe<KnowledgeBaseAttachmentFilterInput>;
+};
+
+
+export type MutationUpdateKnowledgeBasesArgs = {
+  data?: InputMaybe<KnowledgeBaseUpdateInput>;
+  filter?: InputMaybe<KnowledgeBaseFilterInput>;
+};
+
+
+export type MutationUpdateKpiArgs = {
+  data?: Inpu
